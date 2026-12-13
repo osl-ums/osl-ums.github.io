@@ -1774,7 +1774,7 @@ function mrCopyHtml(rc){
   const pairs=mrPairs(rc).filter(([k,v])=>v!=null && v!=='' && v!=='·');
   let rows=''; for(let i=0;i<pairs.length;i+=2){ const x=pairs[i], y=pairs[i+1];
     rows+='<tr><td class="k">'+mrEsc(x[0])+'</td><td>'+mrEsc(x[1])+'</td>'+(y?'<td class="k">'+mrEsc(y[0])+'</td><td>'+mrEsc(y[1])+'</td>':'<td class="k"></td><td></td>')+'</tr>'; }
-  if(rc.remarks) rows+='<tr><td class="k">Remarks</td><td colspan="3">'+mrEsc(rc.remarks)+'</td></tr>';
+  rows+='<tr><td class="k">Remarks</td><td colspan="3">'+mrEsc(rc.remarks||'—')+'</td></tr>';   // ফাঁকা হলেও সারি থাকে (—)
   const amtLbl = a==='adjustment' ? (/^Program/.test(rc.particular)?'Amount':'Bill Amount') : a==='payment' ? 'Paid Amount' : 'Received Amount';
   return '<div class="mr-copy">'+(rc.revised?'<div class="mr-wm">REVISED</div>':'')+
     '<div class="mr-head"><div class="mr-logo">'+(B?'<img src="'+B.logo+'" alt="'+mrEsc(rc.org)+'">':'')+'</div>'+
