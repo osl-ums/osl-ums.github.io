@@ -7,7 +7,7 @@ s=s.replace(/<script>\s*\/\* V5 · মেন্যু অনুযায়ী U
 if(s.includes('const ROUTES={')) throw 'router not removed';
 // ২. বড় style আর মূল script assets-এ
 const st=s.indexOf('<style>'), se=s.indexOf('</style>',st);
-const css=s.slice(st+7,se); s=s.slice(0,st)+'<link rel="stylesheet" href="../assets/design.css">'+s.slice(se+8);
+const css=s.slice(st+7,se); s=s.slice(0,st)+'<link rel="stylesheet" href="../assets/design.css?v=__V__">'+s.slice(se+8);
 const sc=s.indexOf('<script>'), sce=s.indexOf('</script>',sc);
 const js=s.slice(sc+8,sce);
 if(!js.includes('const MENU_META')) throw 'main script not found';
@@ -19,15 +19,16 @@ const GROUPS={
 };
 const PAGES={}; for(const g in GROUPS) for(const k in GROUPS[g]) PAGES[k]=g+'/'+GROUPS[g][k]+'.html';
 const NAV=fs.readFileSync(path.join(__dirname,'nav.js'),'utf8');
+const V=require('crypto').createHash('md5').update(css+js+JSON.stringify(PAGES)+NAV).digest('hex').slice(0,8);   // asset-এর version · cache এড়াতে
 fs.mkdirSync(path.join(OUT,'assets'),{recursive:true});
 fs.writeFileSync(path.join(OUT,'assets/design.css'),css);
 fs.writeFileSync(path.join(OUT,'assets/design.js'),js);
 fs.writeFileSync(path.join(OUT,'assets/nav.js'),'window.UMS_PAGES='+JSON.stringify(PAGES)+';\n'+NAV);
 const titles=Object.fromEntries([...js.matchAll(/^\s*(\w+):\{title:'([^']*)'\}/gm)].map(m=>[m[1],m[2]]));
 for(const k in PAGES){
-  const page=s.slice(0,sc)+'<script>window.UMS_PAGE='+JSON.stringify(k)+';</script>\n<script src="../assets/design.js"></script>'+s.slice(sce+9)
-    .replace(/<\/body>/,'<script src="../assets/nav.js"></script>\n</body>');
-  const out=page.replace(/<title>[^<]*<\/title>/,'<title>'+(titles[k]||k).replace(/&/g,'&amp;')+' · Ums Design</title>');
+  const page=s.slice(0,sc)+'<script>window.UMS_PAGE='+JSON.stringify(k)+';</script>\n<script src="../assets/design.js?v='+V+'"></script>'+s.slice(sce+9)
+    .replace(/<\/body>/,'<script src="../assets/nav.js?v='+V+'"></script>\n</body>');
+  const out=page.split('__V__').join(V).replace(/<title>[^<]*<\/title>/,'<title>'+(titles[k]||k).replace(/&/g,'&amp;')+' · Ums Design</title>');
   fs.mkdirSync(path.join(OUT,path.dirname(PAGES[k])),{recursive:true});
   fs.writeFileSync(path.join(OUT,PAGES[k]),out);
 }
