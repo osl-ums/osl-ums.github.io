@@ -1395,12 +1395,14 @@ function mvSeedAllOptions(){
   MANAGE_ROWS.fr.push(
     {date:'2026-06-15',entryType:'Program → Program Adjustment',particular:'Program → Program Adjustment',org:'UDVASH',program:'Class 11 Academic Program → Class 12 Academic Program',session:'2025 → 2025',course:'Class 11 Progressive Service → Class 12 Progressive Batch [Offline]',branch:'Khulna Shantidham',mode:'·',amount:3500,entryBy:ENTRY_USERS.fr[1],entryDate:'2026-06-15 10:15 AM'},
     {date:'2026-06-12',entryType:'Program → Program Adjustment',particular:'Program → Program Adjustment',org:'UNMESH',program:'Medical Admission Program → 2nd Time Medical Admission Program',session:'2025 → 2025',course:'Medical & Dental Full Course [Offline] → 2nd Time Medical Full Course [Offline]',branch:'Uttara House Building',mode:'·',amount:6000,entryBy:ENTRY_USERS.fr[2],entryDate:'2026-06-13 11:20 AM'});
-  // ---- For Franchisee (Receive From Other Franchisee · Cash / MFS) ----
+  // ---- For Franchisee (Receive From Other Franchisee · Cash / MFS / Bank) · Manage-এর Receive Mode ফিল্টারে Bank আছে, তাই Bank-এরও নমুনা ----
   [...ALL,...ALL].forEach((x,i)=>{
-    const [org,program,session,course]=x, mode=['Cash','MFS'][i%2];
+    const [org,program,session,course]=x, mode=['Cash','MFS','Bank'][i%3];
     const r={date:day(i+3),org,program,session,course,branch:FRANCHISEE_BRANCHES[(i+Math.floor(i/2))%4],mode,amount:2000+((i*1250)%15000),
       entryBy:ENTRY_USERS.fe[i%2], entryDate:addDays(day(i+3), i%5===1?2:0)+' 10:15 AM'};
     if(mode==='MFS') r.mfsAcc='010'+String(20000000+i*6151).slice(-8);   // demo নম্বর
+    if(mode==='Bank'){ const a=BANKS[(i+1)%5], b=BANKS[(i+3)%5];
+      Object.assign(r,{depositedBank:a[0],depositedBranch:a[1],depositedAcc:a[2],depositorBank:b[0],depositorBranch:b[1],depositorAcc:b[2],chequeNo:'CHQ-'+(700100+i*41),chequeDate:addDays(day(i+3),-1)}); }
     MANAGE_ROWS.fe.push(r);
   });
 }
