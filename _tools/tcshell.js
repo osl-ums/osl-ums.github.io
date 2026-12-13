@@ -1,8 +1,8 @@
 // Testcase পাতার UMS-এর মতো খোলস: navbar + menu sidebar + version drawer (Design-এর সাথে একই version)
 // buildtc.js এটা ব্যবহার করে · page(): prefix = এই পাতা থেকে Erp/Testcase/-এর আপেক্ষিক পথ ('' বা '../')
 const SIDEBAR=[
-  ['ForFranchisor','For Franchisor',[['CourseWiseCalculation','Course Wise Calculation'],['ReceiptPaymentAdjustment','Receipt, Payment & Adjustment'],['ManageReceiptPaymentAdjustment','Manage Receipt, Payment & Adjustment'],['MoneyReceiptPrint','Money Receipt Print'],['StudentWiseCalculation','Student Wise Calculation'],['SummaryReport','Summary Report']]],
-  ['ForFranchisee','For Franchisee',[['CourseWiseCalculation','Course Wise Calculation'],['ReceiptPaymentAdjustment','Receipt, Payment & Adjustment'],['ManageReceiptPaymentAdjustment','Manage Receipt, Payment & Adjustment'],['MoneyReceiptPrint','Money Receipt Print'],['StudentWiseCalculation','Student Wise Calculation'],['SummaryReport','Summary Report']]]
+  ['ForFranchisee','For Franchisee',[['CourseWiseCalculation','Course Wise Calculation'],['ReceiptPaymentAdjustment','Receipt, Payment & Adjustment'],['ManageReceiptPaymentAdjustment','Manage Receipt, Payment & Adjustment'],['MoneyReceiptPrint','Money Receipt Print'],['StudentWiseCalculation','Student Wise Calculation'],['SummaryReport','Summary Report']]],
+  ['ForFranchisor','For Franchisor',[['CourseWiseCalculation','Course Wise Calculation'],['ReceiptPaymentAdjustment','Receipt, Payment & Adjustment'],['ManageReceiptPaymentAdjustment','Manage Receipt, Payment & Adjustment'],['MoneyReceiptPrint','Money Receipt Print'],['StudentWiseCalculation','Student Wise Calculation'],['SummaryReport','Summary Report']]]
 ];
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const CSS=`<style id="umsShell">
