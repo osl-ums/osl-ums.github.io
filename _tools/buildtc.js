@@ -53,11 +53,11 @@ function page(rel,label,codes,designRel){
 const MAP={};
 for(const g in GROUPS) for(const [file,label,codes,design] of GROUPS[g].pages){
   const rel=g+'/'+file+'.html'; MAP[rel]=codes; page(rel,GROUPS[g].label+' › '+label,codes,g+'/'+design+'.html'); }
-page('All.html','সব Test Case',null,null);
+page('All.html','All Test Case',null,null);
 { const head=s.slice(0,s.indexOf('<body>')).replace('</style>','</style>\n'+SH.CSS).replace(/<title>[^<]*<\/title>/,'<title>Student Home Page · Erp Testcase</title>');
   const html=head+'<body class="ums-shell">\n'+SH.open('../','Student','',VER)+'<div class="stu-jumbo"><h1>Student Area</h1></div><div class="stu-foot">&copy; '+new Date().getFullYear()+' - UMS DEV</div>\n'+SH.CLOSE+SH.script(VERSIONS,VER)+'</body>\n</html>\n';
   fs.mkdirSync(path.join(OUT,'Student'),{recursive:true}); fs.writeFileSync(path.join(OUT,'Student','index.html'),html); }
-let idx='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Erp › Testcase</title></head>\n<body style="font-family:sans-serif;padding:30px 40px;line-height:1.9">\n<h2>Erp › Testcase</h2>\n<p>Version '+VER+' · <a href="Student/">Student Area</a></p>\n<p><a href="All.html">সব Test Case একসাথে</a> ('+count(['FRE','FEE','FRM','FEM','SUM','RPT','MRP'])+')</p>\n';
+let idx='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Erp › Testcase</title></head>\n<body style="font-family:sans-serif;padding:30px 40px;line-height:1.9">\n<h2>Erp › Testcase</h2>\n<p>Version '+VER+' · <a href="Student/">Student Area</a></p>\n<p><a href="All.html">All Test Case</a> ('+count(['FRE','FEE','FRM','FEM','SUM','RPT','MRP'])+')</p>\n';
 for(const g in GROUPS){ idx+='<h3>'+GROUPS[g].label+'</h3>\n<ul>\n'; for(const [file,label,codes] of GROUPS[g].pages) idx+='<li><a href="'+g+'/'+file+'.html">'+esc(label)+'</a> ('+count(codes)+')</li>\n'; idx+='</ul>\n'; }
 fs.writeFileSync(path.join(OUT,'index.html'),idx+'</body></html>\n');
 console.log(Object.keys(MAP).length+' pages + All.html');

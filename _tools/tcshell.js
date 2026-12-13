@@ -66,7 +66,7 @@ function open(prefix,active,designHref,ver){
     for(const [p,pl] of pages) side+='      <a class="submenu'+(active===g+'/'+p?' active':'')+'" href="'+prefix+g+'/'+p+'.html">'+esc(pl)+'</a>\n';
     side+='    </div>\n  </div>\n';
   }
-  side+='  <div class="panel-def">\n    <div class="pd-head" onclick="tcToggle(this)">সব <span>'+(active==='All'?'−':'+')+'</span></div>\n    <div class="pd-body"'+(active==='All'?'':' style="display:none"')+'>\n      <a class="submenu'+(active==='All'?' active':'')+'" href="'+prefix+'All.html">সব Test Case</a>\n    </div>\n  </div>\n</aside>';
+  side+='  <div class="panel-def">\n    <div class="pd-head" onclick="tcToggle(this)">All <span>'+(active==='All'?'−':'+')+'</span></div>\n    <div class="pd-body"'+(active==='All'?'':' style="display:none"')+'>\n      <a class="submenu'+(active==='All'?' active':'')+'" href="'+prefix+'All.html">All Test Case</a>\n    </div>\n  </div>\n</aside>';
   const nav='<div class="navbar">\n  <span class="brand">UMS DEV</span>\n  <nav class="modnav"><a class="active" href="'+prefix+'Student/">Student</a><a>CRM</a><a>Exam</a><a>Teacher</a><a>Team</a><a>Inventory</a><a>Administration</a></nav>\n'+
     (designHref?'  <a class="nav-link" href="'+designHref+'" title="এই মেন্যুর Design">🎨 Design</a>\n':'')+
     '  <button class="vc-chip" onclick="tcVc(event)" title="Version (Design ও Testcase একই)">'+ICON+'<span>'+esc(ver)+'</span><span class="cr">▾</span></button>\n  <div class="user">Demo Admin ▾ <span class="pw">⏻</span></div>\n</div>';
