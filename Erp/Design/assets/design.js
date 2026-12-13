@@ -1318,12 +1318,12 @@ const MANAGE_ROWS={
   fr:[
     {date:'2026-07-11',particular:'Received From Franchisee',org:'UDVASH',program:'Engineering Admission Program',session:'2025',course:'Engineering Full Course [Offline]',branch:'Rajshahi Kadirganj',mode:'Cash',amount:15000,ourBranch:'Farmgate Udvash'},
     {date:'2026-07-10',particular:'Payment To Franchisee',org:'UDVASH',program:'HSC Model Test',session:'2025',course:'HSC/Alim Model Test (for Science)',branch:'Khulna Shantidham',mode:'Bank',amount:22000,ourBranch:'Dhanmondi Udvash',depositedBank:'Southeast Bank',depositedBranch:'Karwan Bazar Branch',depositedAcc:'900022200001',depositorBank:'Prime Bank',depositorBranch:'Motijheel Branch',depositorAcc:'900011100001',chequeNo:'CHQ-456789',remarks:'Model test settlement'},
-    {date:'2026-07-09',particular:'Adjustment Add (Bill for Franchisee)',org:'UNMESH',program:"Varsity 'KA' Admission Program",session:'2026',course:'Medical & Dental Full Course [Offline]',branch:'Uttara House Building',mode:'·',amount:5000,ourBranch:'Mirpur Udvash',locked:true},
+    {date:'2026-07-09',particular:'Adjustment Add (Bill for Franchisee)',org:'UNMESH',program:"Varsity 'KA' Admission Program",session:'2026',course:'Medical & Dental Full Course [Offline]',branch:'Uttara House Building',mode:'·',amount:5000,ourBranch:'Mirpur Udvash'},
     {date:'2026-07-08',particular:'Adjustment Less (Bill for Franchisor)',org:'UDVASH',program:'SSC Model Test',session:'2025',course:'SSC Model Test (for Science)',branch:'Science Lab',mode:'·',amount:3000,ourBranch:'Panthapath Udvash'},
     {date:'2026-07-07',particular:'Received From Franchisee',org:'UDVASH',program:'Engineering Admission Program',session:'2026',course:'Engineering Full Course [Online]',branch:'Rajshahi Kadirganj',mode:'MFS',amount:18000,ourBranch:'Farmgate Udvash',mfsAcc:'01000000011'},
     {date:'2026-07-06',particular:'Received From Franchisee',org:'UNMESH',program:'SSC Model Test',session:'2025',course:'SSC Model Test (for Arts & Commerce)',branch:'Khulna Shantidham',mode:'Cash',amount:9500,ourBranch:'Mohakhali Udvash'},
     {date:'2026-07-05',particular:'Payment To Franchisee',org:'UDVASH',program:'Class 10 Academic Program',session:'2026',course:'Class 10 Academic Course (Offline)',branch:'Uttara House Building',mode:'Bank',amount:14000,ourBranch:'Dhanmondi Udvash',depositedBank:'Dutch-Bangla Bank',depositedBranch:'Gulshan Branch',depositedAcc:'900033300001',depositorBank:'Islami Bank Bangladesh',depositorBranch:'Uttara Branch',depositorAcc:'900044400001',chequeNo:'CHQ-345678'},
-    {date:'2026-07-04',particular:'Adjustment Add (Bill for Franchisee)',org:'UDVASH',program:'HSC Model Test',session:'2025',course:'HSC ChemiStar MCQ Competition',branch:'Science Lab',mode:'·',amount:2500,ourBranch:'Mirpur Udvash',locked:true},
+    {date:'2026-07-04',particular:'Adjustment Add (Bill for Franchisee)',org:'UDVASH',program:'HSC Model Test',session:'2025',course:'HSC ChemiStar MCQ Competition',branch:'Science Lab',mode:'·',amount:2500,ourBranch:'Mirpur Udvash'},
     {date:'2026-07-03',particular:'Received From Franchisee',org:'UDVASH',program:"Varsity 'KA' Admission Program",session:'2026',course:"Varsity 'KA' + GST Full Course [Offline]",branch:'Rajshahi Kadirganj',mode:'MFS',amount:20000,ourBranch:'Farmgate Udvash',mfsAcc:'01000000022'},
     {date:'2026-07-02',particular:'Received From Franchisee',org:'UNMESH',program:'Class 9 Academic Program',session:'2025',course:'Class 9 Academic Course (Offline)',branch:'Khulna Shantidham',mode:'Cash',amount:6000,ourBranch:'Mohakhali Udvash'},
     {date:'2026-07-01',particular:'Payment To Franchisee',org:'UDVASH',program:'Engineering Admission Program',session:'2026',course:'Engineering Full Course [Combo]',branch:'Uttara House Building',mode:'Bank',amount:25000,ourBranch:'Panthapath Udvash',depositedBank:'City Bank',depositedBranch:'Dhanmondi Branch',depositedAcc:'900066600001',depositorBank:'BRAC Bank',depositorBranch:'Banani Branch',depositorAcc:'900055500001',chequeNo:'CHQ-456123'},
@@ -1332,11 +1332,11 @@ const MANAGE_ROWS={
   fe:[
     {date:'2026-07-11',org:'UDVASH',program:'Engineering Admission Program',session:'2025',course:'SSC ChemiStar MCQ Competition',branch:'Khulna Shantidham',mode:'Cash',amount:12000},
     {date:'2026-07-10',org:'UNMESH',program:"Varsity 'KHA' Admission Program",session:'2026',course:'UNMESH Biology Course [Offline]',branch:'Uttara House Building',mode:'MFS',amount:9000,mfsAcc:'01000000033'},
-    {date:'2026-07-09',org:'UDVASH',program:'HSC Model Test',session:'2025',course:'HSC ChemiStar MCQ Competition',branch:'Science Lab',mode:'Cash',amount:7000,locked:true},
+    {date:'2026-07-09',org:'UDVASH',program:'HSC Model Test',session:'2025',course:'HSC ChemiStar MCQ Competition',branch:'Science Lab',mode:'Cash',amount:7000},
     {date:'2026-07-08',org:'UDVASH',program:'Engineering Admission Program',session:'2026',course:'Engineering Full Course [Offline]',branch:'Rajshahi Kadirganj',mode:'Cash',amount:16000},
     {date:'2026-07-07',org:'UNMESH',program:'SSC Model Test',session:'2025',course:'SSC Model Test (for Science)',branch:'Khulna Shantidham',mode:'MFS',amount:5500,mfsAcc:'01000000044'},
     {date:'2026-07-06',org:'UDVASH',program:'Class 10 Academic Program',session:'2026',course:'Class 10 Academic Course (Offline)',branch:'Uttara House Building',mode:'Cash',amount:8500},
-    {date:'2026-07-05',org:'UDVASH',program:"Varsity 'KA' Admission Program",session:'2025',course:"Varsity 'KA' + GST Full Course [Offline]",branch:'Science Lab',mode:'Cash',amount:19000,locked:true},
+    {date:'2026-07-05',org:'UDVASH',program:"Varsity 'KA' Admission Program",session:'2025',course:"Varsity 'KA' + GST Full Course [Offline]",branch:'Science Lab',mode:'Cash',amount:19000},
   ]
 };
 /* V4: Entry User Info · যে user এন্ট্রি দিয়েছে তার ID ও নাম (login থেকে সিস্টেম নিজে বসায় · form-এ দেখায় না) */
@@ -1389,7 +1389,6 @@ function mvSeedAllOptions(){
       Object.assign(r,{depositedBank:a[0],depositedBranch:a[1],depositedAcc:a[2],depositorBank:b[0],depositorBranch:b[1],depositorAcc:b[2],chequeNo:'CHQ-'+(500100+i*37),chequeDate:addDays(day(i),-1)}); }
     if(mode==='MFS') r.mfsAcc='010'+String(10000000+i*7919).slice(-8);   // demo নম্বর (010… কোনো আসল operator নয়)
     if(i%9===4) r.remarks='June settlement';
-    if(i%7===3) r.locked=true;
     MANAGE_ROWS.fr.push(r);
   });
   // Program → Program Adjustment · দুই Organization-এর তালিকা থেকে
@@ -1402,7 +1401,6 @@ function mvSeedAllOptions(){
     const r={date:day(i+3),org,program,session,course,branch:FRANCHISEE_BRANCHES[(i+Math.floor(i/2))%4],mode,amount:2000+((i*1250)%15000),
       entryBy:ENTRY_USERS.fe[i%2], entryDate:addDays(day(i+3), i%5===1?2:0)+' 10:15 AM'};
     if(mode==='MFS') r.mfsAcc='010'+String(20000000+i*6151).slice(-8);   // demo নম্বর
-    if(i%8===5) r.locked=true;
     MANAGE_ROWS.fe.push(r);
   });
 }
