@@ -19,16 +19,16 @@ s=s.slice(0,a)+'const RAW_ALL=['+s.slice(a+'const RAW=['.length,b+3)+
   'const RAW=window.TC_PAGE?RAW_ALL.filter(r=>TC_PAGE.codes.includes(r[0])):RAW_ALL;\n'+
   'if(window.TC_PAGE) Object.keys(M).forEach(k=>{ if(!TC_PAGE.codes.includes(k)) delete M[k]; });'+s.slice(b+3);
 const GROUPS={
+  ForFranchisee:{label:'For Franchisee',pages:[
+    ['CourseWiseCalculation','Course Wise Calculation',['RPT'],'CourseWiseCalculation'],
+    ['ReceiptPaymentAdjustment','Receipt, Payment & Adjustment',['FEE'],'ReceiptPaymentAdjustment'],
+    ['ManageReceiptPaymentAdjustment','Manage Receipt, Payment & Adjustment',['FEM'],'ManageReceiptPaymentAdjustment'],
+    ['MoneyReceiptPrint','Money Receipt Print',['MRP'],'ReceiptPaymentAdjustment'],
+    ['StudentWiseCalculation','Student Wise Calculation',['RPT'],'StudentWiseCalculation'],
+    ['SummaryReport','Summary Report',['SUM','RPT'],'SummaryReport']]},
   ForFranchisor:{label:'For Franchisor',pages:[
     ['ReceiptPaymentAdjustment','Receipt, Payment & Adjustment',['FRE'],'ReceiptPaymentAdjustment'],
     ['ManageReceiptPaymentAdjustment','Manage Receipt, Payment & Adjustment',['FRM'],'ManageReceiptPaymentAdjustment'],
-    ['MoneyReceiptPrint','Money Receipt Print',['MRP'],'ReceiptPaymentAdjustment'],
-    ['SummaryReport','Summary Report',['SUM','RPT'],'SummaryReport'],
-    ['CourseWiseCalculation','Course Wise Calculation',['RPT'],'CourseWiseCalculation'],
-    ['StudentWiseCalculation','Student Wise Calculation',['RPT'],'StudentWiseCalculation']]},
-  ForFranchisee:{label:'For Franchisee',pages:[
-    ['ReceiptPaymentAdjustment','Receipt, Payment & Adjustment',['FEE'],'ReceiptPaymentAdjustment'],
-    ['ManageReceiptPaymentAdjustment','Manage Receipt, Payment & Adjustment',['FEM'],'ManageReceiptPaymentAdjustment'],
     ['MoneyReceiptPrint','Money Receipt Print',['MRP'],'ReceiptPaymentAdjustment'],
     ['SummaryReport','Summary Report',['SUM','RPT'],'SummaryReport'],
     ['CourseWiseCalculation','Course Wise Calculation',['RPT'],'CourseWiseCalculation'],

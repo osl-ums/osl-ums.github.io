@@ -11,11 +11,11 @@ const css=s.slice(st+7,se); s=s.slice(0,st)+'<link rel="stylesheet" href="../ass
 const sc=s.indexOf('<script>'), sce=s.indexOf('</script>',sc);
 const js=s.slice(sc+8,sce);
 if(!js.includes('const MENU_META')) throw 'main script not found';
-const GROUPS={
-  'ForFranchisor':{fr_rpa:'ReceiptPaymentAdjustment',fr_rpa_manage:'ManageReceiptPaymentAdjustment',fr_summary:'SummaryReport',fr_course:'CourseWiseCalculation',fr_student:'StudentWiseCalculation'},
+const GROUPS={   // ums-3 sidebar-এর ক্রম
   'ForFranchisee':{fe_course:'CourseWiseCalculation',fe_rpa:'ReceiptPaymentAdjustment',fe_rpa_manage:'ManageReceiptPaymentAdjustment',fe_student:'StudentWiseCalculation',fe_summary:'SummaryReport'},
   'HeadSetup':{head_add:'AddHeadInformation',head_manage:'ManageHead'},
-  'BankAccountSetup':{setup_all:'BankSetupAllInOne',bname_add:'AddBank',bname_manage:'ManageBank',bbr_add:'AddBankBranch',bbr_manage:'ManageBankBranch',bank_add:'AddBankAccountInformation',bank_manage:'ManageBankAccount'}
+  'BankAccountSetup':{bname_add:'AddBank',bname_manage:'ManageBank',bbr_add:'AddBankBranch',bbr_manage:'ManageBankBranch',bank_add:'AddBankAccountInformation',bank_manage:'ManageBankAccount',setup_all:'BankSetupAllInOne'},
+  'ForFranchisor':{fr_rpa:'ReceiptPaymentAdjustment',fr_rpa_manage:'ManageReceiptPaymentAdjustment',fr_summary:'SummaryReport',fr_course:'CourseWiseCalculation',fr_student:'StudentWiseCalculation'}
 };
 const PAGES={student_home:'Student/index.html'}; for(const g in GROUPS) for(const k in GROUPS[g]) PAGES[k]=g+'/'+GROUPS[g][k]+'.html';   // Student = ums-3-এর /Student (Student Area)
 const NAV=fs.readFileSync(path.join(__dirname,'nav.js'),'utf8');
