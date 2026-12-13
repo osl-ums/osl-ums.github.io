@@ -57,7 +57,17 @@ page('All.html','All Test Case',null,null);
 { const head=s.slice(0,s.indexOf('<body>')).replace('</style>','</style>\n'+SH.CSS).replace(/<title>[^<]*<\/title>/,'<title>Student Home Page · Erp Testcase</title>');
   const html=head+'<body class="ums-shell">\n'+SH.open('../','Student','',VER)+'<div class="stu-jumbo"><h1>Student Area</h1></div><div class="stu-foot">&copy; '+new Date().getFullYear()+' - UMS DEV</div>\n'+SH.CLOSE+SH.script(VERSIONS,VER)+'</body>\n</html>\n';
   fs.mkdirSync(path.join(OUT,'Student'),{recursive:true}); fs.writeFileSync(path.join(OUT,'Student','index.html'),html); }
-let idx='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Erp › Testcase</title></head>\n<body style="font-family:sans-serif;padding:30px 40px;line-height:1.9">\n<h2>Erp › Testcase</h2>\n<p>Version '+VER+' · <a href="Student/">Student Area</a></p>\n<p><a href="All.html">All Test Case</a> ('+count(['FRE','FEE','FRM','FEM','SUM','RPT','MRP'])+')</p>\n';
-for(const g in GROUPS){ idx+='<h3>'+GROUPS[g].label+'</h3>\n<ul>\n'; for(const [file,label,codes] of GROUPS[g].pages) idx+='<li><a href="'+g+'/'+file+'.html">'+esc(label)+'</a> ('+count(codes)+')</li>\n'; idx+='</ul>\n'; }
+// index: compact · দুই group পাশাপাশি card, সংখ্যা ডানে (user চেয়েছেন)
+let idx='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Erp › Testcase</title>\n<style>'+
+  'body{font:14px/1.4 "Segoe UI",Arial,sans-serif;margin:0;padding:18px 22px;color:#1f2937;background:#f5f7fa}'+
+  'h2{font-size:18px;margin:0 0 4px}.meta{color:#6b7280;font-size:12.5px;margin-bottom:12px}a{color:#1d4ed8;text-decoration:none}a:hover{text-decoration:underline}'+
+  '.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,360px));gap:12px}'+
+  '.card{background:#fff;border:1px solid #e3e8ef;border-radius:6px;overflow:hidden}.card h3{font-size:13px;margin:0;padding:7px 12px;background:#2c3e50;color:#fff}'+
+  '.card a.row{display:flex;justify-content:space-between;gap:10px;padding:5px 12px;border-top:1px solid #f0f2f5;color:#1f2937}.card a.row:first-of-type{border-top:0}.card a.row:hover{background:#eef4ff;text-decoration:none}'+
+  '.n{color:#6b7280;font-variant-numeric:tabular-nums}.all{margin-bottom:12px;max-width:360px}.all a.row{font-weight:600}'+
+  '</style></head>\n<body>\n<h2>Erp › Testcase</h2>\n<div class="meta">Version '+VER+' · <a href="Student/">Student Area</a></div>\n'+
+  '<div class="card all"><a class="row" href="All.html"><span>All Test Case</span><span class="n">'+count(['FRE','FEE','FRM','FEM','SUM','RPT','MRP'])+'</span></a></div>\n<div class="grid">\n';
+for(const g in GROUPS){ idx+='<div class="card"><h3>'+GROUPS[g].label+'</h3>\n'; for(const [file,label,codes] of GROUPS[g].pages) idx+='<a class="row" href="'+g+'/'+file+'.html"><span>'+esc(label)+'</span><span class="n">'+count(codes)+'</span></a>\n'; idx+='</div>\n'; }
+idx+='</div>\n';
 fs.writeFileSync(path.join(OUT,'index.html'),idx+'</body></html>\n');
 console.log(Object.keys(MAP).length+' pages + All.html');

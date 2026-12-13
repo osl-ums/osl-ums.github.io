@@ -38,8 +38,17 @@ for(const k in PAGES){
 const names={fr_rpa:'Receipt, Payment & Adjustment',fr_rpa_manage:'Manage Receipt, Payment & Adjustment',fr_summary:'Summary Report',fr_course:'Course Wise Calculation',fr_student:'Student Wise Calculation',
  fe_course:'Course Wise Calculation',fe_rpa:'Receipt, Payment & Adjustment',fe_rpa_manage:'Manage Receipt, Payment & Adjustment',fe_student:'Student Wise Calculation',fe_summary:'Summary Report',
  head_add:'Add Head Information',head_manage:'Manage Head',setup_all:'Bank Setup (All-in-One)',bname_add:'Add Bank',bname_manage:'Manage Bank',bbr_add:'Add Bank Branch',bbr_manage:'Manage Bank Branch',bank_add:'Add Bank Account Information',bank_manage:'Manage Bank Account'};
-let idx='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Erp › Design</title></head>\n<body style="font-family:sans-serif;padding:30px 40px;line-height:1.9">\n<h2>Erp › Design</h2>\n<p><a href="Student/">Student Area</a></p>\n';
-for(const g in GROUPS){ idx+='<h3>'+g.replace(/([a-z])([A-Z])/g,'$1 $2')+'</h3>\n<ul>\n'; for(const k in GROUPS[g]) idx+='<li><a href="'+PAGES[k]+'">'+names[k].replace(/&/g,'&amp;')+'</a></li>\n'; idx+='</ul>\n'; }
+// index: compact · group card পাশাপাশি (Testcase index-এর মতো)
+const DVER=((s.match(/let VC_CURRENT='([^']+)'/)||[])[1])||'';
+let idx='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Erp › Design</title>\n<style>'+
+  'body{font:14px/1.4 "Segoe UI",Arial,sans-serif;margin:0;padding:18px 22px;color:#1f2937;background:#f5f7fa}'+
+  'h2{font-size:18px;margin:0 0 4px}.meta{color:#6b7280;font-size:12.5px;margin-bottom:12px}a{color:#1d4ed8;text-decoration:none}a:hover{text-decoration:underline}'+
+  '.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,360px));gap:12px}'+
+  '.card{background:#fff;border:1px solid #e3e8ef;border-radius:6px;overflow:hidden}.card h3{font-size:13px;margin:0;padding:7px 12px;background:#2c3e50;color:#fff}'+
+  '.card a.row{display:block;padding:5px 12px;border-top:1px solid #f0f2f5;color:#1f2937}.card a.row:first-of-type{border-top:0}.card a.row:hover{background:#eef4ff;text-decoration:none}'+
+  '</style></head>\n<body>\n<h2>Erp › Design</h2>\n<div class="meta">'+(DVER?'Version '+DVER+' · ':'')+'<a href="Student/">Student Area</a></div>\n<div class="grid">\n';
+for(const g in GROUPS){ idx+='<div class="card"><h3>'+g.replace(/([a-z])([A-Z])/g,'$1 $2')+'</h3>\n'; for(const k in GROUPS[g]) idx+='<a class="row" href="'+PAGES[k]+'">'+names[k].replace(/&/g,'&amp;')+'</a>\n'; idx+='</div>\n'; }
+idx+='</div>\n';
 fs.writeFileSync(path.join(OUT,'index.html'),idx+'</body></html>\n');
 const RM=Object.assign({},PAGES); delete RM.student_home; fs.writeFileSync(path.join(OUT,'..','..','route-map.json'),JSON.stringify(RM));
 console.log(Object.keys(PAGES).length+' pages');
