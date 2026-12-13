@@ -5,7 +5,7 @@ window.UMS_PAGES={"student_home":"Student/index.html","fr_rpa":"ForFranchisor/Re
   const P=window.UMS_PAGES, ME=window.UMS_PAGE;
   const clean=u=>u.split('#')[0].split('?')[0];
   const here=clean(location.href);
-  const root=new URL('../', here);                      // …/Ums/Design/
+  const root=new URL('../', here);                      // …/Erp/Design/
   const urlOf=k=>k==='student_home'? new URL('Student/', root).href : new URL(P[k], root).href;
   const same=(a,b)=>a.replace(/index\.html$/,'')===b.replace(/index\.html$/,'');
   const links=document.querySelectorAll('.submenu[data-menu]');

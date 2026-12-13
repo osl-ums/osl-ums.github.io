@@ -1,4 +1,4 @@
-// Downloads-এর একক design ফাইল → Ums/Design/<Group>/<Page>.html + assets
+// Downloads-এর একক design ফাইল → Erp/Design/<Group>/<Page>.html + assets
 const fs=require('fs'),path=require('path');
 const [SRC,OUT]=process.argv.slice(2);
 let s=fs.readFileSync(SRC,'utf8');
@@ -30,15 +30,15 @@ for(const k in PAGES){
     .replace(/<\/body>/,'<script src="../assets/nav.js?v='+V+'"></script>\n</body>');
   // Student/ পাতা: শেষে / ছাড়া খুললে (…/Student) / যোগ করো, নইলে ../assets ভুল জায়গায় খোঁজে
   const slash=k==='student_home'?'<script>if(!/\\/(index\\.html)?$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>\n':'';
-  const out=(slash?page.replace('<head>','<head>\n'+slash):page).split('__V__').join(V).replace(/<title>[^<]*<\/title>/,'<title>'+(titles[k]||k).replace(/&/g,'&amp;')+' · Ums Design</title>');
+  const out=(slash?page.replace('<head>','<head>\n'+slash):page).split('__V__').join(V).replace(/<title>[^<]*<\/title>/,'<title>'+(titles[k]||k).replace(/&/g,'&amp;')+' · Erp Design</title>');
   fs.mkdirSync(path.join(OUT,path.dirname(PAGES[k])),{recursive:true});
   fs.writeFileSync(path.join(OUT,PAGES[k]),out);
 }
-// ৩. Ums/Design/index.html — গ্রুপ অনুযায়ী পাতার তালিকা
+// ৩. Erp/Design/index.html — গ্রুপ অনুযায়ী পাতার তালিকা
 const names={fr_rpa:'Receipt, Payment & Adjustment',fr_rpa_manage:'Manage Receipt, Payment & Adjustment',fr_summary:'Summary Report',fr_course:'Course Wise Calculation',fr_student:'Student Wise Calculation',
  fe_course:'Course Wise Calculation',fe_rpa:'Receipt, Payment & Adjustment',fe_rpa_manage:'Manage Receipt, Payment & Adjustment',fe_student:'Student Wise Calculation',fe_summary:'Summary Report',
  head_add:'Add Head Information',head_manage:'Manage Head',setup_all:'Bank Setup (All-in-One)',bname_add:'Add Bank',bname_manage:'Manage Bank',bbr_add:'Add Bank Branch',bbr_manage:'Manage Bank Branch',bank_add:'Add Bank Account Information',bank_manage:'Manage Bank Account'};
-let idx='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Ums › Design</title></head>\n<body style="font-family:sans-serif;padding:30px 40px;line-height:1.9">\n<h2>Ums › Design</h2>\n<p><a href="Student/">Student Area</a></p>\n';
+let idx='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Erp › Design</title></head>\n<body style="font-family:sans-serif;padding:30px 40px;line-height:1.9">\n<h2>Erp › Design</h2>\n<p><a href="Student/">Student Area</a></p>\n';
 for(const g in GROUPS){ idx+='<h3>'+g.replace(/([a-z])([A-Z])/g,'$1 $2')+'</h3>\n<ul>\n'; for(const k in GROUPS[g]) idx+='<li><a href="'+PAGES[k]+'">'+names[k].replace(/&/g,'&amp;')+'</a></li>\n'; idx+='</ul>\n'; }
 fs.writeFileSync(path.join(OUT,'index.html'),idx+'</body></html>\n');
 const RM=Object.assign({},PAGES); delete RM.student_home; fs.writeFileSync(path.join(OUT,'..','..','route-map.json'),JSON.stringify(RM));
