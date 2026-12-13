@@ -371,15 +371,15 @@
   .modal-title { font-size: 17px; font-weight: 700; color: #2d3748; margin-bottom: 12px; }
   .modal-msg { font-size: 15px; color: #333; margin-bottom: 20px; line-height: 1.55; }
   .modal-btns { display: flex; gap: 12px; justify-content: center; }
-  /* V4 · নতুন/বদলানো অংশে কমলা “V4” চিহ্ন (navbar-এর V4 mark বাটনে লুকানো/দেখানো যায় · শুরুতে Off) */
-  .v4m::before { content: 'V4'; display: inline-block; margin-right: 5px; padding: 0 5px; border-radius: 7px; background: #fff1e6; color: #d9480f; border: 1px solid #ffd8bf; font-size: 9.5px; font-weight: 700; letter-spacing: .3px; vertical-align: middle; line-height: 13px; }
-  body.v4off .v4m::before { display: none; }
+  /* Version mark · শেষ version-এ (VC_CURRENT) যা নতুন/বদলেছে তার পাশে কমলা version চিহ্ন (navbar-এর “<version> mark” বাটনে দেখানো/লুকানো · শুরুতে Off) */
+  .vmk::before { content: attr(data-vm); display: inline-block; margin-right: 5px; padding: 0 5px; border-radius: 7px; background: #fff1e6; color: #d9480f; border: 1px solid #ffd8bf; font-size: 9.5px; font-weight: 700; letter-spacing: .3px; vertical-align: middle; line-height: 13px; }
+  body.vmoff .vmk::before { display: none; }
   .mtable tfoot tr.mptotal td { background: #f7f9fc; font-weight: 700; border-top: 2px solid #9fb3cf; }
   .mtable tfoot tr.mgrand td { background: #eef3fa; font-weight: 800; }
   #detailsArea .mtable th, #detailsArea .mtable td { padding: 8px 8px; }   /* V4: Manage তালিকায় কলাম বেশি, তাই একটু কম padding */
   #detailsArea .iaction { gap: 12px; }
   .v4btn { display:flex; align-items:center; gap:6px; background: #e8590c; color:#fff; border:none; border-radius:8px; padding:5px 10px; margin-right:10px; cursor:pointer; font:inherit; font-size:12.5px; font-weight:700; }
-  body.v4off .v4btn { background: rgba(255,255,255,.12); color:#cfd8e6; }
+  body.vmoff .v4btn { background: rgba(255,255,255,.12); color:#cfd8e6; }
 
   /* ===== V4 · Money Receipt (30-11-26 requirement · Entry Page #1) ===== */
   .tb-print { margin-left: 14px; padding: 5px 13px; border: 1px solid #3c763d; background: #fff; color: #2f5f30; border-radius: 5px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700; }
