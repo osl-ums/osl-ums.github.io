@@ -721,9 +721,9 @@ function renderEntryFormNew(){
     const p2pSameScope = E.afProg && E.afSess && E.afProg===E.atProg && E.afSess===E.atSess;
     const p2pToCourses = coursesFor(E.eorg||'',E.atProg||'',E.atSess||'').filter(c=> !(p2pSameScope && c===E.afCourse));
     h+=txnDateRow();
-    h+=ef('Organization',true,efSel('ef_org',ORGS,E.eorg||'',"efSet('eorg',this.value)",'Select Organization'));
+    h+='<div class="efrow efblank"></div>';   // Transaction Date-এর ডান পাশ ফাঁকা
+    h+=ef('Organization',true,efSel('ef_org',ORGS,E.eorg||'',"efSet('eorg',this.value)",'Select Organization'));   // নিচের সারিতে: Organization | Franchisee Branch
     h+=ef('Franchisee Branch',true,efSel('ef_fb',FRANCHISEE_BRANCHES,'',null,'Select Franchisee Branch'));
-    h+='<div class="efrow efblank"></div>';   // ডান পাশ ফাঁকা · Franchisee Branch স্বাভাবিক চওড়া, নিচের From/To জোড়া ঠিক থাকে
     // each row: From (col 1) | To (col 2)
     h+=ef('Adjustment From · Program',true,efSel('ef_afp',programsFor(E.eorg||''),E.afProg||'',"efSet('afProg',this.value)",'Select Program'));
     h+=ef('Adjustment To · Program',true,efSel('ef_atp',programsFor(E.eorg||''),E.atProg||'',"efSet('atProg',this.value)",'Select Program'));
