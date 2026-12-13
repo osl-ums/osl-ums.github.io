@@ -2461,6 +2461,21 @@ window.togglePanelBody=(headEl,ev)=>{
 document.querySelectorAll('.pd-head').forEach(function(head){
   head.addEventListener('click',function(){ const body=this.nextElementSibling; const s=this.querySelector('span'); if(body.style.display==='none'){body.style.display='';s.textContent='−';}else{body.style.display='none';s.textContent='+';} });
 });
+/* V5 · ums-3-এর মতো: যে মেন্যু active শুধু তার group খোলা (−), বাকি group বন্ধ (+) · কোনো মেন্যু active না থাকলে সব বন্ধ
+   · মেন্যু বদলালেই (click, Edit → Add form, Course → Student) নতুন করে মেলায় · group-এর শিরোনামে click করে আগের মতো খোলা/বন্ধ করা যায় */
+function syncMenuGroups(){
+  const a=document.querySelector('.submenu.active');
+  const own=a?a.closest('.panel-def'):null;
+  document.querySelectorAll('.panel-def').forEach(function(p){
+    const body=p.querySelector('.pd-body'), s=p.querySelector('.pd-head span'); if(!body) return;
+    const open=(p===own); body.style.display=open?'':'none'; if(s) s.textContent=open?'−':'+';
+  });
+}
+(function(){ let lastActive, t;   // শুরুতে undefined: "কোনো মেন্যু active নয়" অবস্থাও একবার মেলানো হয়
+  new MutationObserver(function(){ clearTimeout(t); t=setTimeout(function(){
+    const a=document.querySelector('.submenu.active'); if(a===lastActive) return; lastActive=a; syncMenuGroups();
+  },0); }).observe(document.querySelector('.sidebar'),{subtree:true,attributes:true,attributeFilter:['class']});
+})();
 
 /* ============================================================
    INIT
