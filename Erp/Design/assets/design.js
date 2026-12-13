@@ -1498,14 +1498,14 @@ function renderDetailsTable(){
     ? ['SL','Transaction Date','Particulars','Organization','Program','Session','Course','Franchisee','Mode','Amount','Entry Date','Entry By','Action']
     : ['SL','Transaction Date','Organization','Program','Session','Course','Other Franchisee','Mode','Amount','Entry Date','Entry By','Action'];
   if(!all.length){ document.getElementById('detailsArea').innerHTML='<div class="mprompt">No entries found for the selected filters.</div>'; return; }
-  let h='<div class="mcount">Showing '+(start+1)+'·'+Math.min(start+pp,all.length)+' of '+all.length+' entries</div>';
-  h+='<div class="mtable-wrap"><table class="mtable"><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
+  const showing='<div class="mcount">Showing '+(start+1)+'·'+Math.min(start+pp,all.length)+' of '+all.length+' entries</div>';   // তালিকার নিচে, pager-এর বাঁ পাশে
+  let h='<div class="mtable-wrap"><table class="mtable"><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
      pageRows.map((r,i)=>manageRowHtml(r,start+i,isFr)).join('')+'</tbody>'+
      // V4 · Grand Total — ফিল্টার করা সব entry-র (সব পাতার) Amount যোগফল
      // V4 · Page Total — শুধু এই পাতার entry-গুলোর Amount যোগফল (Grand Total-এর উপরে)
      '<tfoot><tr class="mptotal"><td colspan="'+(isFr?9:8)+'" class="v4m" style="text-align:right">Page Total</td><td class="amt">'+pageRows.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr>'+
      '<tr class="mgrand"><td colspan="'+(isFr?9:8)+'" class="v4m" style="text-align:right">Grand Total</td><td class="amt">'+all.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr></tfoot></table></div>';
-  h+=buildManagePager(totalPages);
+  h+='<div class="mfoot">'+showing+buildManagePager(totalPages)+'</div>';
   document.getElementById('detailsArea').innerHTML=h;
 }
 function buildManagePager(totalPages){
