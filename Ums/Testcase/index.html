@@ -383,5 +383,46 @@ render();
 const fitHead=()=>document.documentElement.style.setProperty('--tbh',document.querySelector('.toolbar').offsetHeight+'px');
 fitHead(); window.addEventListener('resize',fitHead);
 </script>
+<script>
+/* V5 · Menu অনুযায়ী UMS-এর মতো path (Area / Controller / Action), যেমন /Ums/Testcase/Student/FranchisorTransaction/Create
+   · Menu বদলালে address bar-এ path বসে · ঐ লিংক সরাসরি খুললে / Refresh / Back করলে সেই Menu-র Test Case দেখায়
+   · একাধিক UMS পাতার TC (Summary, Report Period) ঐ সব পাতার path-এই খোলে · file:// থেকে খুললে #/Student/… */
+(function(){
+  const P={   // menuCode: [মূল path, অন্য যেসব UMS path-এও এই Menu খুলবে]
+    FRE:['/Student/FranchisorTransaction/Create'],
+    FRM:['/Student/FranchisorTransaction/Index'],
+    FEE:['/Student/FranchiseeReceive/Create'],
+    FEM:['/Student/FranchiseeReceive/Index'],
+    SUM:['/Student/FranchisorCalculation/Summary','/Student/FranchiseeCalculation/SummaryReport'],
+    RPT:['/Student/FranchisorCalculation/CourseWise','/Student/FranchisorCalculation/StudentWise','/Student/FranchiseeCalculation/CourseWiseCalculation','/Student/FranchiseeCalculation/StudentWiseCalculation'],
+    MRP:['/Student/FranchiseMoneyReceipt/Print']   // UMS-এ আলাদা পাতা নেই · Receipt Voucher print
+  };
+  const norm=p=>(p||'').split('?')[0].replace(/\/+$/,'').toLowerCase();
+  const BYPATH={}; for(const k in P) P[k].forEach(p=>BYPATH[norm(p)]=k);
+  const FILE=location.protocol==='file:';
+  let base=location.pathname, init=new URLSearchParams(location.search).get('p');
+  const i=base.search(/\/student\//i); if(!FILE && i>=0){ init=init||base.slice(i); base=base.slice(0,i); }
+  base=base.replace(/\/index\.html$/,'').replace(/\/$/,'');
+  if(!init && /^#\/student\//i.test(location.hash)) init=location.hash.slice(1);
+  const cur=()=>FILE?location.hash.slice(1):location.pathname.slice(base.length);
+  const urlOf=r=>FILE? location.pathname+location.search+(r?'#'+r:'') : (base+(r||'/'));
+  const sel=document.getElementById('fMenu');
+  const codeOfName=n=>Object.keys(M).find(k=>M[k]===n)||'';
+  function pathFor(code){ if(!code) return ''; const c=BYPATH[norm(cur())]; return c===code? P[code].find(p=>norm(p)===norm(cur())) : P[code][0]; }
+  function sync(push){
+    const code=codeOfName(sel.value), r=pathFor(code);
+    if(norm(cur())===norm(r) && (r || !cur() || cur()==='/')) return;
+    try{ history[push?'pushState':'replaceState'](null,'',urlOf(r)); }catch(e){}
+  }
+  function show(p){
+    const code=BYPATH[norm(p)]||''; sel.value=code?M[code]:''; render(); return code;
+  }
+  sel.addEventListener('change',()=>sync(true));
+  window.addEventListener('popstate',()=>show(cur()));
+  if(FILE) window.addEventListener('hashchange',()=>show(cur()));
+  const code=init?show(init):'';
+  try{ history.replaceState(null,'',urlOf(code? P[code].find(p=>norm(p)===norm(init)) : '')+(FILE?'':location.hash)); }catch(e){}
+})();
+</script>
 </body>
 </html>
