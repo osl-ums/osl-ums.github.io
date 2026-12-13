@@ -1844,6 +1844,18 @@ const ORG_MAP={"UDVASH":{"Engineering Admission Program":{"2025":["Engineering F
 })();
 const ORGS=Object.keys(ORG_MAP);
 mvSeedAllOptions();   // V5 · ORG_MAP তৈরি হওয়ার পর সব option-এর নমুনা data
+(function(){          // Manage-এর নমুনা data চলতি মাসে: পুরনো তারিখের ক্রম ঠিক রেখে চলতি মাসের ১ তারিখ … আজ-এর মধ্যে বসানো
+  const t=today(), first=t.slice(0,8)+'01', DAY=864e5;  // (Date From/To-এর default-ও এই সীমা, তাই পাতা খুলে View চাপলেই data আসে)
+  const D=x=>Date.UTC(+x.slice(0,4),+x.slice(5,7)-1,+x.slice(8,10)), iso=ms=>new Date(ms).toISOString().slice(0,10);
+  const all=[...MANAGE_ROWS.fr,...MANAGE_ROWS.fe], ds=all.map(r=>D(r.date)), mn=Math.min(...ds), mx=Math.max(...ds), span=D(t)-D(first);
+  all.forEach(r=>{
+    const nd=D(first)+Math.round((D(r.date)-mn)/((mx-mn)||1)*span/DAY)*DAY, shift=nd-D(r.date);
+    if(r.entryDate){ const ne=Math.max(nd,Math.min(D(t),D(r.entryDate.slice(0,10))+shift)); r.entryDate=iso(ne)+r.entryDate.slice(10); }   // Entry Date আজকের পরে যায় না
+    if(r.chequeDate) r.chequeDate=iso(D(r.chequeDate)+shift);
+    if(r.remarks==='June settlement') r.remarks='Monthly settlement';
+    r.date=iso(nd);
+  });
+})();
 (function(){          // নতুন নমুনাসহ সব entry-র Receipt No. আবার তারিখ অনুযায়ী ক্রমিক
   Object.keys(MR_SEQ).forEach(k=>delete MR_SEQ[k]);
   ['fr','fe'].forEach(k=>MANAGE_ROWS[k].slice().sort((a,b)=>(a.entryDate||a.date).localeCompare(b.entryDate||b.date))
