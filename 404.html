@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>
 <script>
-// GitHub Pages: …/franchise-design/Student/... সরাসরি খুললে এই পাতা আসে → design-এ ?p=<path> দিয়ে পাঠাও
 (function(){
   var p=location.pathname, i=p.search(/\/student\//i);
-  if(i>=0) location.replace(p.slice(0,i+1)+'?p='+encodeURIComponent(p.slice(i))+location.hash);
+  // আগের Design লিংক (/Ums/Design/Student/…) → নতুন পাতার ফাইল
+  var D={"/student/franchisortransaction/create":"For-Franchisor/Receipt-Payment-Adjustment.html","/student/franchisortransaction/index":"For-Franchisor/Manage-Receipt-Payment-Adjustment.html","/student/franchisorcalculation/summary":"For-Franchisor/Summary-Report.html","/student/franchisorcalculation/coursewise":"For-Franchisor/Course-Wise-Calculation.html","/student/franchisorcalculation/studentwise":"For-Franchisor/Student-Wise-Calculation.html","/student/franchiseecalculation/coursewisecalculation":"For-Franchisee/Course-Wise-Calculation.html","/student/franchiseereceive/create":"For-Franchisee/Receipt-Payment-Adjustment.html","/student/franchiseereceive/index":"For-Franchisee/Manage-Receipt-Payment-Adjustment.html","/student/franchiseecalculation/studentwisecalculation":"For-Franchisee/Student-Wise-Calculation.html","/student/franchiseecalculation/summaryreport":"For-Franchisee/Summary-Report.html","/student/franchisehead/create":"Head-Setup/Add-Head-Information.html","/student/franchisehead/index":"Head-Setup/Manage-Head.html","/student/franchisebank/create":"Bank-Account-Setup/Add-Bank.html","/student/franchisebank/index":"Bank-Account-Setup/Manage-Bank.html","/student/franchisebankbranch/create":"Bank-Account-Setup/Add-Bank-Branch.html","/student/franchisebankbranch/index":"Bank-Account-Setup/Manage-Bank-Branch.html","/student/franchisebankaccount/create":"Bank-Account-Setup/Add-Bank-Account-Information.html","/student/franchisebankaccount/index":"Bank-Account-Setup/Manage-Bank-Account.html","/student/franchisebanksetup/index":"Bank-Account-Setup/Bank-Setup-All-in-One.html"};
+  var d=p.search(/\/ums\/design\/student\//i);
+  if(d>=0){ var f=D[p.slice(d+11).replace(/\/+$/,"").toLowerCase()]; if(f){ location.replace(p.slice(0,d)+"/Ums/Design/"+f); return; } }
+  // Testcase ও অন্যরা: …/Student/… → ?p=<path>
+  if(i>=0) location.replace(p.slice(0,i+1)+"?p="+encodeURIComponent(p.slice(i))+location.hash);
 })();
 </script></head>
 <body style="font-family:sans-serif;padding:40px">Page not found.</body></html>

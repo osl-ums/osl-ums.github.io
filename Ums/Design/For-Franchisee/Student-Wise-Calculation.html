@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Franchisee Student Wise Calculation (For Franchisee) · Ums Design</title>
+<link rel="stylesheet" href="../assets/design.css">
+</head>
+<body>
+
+<div class="navbar">
+  <span class="brand">UMS DEV</span>
+  <span class="ver">v222.4<br>course-wise-payment-v4</span>
+  <nav class="modnav">
+    <a>Student</a><a>CRM</a><a>Exam</a><a>Teacher</a><a>Team</a><a>Inventory</a><a>Administration</a>
+  </nav>
+  <button class="v4btn" id="v4Btn" onclick="document.body.classList.toggle('v4off');this.textContent=document.body.classList.contains('v4off')?'V4 mark: Off':'V4 mark: On'" title="V4-এ যা নতুন/বদলেছে তার চিহ্ন দেখাও/লুকাও">V4 mark: On</button>
+  <button class="vc-chip" id="vcChip" onclick="vcToggle(event)" title="Version control">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6 3a3 3 0 0 0-1 5.83V15.2A3 3 0 1 0 9 18a3 3 0 0 0-2-2.82V13a3 3 0 0 1 3-3h4a5 5 0 0 0 5-4.9A3 3 0 1 0 15 5a3 3 0 0 0 .17 1H10a5 5 0 0 0-3 1V8.82A3 3 0 0 0 6 3Z"/></svg>
+    <span id="vcChipNo">v3.0</span><span class="cr">▾</span>
+  </button>
+  <div class="user">Demo Admin ▾ <span class="pw">⏻</span></div>
+</div>
+
+<div class="wrap">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <input class="searchbox" placeholder="🔍 Search By Menu..">
+    <div class="menu-group">
+      <div class="mg-head">Student</div>
+    </div>
+    <div class="panel-def">
+      <div class="pd-head">For Franchisor <span>−</span></div>
+      <div class="pd-body">
+        <a class="submenu" data-menu="fr_course">Course Wise Calculation</a>
+        <a class="submenu" data-menu="fr_rpa">Receipt, Payment &amp; Adjustment</a>
+        <a class="submenu" data-menu="fr_rpa_manage">Manage Receipt, Payment &amp; Adjustment</a>
+        <a class="submenu" data-menu="fr_student">Student Wise Calculation</a>
+        <a class="submenu" data-menu="fr_summary">Summary Report</a>
+      </div>
+    </div>
+    <div class="panel-def">
+      <div class="pd-head">For Franchisee <span>−</span></div>
+      <div class="pd-body">
+        <a class="submenu" data-menu="fe_course">Course Wise Calculation</a>
+        <a class="submenu" data-menu="fe_rpa">Receipt, Payment & Adjustment</a>
+        <a class="submenu" data-menu="fe_rpa_manage">Manage Receipt, Payment & Adjustment</a>
+        <a class="submenu" data-menu="fe_student">Student Wise Calculation</a>
+        <a class="submenu" data-menu="fe_summary">Summary Report</a>
+      </div>
+    </div>
+    <div class="panel-def">
+      <div class="pd-head">Bank Account Setup <span>−</span></div>
+      <div class="pd-body">
+        <a class="submenu" data-menu="setup_all">Bank Setup (All-in-One)</a>
+        <a class="submenu" data-menu="bname_add">Add Bank</a>
+        <a class="submenu" data-menu="bname_manage">Manage Bank</a>
+        <a class="submenu" data-menu="bbr_add">Add Bank Branch</a>
+        <a class="submenu" data-menu="bbr_manage">Manage Bank Branch</a>
+        <a class="submenu" data-menu="bank_add">Add Bank Account Information</a>
+        <a class="submenu" data-menu="bank_manage">Manage Bank Account</a>
+      </div>
+    </div>
+    <div class="panel-def">
+      <div class="pd-head">Head Setup <span>−</span></div>
+      <div class="pd-body">
+        <a class="submenu" data-menu="head_add">Add Head Information</a>
+        <a class="submenu" data-menu="head_manage">Manage Head</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+    <!-- Filter panel -->
+    <div class="panel panel-primary" id="filterPanel">
+      <div class="panel-heading" style="cursor:pointer" onclick="togglePanelBody(this,event)"><span id="pageTitle">Franchisee Course Wise Calculation</span><span style="display:flex;align-items:center;gap:16px"><span class="note-badge" id="noteBadgeF"></span><span class="toggle">−</span></span></div>
+      <div class="panel-body" id="filterBody">
+        <div class="filter-grid" id="filterGrid"></div>
+        <div class="center-row"><button class="btn" onclick="calculateReport()">Calculate</button></div>
+      </div>
+    </div>
+
+    <!-- Report type tabs -->
+    <div class="rtbar" id="rtbar"></div>
+
+    <!-- Report -->
+    <div class="panel" id="reportPanel">
+      <div class="panel-heading" id="reportHead" style="cursor:pointer" onclick="togglePanelBody(this,event)"><span id="reportName">Report</span><span style="display:flex;align-items:center;gap:16px"><span class="note-badge" id="noteBadgeR"></span><span class="panel-tools"><button class="ptool" onclick="doExport()" title="Export"><svg class="pico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> Export</button><button class="ptool" onclick="window.print()" title="Print"><svg class="pico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h13V3z"/></svg> Print</button></span><span class="toggle">−</span></span></div>
+      <div class="panel-body">
+        <div class="rephead" id="repHead"></div>
+        <div id="reportArea"></div>
+        <div class="notes" id="repNotes"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>window.UMS_PAGE="fe_student";</script>
+<script src="../assets/design.js"></script>
+<!-- ============ VERSION CONTROL ============ -->
+<style>
+  .vc-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:8px;padding:5px 10px;margin-right:12px;cursor:pointer;font:inherit;font-size:12.5px;}
+  .vc-chip:hover{background:rgba(255,255,255,.18);} .vc-chip .cr{opacity:.8;font-size:10px;} .vc-chip svg{color:#7fb0e6;}
+  .vc-mask{position:fixed;inset:0;background:rgba(15,20,30,.35);z-index:200;opacity:0;pointer-events:none;transition:.2s;}
+  .vc-mask.show{opacity:1;pointer-events:auto;}
+  .vc-drawer{position:fixed;top:0;right:0;height:100%;width:380px;max-width:93vw;background:#fff;z-index:201;box-shadow:-8px 0 30px rgba(0,0,0,.18);transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column;}
+  .vc-drawer.show{transform:none;}
+  .vc-drawer .dh{background:#2d3748;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;}
+  .vc-drawer .dh b{font-size:15px;} .vc-drawer .dh .sub{font-size:11px;color:#9fb0cc;} .vc-drawer .dh .x{margin-left:auto;cursor:pointer;font-size:22px;opacity:.85;line-height:1;}
+  .vc-body{flex:1;overflow-y:auto;padding:12px;}
+  .vc-ver{border:1px solid #dbe1ec;border-radius:10px;padding:11px 13px;margin-bottom:9px;cursor:pointer;transition:border-color .15s;}
+  .vc-ver:hover{border-color:#b9c9e0;} .vc-ver.sel{border-color:#428BCA;box-shadow:0 0 0 2px rgba(66,139,202,.16);}
+  .vc-ver .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .vc-ver .no{font-weight:700;font-size:14px;color:#2d3748;}
+  .vc-ver .bd{font-size:9.5px;font-weight:800;text-transform:uppercase;padding:2px 7px;border-radius:10px;}
+  .bd-cur{background:#2e9e5b;color:#fff;} .bd-arc{background:#e7edf6;color:#51617a;} .bd-noarc{background:#fbf3dd;color:#b8860b;}
+  .vc-ver .nm{font-size:12.5px;color:#334;margin-top:3px;font-weight:600;} .vc-ver .mt{font-size:11px;color:#8a93a3;margin-top:2px;}
+  .vc-ver .cl{margin:10px 0 0;padding:10px 0 0;border-top:1px dashed #dbe1ec;display:none;} .vc-ver.sel .cl{display:block;}
+  .vc-ver .cl ul{margin:0 0 9px;padding-left:18px;} .vc-ver .cl li{font-size:12.5px;color:#5b6576;margin:3px 0;}
+  .vc-open{background:#428BCA;color:#fff;border:none;border-radius:7px;padding:7px 13px;font:inherit;font-size:12.5px;cursor:pointer;font-weight:600;} .vc-open:hover{background:#357EBD;}
+  .vc-curnote{font-size:12px;color:#2e9e5b;font-weight:600;} .vc-noarc{font-size:12px;color:#b8860b;}
+  .vc-ov{position:fixed;inset:0;z-index:300;background:#fff;display:none;flex-direction:column;} .vc-ov.show{display:flex;}
+  .vc-ov .bar{background:#b8860b;color:#fff;padding:9px 16px;display:flex;align-items:center;gap:10px;font-size:13.5px;}
+  .vc-ov .bar b{font-weight:700;} .vc-ov .bar button{margin-left:auto;background:#fff;color:#2d3748;border:none;border-radius:7px;padding:6px 15px;font:inherit;font-weight:700;cursor:pointer;}
+  .vc-ov iframe{flex:1;border:none;width:100%;}
+</style>
+<div class="vc-mask" id="vcMask" onclick="vcClose()"></div>
+<!-- Bank Account — Details (read-only, audit info সহ) -->
+<div class="bd-mask" id="bankDetailMask" onclick="if(event.target===this)closeBankDetail()">
+  <div class="bd-box">
+    <div class="bd-head"><span>Bank Account Details</span><span class="bd-x" onclick="closeBankDetail()">&times;</span></div>
+    <div class="bd-body" id="bankDetailBody"></div>
+  </div>
+</div>
+
+<aside class="vc-drawer" id="vcDrawer">
+  <div class="dh">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="#7fb0e6"><path d="M6 3a3 3 0 0 0-1 5.83V15.2A3 3 0 1 0 9 18a3 3 0 0 0-2-2.82V13a3 3 0 0 1 3-3h4a5 5 0 0 0 5-4.9A3 3 0 1 0 15 5a3 3 0 0 0 .17 1H10a5 5 0 0 0-3 1V8.82A3 3 0 0 0 6 3Z"/></svg>
+    <div><b>Version Control</b><div class="sub">version পাল্টে আগের design দেখুন</div></div>
+    <span class="x" onclick="vcClose()">×</span>
+  </div>
+  <div class="vc-body" id="vcBody"></div>
+</aside>
+<div class="vc-ov" id="vcOv">
+  <div class="bar">👁 আপনি দেখছেন <b id="vcOvLbl"></b> · পুরনো (archived) version
+    <button onclick="vcBackCurrent()">← Current-এ ফিরুন</button></div>
+  <iframe id="vcFrame" title="version snapshot"></iframe>
+</div>
+<script>
+const VC_VERSIONS = [
+  {no:'V4', name:'তিন রকম তারিখ (30-11-26 requirement)', date:'2026-12-07', author:'Designer', status:'current', file:null,
+   changes:['<b>Money Receipt প্রিন্ট</b> (Entry Page #1 · Need to Discussion): Receive / Payment / Adjustment Save করলেই প্রিন্ট-উপযোগী রিসিট খোলে — Receive = Receipt Voucher, Payment = Payment Voucher, Adjustment = Adjustment Voucher · একটি কপি · টাকা অঙ্কে ও কথায় · ক্রমিক Receipt No. (FR-MR-2026-00001) · Manage-এর Action-এ 🖨 থেকে আবার প্রিন্ট (REPRINT) · Update-এর পর REVISED','Manage তালিকার নিচে <b>Page Total</b> (এই পাতার যোগফল), তার নিচে Grand Total','Summary Report (Franchisor ও Franchisee): Program / Session / Course-এ <b>All Program</b>, <b>All Session</b>, <b>All Course</b> option','Entry form: “Select Date” → <b>Transaction Date</b> (user দেবে · ভবিষ্যতের তারিখ নয়)','<b>Entry Date</b> সিস্টেম নিজে বসায় (Save-এর সময়) · Entry form-এ দেখায় না, শুধু Manage তালিকা ও Details-এ · Edit-এও বদলায় না','Bank mode-এ <b>Cheque Date</b> (বাধ্যতামূলক) · Cash/MFS-এ নেই','Manage: Transaction Date ও Entry Date কলাম; Date Type + Date From/To ফিল্টার','<b>Entry By</b>: যে user থেকে এন্ট্রি হয়েছে তার login email (ums-এর Created By-র মতো) — সিস্টেম নিজে বসায়; Manage-এ কলাম, Details-এ দেখায়','Manage ফিল্টারে Course-এর পরে <b>Franchisee Branch</b> ও <b>Receive Branch</b> (Franchisee পেজে Other Franchisee)','Manage তালিকার নিচে <b>Grand Total</b> (ফিল্টার করা সব entry-র Amount)','Receive/Payment/Adjustment Branch-এ Unmesh শাখা যোগ, নাম অনুযায়ী সাজানো','Entry Type = Program → Program Adjustment হলে Particulars-এ শুধু “All Particulars”','V4-এ বদলানো সব জায়গায় কমলা <b>V4</b> চিহ্ন · navbar-এর “V4 mark” বাটনে On/Off','Details-এ Entry Date ও Cheque Date; Creation Date-Time = Entry Date','নিয়ম: সব Report-এর Period <b>Transaction Date</b> ধরে চলবে (Report পেজের design বদলায়নি)']},
+  {no:'V3', name:'Q-Cash বাদ', date:'2026-10-06', author:'Designer', status:'archived', file:'Franchise_Calculation_Design Latest 5 (1) (1) 1.html',
+   changes:['<b>Q-Cash</b> সব জায়গা থেকে বাদ — Net Collection = Total Collection − Cash Back','“Net Collection” ও “Net Collection By” এর সব tooltip থেকে Q-Cash মোছা হয়েছে (Course Wise ও Student Wise, Franchisor ও Franchisee দুই দিকেই)','মূল সূত্র: Real Case Breakdown (client) — সেখানে শুধু Cash Back বিয়োগ, Q-Cash নেই','ⓘ tooltip-এর শেষের দাঁড়ি (।) বাদ']},
+  {no:'V2', name:'Course Wise Payment After 2026-07-15', date:'2026-07-16', author:'Designer', status:'archived', file:'versions/v2_2026-07-30.html',
+   changes:['“Report Type” → <b>“Transfer Type”</b>','Amount সবসময় <b>দশমিকের পর ২ ঘর</b> (17,000.00)','Net Collection = Total Collection − Cash Back − <b>Q-Cash</b>','Transfer Type নাম: Franchisee→All, Rajshahi→All, Other Franchisee→Own']},
+  {no:'V1', name:'Before 2026-07-15 (meeting-এর আগে)', date:'2026-07-15', author:'Designer', status:'archived', file:'versions/v2_2.html',
+   changes:['পুরনো নাম (Franchisee→Franchisor)','Amount ১ decimal (trailing zero বাদ)','Q-Cash ছিল না']},
+];
+let VC_CURRENT='V4', vcSel='V4';
+const vcBd = s=> s==='current'?'bd-cur': s==='noarc'?'bd-noarc':'bd-arc';
+const vcBdT = s=> s==='current'?'current': s==='noarc'?'no snapshot':'archived';
+function vcRenderBody(){
+  document.getElementById('vcBody').innerHTML = VC_VERSIONS.map(v=>{
+    const sel=v.no===vcSel; let action='';
+    if(v.status==='current') action='<div class="vc-curnote">✓ এখন এটাই দেখছেন (live)</div>';
+    else if(v.file) action='<button class="vc-open" onclick="event.stopPropagation();vcOpen(\''+v.file+'\',\''+v.no+'\')">এই version খুলুন →</button>';
+    else action='<div class="vc-noarc">⚑ snapshot archive করা নেই · শুধু changelog</div>';
+    return '<div class="vc-ver '+(sel?'sel':'')+'" onclick="vcSelect(\''+v.no+'\')">'+
+      '<div class="t"><span class="no">'+v.no+'</span><span class="bd '+vcBd(v.status)+'">'+vcBdT(v.status)+'</span></div>'+
+      '<div class="nm">'+v.name+'</div><div class="mt">'+v.date+' · '+v.author+'</div>'+
+      '<div class="cl"><ul>'+v.changes.map(c=>'<li>'+c+'</li>').join('')+'</ul>'+action+'</div></div>';
+  }).join('');
+}
+function vcSelect(no){ vcSel=no; vcRenderBody(); }
+function vcOpen(file,no){ const v=VC_VERSIONS.find(x=>x.no===no); document.getElementById('vcFrame').src=file; document.getElementById('vcOvLbl').textContent=no+' · '+v.name; document.getElementById('vcOv').classList.add('show'); vcClose(); }
+function vcBackCurrent(){ document.getElementById('vcOv').classList.remove('show'); document.getElementById('vcFrame').src='about:blank'; }
+function vcToggle(e){ if(e)e.stopPropagation(); const d=document.getElementById('vcDrawer'),m=document.getElementById('vcMask'); const open=!d.classList.contains('show'); d.classList.toggle('show',open); m.classList.toggle('show',open); if(open){vcSel=VC_CURRENT;vcRenderBody();} }
+function vcClose(){ document.getElementById('vcDrawer').classList.remove('show'); document.getElementById('vcMask').classList.remove('show'); }
+document.getElementById('vcChipNo').textContent=VC_CURRENT;
+vcRenderBody();
+</script>
+<script>
+/* V4 · কোন কোন অংশ V4-এ নতুন বা বদলেছে — লেবেল মিলিয়ে কমলা "V4" চিহ্ন বসায় (DOM বদলালেই আবার) */
+(function(){
+  const clean=t=>(t||"").split("*").join("").split(/\s+/).join(" ").trim();
+  const RULES=[
+    [".efrow > label",["Transaction Date","Cheque Date","Receive Branch","Payment Branch","Adjustment Branch"]],
+    [".mrow > label",["Particulars","Franchisee Branch","Franchisor Branch","Receive Branch","Other Franchisee","Date Type","Date From","Date To"]],
+    ["#detailsArea .mtable thead th",["Transaction Date","Entry Date","Entry By"]],
+    [".dgrid .dk",["Transaction Date :","Entry Date (System) :","Entry By :","Cheque Date :"]]
+  ];
+  function mark(){ RULES.forEach(([sel,names])=>document.querySelectorAll(sel).forEach(el=>{ if(!el.classList.contains("v4m") && names.includes(clean(el.textContent))) el.classList.add("v4m"); })); }
+  let t; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(mark,30); }).observe(document.body,{childList:true,subtree:true});
+  mark();
+})();
+</script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>
