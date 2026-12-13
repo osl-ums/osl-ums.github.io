@@ -40,4 +40,14 @@ window.UMS_PAGES={"student_home":"Student/index.html","fr_rpa":"ForFranchisor/Re
     const a=document.querySelector('.submenu.active[data-menu]'); if(!a) return; const k=a.getAttribute('data-menu');
     if(P[k] && !same(urlOf(k),clean(location.href))){ try{ history.replaceState(null,'',urlOf(k)); }catch(e){} }
   },0); }).observe(document.querySelector('.sidebar'),{subtree:true,attributes:true,attributeFilter:['class']});
+  // ৫. Design → ঐ মেন্যুর Testcase (navbar-এ '🧪 Test Case') · যে পাতার Test Case নেই সেখানে দেখায় না
+  const TCP={fr_course:'ForFranchisor/CourseWiseCalculation',fr_rpa:'ForFranchisor/ReceiptPaymentAdjustment',fr_rpa_manage:'ForFranchisor/ManageReceiptPaymentAdjustment',fr_student:'ForFranchisor/StudentWiseCalculation',fr_summary:'ForFranchisor/SummaryReport',
+    fe_course:'ForFranchisee/CourseWiseCalculation',fe_rpa:'ForFranchisee/ReceiptPaymentAdjustment',fe_rpa_manage:'ForFranchisee/ManageReceiptPaymentAdjustment',fe_student:'ForFranchisee/StudentWiseCalculation',fe_summary:'ForFranchisee/SummaryReport'};
+  const chip=document.getElementById('vcChip');
+  if(chip){ const tl=document.createElement('a'); tl.id='tcLink'; tl.textContent='🧪 Test Case'; tl.title='এই মেন্যুর Test Case';
+    tl.style.cssText='display:none;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:8px;padding:5px 10px;margin-right:10px;text-decoration:none;font-size:13px;font-weight:600';
+    chip.parentNode.insertBefore(tl,chip);
+    const setTc=()=>{ const a=document.querySelector('.submenu.active[data-menu]'); const k=a?a.getAttribute('data-menu'):ME; const p=TCP[k];
+      tl.style.display=p?'flex':'none'; if(p) tl.href=new URL('../Testcase/'+p+'.html',root).href; };
+    setTc(); new MutationObserver(setTc).observe(document.querySelector('.sidebar'),{subtree:true,attributes:true,attributeFilter:['class']}); }
 })();

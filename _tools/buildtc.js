@@ -1,7 +1,12 @@
 // Downloads-এর একক Test Case ফাইল → Erp/Testcase/<Group>/<Page>.html (Design-এর মতো) + All.html + index.html
-// node _tools/buildtc.js "<path>/v5_Franchise_Test_Cases.html" Erp/Testcase
+// node _tools/buildtc.js "<path>/v5_Franchise_Test_Cases.html" Erp/Testcase "<path>/v5_Franchise_Calculation_Design.html"
+// UMS-এর মতো navbar + menu sidebar (_tools/tcshell.js) · version Design-এর VC_VERSIONS থেকে (দুটো একই)
 const fs=require('fs'),path=require('path');
-const [SRC,OUT]=process.argv.slice(2);
+const [SRC,OUT,DESIGN]=process.argv.slice(2);
+const SH=require("./tcshell.js");
+const ds=fs.readFileSync(DESIGN,"utf8");
+const va=ds.indexOf("const VC_VERSIONS = ["), vb=ds.indexOf("\n];",va); if(va<0||vb<0) throw "VC_VERSIONS not found";
+const VERSIONS=eval(ds.slice(va+"const VC_VERSIONS = ".length,vb+3)); const VER=(ds.match(/let VC_CURRENT='([^']+)'/)||[])[1]; if(!VER) throw "VC_CURRENT not found";
 let s=fs.readFileSync(SRC,'utf8');
 // ১. পুরনো path-router script বাদ (এখন পাতা = ফাইল)
 s=s.replace(/<script>\s*\/\* V5 · Menu অনুযায়ী UMS-এর মতো path[\s\S]*?<\/script>\s*/,'');
@@ -32,13 +37,16 @@ const GROUPS={
 const esc=t=>t.replace(/&/g,'&amp;');
 const count=codes=>{ const raw=s.slice(s.indexOf('const RAW_ALL=['),s.indexOf('\n];',s.indexOf('const RAW_ALL=['))); return codes.reduce((n,c)=>n+(raw.match(new RegExp("^\\['"+c+"',",'gm'))||[]).length,0); };
 function page(rel,label,codes,designRel){
-  let h=s;
+  let h=s.replace(/<span id="tcVer">[^<]*<\/span>/,'<span id="tcVer">'+VER+'</span>');
+  const prefix=rel.includes('/')?'../':'';
+  h=h.replace('</style>','</style>\n'+SH.CSS);
+  if(!h.includes('<body>\n<div class="page">')) throw 'body/page not found';
+  h=h.replace('<body>\n<div class="page">','<body class="ums-shell">\n'+SH.open(prefix,codes?rel.replace(/\.html$/,''):'All',designRel?prefix+'../Design/'+designRel:'',VER)+'<div class="page">');
+  h=h.replace('<script>\nconst F=',SH.CLOSE+'<script>\nconst F=');
+  h=h.replace('</body>',SH.script(VERSIONS,VER)+'</body>');
   if(codes) h=h.replace('<script>\nconst F=','<script>window.TC_PAGE='+JSON.stringify({codes})+';</script>\n<script>\nconst F=');
   h=h.replace(/<title>[^<]*<\/title>/,'<title>'+esc(label)+' · Erp Testcase</title>');
   h=h.replace(/(<h1>Test Case Document — Franchise Calculation \(V4\))<\/h1>/,'$1'+(codes?' · '+esc(label):'')+'</h1>');
-  const nav='<div class="sub" style="margin-top:4px"><a href="'+(rel.includes('/')?'../':'./')+'">Erp › Testcase</a>'+
-    (designRel?' · Design: <a href="'+(rel.includes('/')?'../':'')+'../Design/'+designRel+'">'+designRel.replace(/\.html$/,'')+'</a>':'')+'</div>';
-  h=h.replace(/(<div class="sub">Student › [^<]*<\/div>)/,'$1\n    '+nav);
   if(codes && !h.includes('window.TC_PAGE=')) throw 'TC_PAGE not injected';
   fs.mkdirSync(path.dirname(path.join(OUT,rel)),{recursive:true}); fs.writeFileSync(path.join(OUT,rel),h);
 }
@@ -46,7 +54,10 @@ const MAP={};
 for(const g in GROUPS) for(const [file,label,codes,design] of GROUPS[g].pages){
   const rel=g+'/'+file+'.html'; MAP[rel]=codes; page(rel,GROUPS[g].label+' › '+label,codes,g+'/'+design+'.html'); }
 page('All.html','সব Test Case',null,null);
-let idx='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Erp › Testcase</title></head>\n<body style="font-family:sans-serif;padding:30px 40px;line-height:1.9">\n<h2>Erp › Testcase</h2>\n<p><a href="All.html">সব Test Case একসাথে</a> ('+count(['FRE','FEE','FRM','FEM','SUM','RPT','MRP'])+')</p>\n';
+{ const head=s.slice(0,s.indexOf('<body>')).replace('</style>','</style>\n'+SH.CSS).replace(/<title>[^<]*<\/title>/,'<title>Student Home Page · Erp Testcase</title>');
+  const html=head+'<body class="ums-shell">\n'+SH.open('../','Student','',VER)+'<div class="stu-jumbo"><h1>Student Area</h1></div><div class="stu-foot">&copy; '+new Date().getFullYear()+' - UMS DEV</div>\n'+SH.CLOSE+SH.script(VERSIONS,VER)+'</body>\n</html>\n';
+  fs.mkdirSync(path.join(OUT,'Student'),{recursive:true}); fs.writeFileSync(path.join(OUT,'Student','index.html'),html); }
+let idx='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Erp › Testcase</title></head>\n<body style="font-family:sans-serif;padding:30px 40px;line-height:1.9">\n<h2>Erp › Testcase</h2>\n<p>Version '+VER+' · <a href="Student/">Student Area</a></p>\n<p><a href="All.html">সব Test Case একসাথে</a> ('+count(['FRE','FEE','FRM','FEM','SUM','RPT','MRP'])+')</p>\n';
 for(const g in GROUPS){ idx+='<h3>'+GROUPS[g].label+'</h3>\n<ul>\n'; for(const [file,label,codes] of GROUPS[g].pages) idx+='<li><a href="'+g+'/'+file+'.html">'+esc(label)+'</a> ('+count(codes)+')</li>\n'; idx+='</ul>\n'; }
 fs.writeFileSync(path.join(OUT,'index.html'),idx+'</body></html>\n');
 console.log(Object.keys(MAP).length+' pages + All.html');

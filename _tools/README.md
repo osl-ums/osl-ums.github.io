@@ -11,9 +11,13 @@ Erp/Testcase/index.html is the test-case file copied as is.
 
 # Rebuild Erp/Testcase from the single test-case file
 
-    node _tools/buildtc.js "<path>/v5_Franchise_Test_Cases.html" Erp/Testcase
+    node _tools/buildtc.js "<path>/v5_Franchise_Test_Cases.html" Erp/Testcase "<path>/v5_Franchise_Calculation_Design.html"
 
 One page per design page that has test cases (`Erp/Testcase/<Group>/<Page>.html`,
 MoneyReceiptPrint.html in both groups), `All.html` with every case, and an
 index. Status/Remarks are kept per TC ID in localStorage, so they are shared by
 all pages. Run make404.js afterwards.
+
+Testcase pages get a UMS-style navbar and menu sidebar from `_tools/tcshell.js`.
+The version (chip and the TC header) comes from the design's `VC_VERSIONS` /
+`VC_CURRENT`, so design and test cases always show the same MAJOR.MINOR.PATCH.
