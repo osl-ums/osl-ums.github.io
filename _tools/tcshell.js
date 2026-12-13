@@ -25,7 +25,7 @@ const CSS=`<style id="umsShell">
   .ums-shell .page{max-width:none;padding:14px 18px 40px 10px}
   .ums-shell .toolbar{top:50px}
   .ums-shell .tc thead th{top:calc(50px + var(--tbh,52px))}
-  .searchbox{width:100%;padding:6px 10px;border:1px solid #ccc;border-radius:4px;font-size:13px;margin-bottom:8px}
+  .searchbox{width:100%;padding:6px 10px 6px 30px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cline x1='16' y1='16' x2='21' y2='21'/%3E%3C/svg%3E") no-repeat 9px center;border:1px solid #ccc;border-radius:4px;font-size:13px;margin-bottom:8px}
   .menu-group{border:1px solid #2d3748;border-radius:4px;margin-bottom:6px;overflow:hidden}
   .menu-group>.mg-head{display:block;background:#2d3748;color:#fff;font-size:14px;font-weight:500;padding:8px 12px;text-decoration:none}
   .panel-def{border:1px solid #ddd;border-radius:4px;margin-bottom:4px;overflow:hidden;background:#fff}
@@ -59,7 +59,7 @@ const CSS=`<style id="umsShell">
 const ICON='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6 3a3 3 0 0 0-1 5.83V15.2A3 3 0 1 0 9 18a3 3 0 0 0-2-2.82V13a3 3 0 0 1 3-3h4a5 5 0 0 0 5-4.9A3 3 0 1 0 15 5a3 3 0 0 0 .17 1H10a5 5 0 0 0-3 1V8.82A3 3 0 0 0 6 3z"/></svg>';
 // active = 'ForFranchisor/MoneyReceiptPrint' · 'All' · 'Student' · designHref = এই পাতার Design (আপেক্ষিক) বা ''
 function open(prefix,active,designHref,ver){
-  let side='<aside class="sidebar">\n  <input class="searchbox" placeholder="🔍 Search By Menu.." oninput="tcMenuSearch(this.value)">\n  <div class="menu-group"><a class="mg-head" href="'+prefix+'Student/">Student</a></div>\n';
+  let side='<aside class="sidebar">\n  <input class="searchbox" placeholder="Search By Menu.." oninput="tcMenuSearch(this.value)">\n  <div class="menu-group"><a class="mg-head" href="'+prefix+'Student/">Student</a></div>\n';
   for(const [g,label,pages] of SIDEBAR){
     const isOpen=active.startsWith(g+'/');
     side+='  <div class="panel-def">\n    <div class="pd-head" onclick="tcToggle(this)">'+label+' <span>'+(isOpen?'−':'+')+'</span></div>\n    <div class="pd-body"'+(isOpen?'':' style="display:none"')+'>\n';
