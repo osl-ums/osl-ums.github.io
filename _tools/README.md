@@ -20,4 +20,4 @@ all pages. Run make404.js afterwards.
 
 Testcase pages get a UMS-style navbar and menu sidebar from `_tools/tcshell.js`.
 The version (chip and the TC header) comes from the design's `VC_VERSIONS` /
-`VC_CURRENT`, so design and test cases always show the same MAJOR.MINOR.PATCH.
+`VC_CURRENT`, so design and test cases always show the same version (v1.0.x, +1 per change).

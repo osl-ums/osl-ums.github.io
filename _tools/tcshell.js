@@ -75,7 +75,7 @@ function open(prefix,active,designHref,ver){
 const CLOSE='</main>\n</div>\n';
 function script(versions,cur){
   return `<div class="vc-mask" id="tcVcMask" onclick="tcVcClose()"></div>
-<aside class="vc-drawer" id="tcVcDrawer"><div class="dh">${ICON}<div><b>Version</b><div class="s">Design ও Testcase-এর একই version · MAJOR.MINOR.PATCH</div></div><span class="x" onclick="tcVcClose()">×</span></div><div class="vc-body" id="tcVcBody"></div></aside>
+<aside class="vc-drawer" id="tcVcDrawer"><div class="dh">${ICON}<div><b>Version</b><div class="s">Design ও Testcase-এর একই version · v1.0.x</div></div><span class="x" onclick="tcVcClose()">×</span></div><div class="vc-body" id="tcVcBody"></div></aside>
 <script>
 /* UMS খোলস: group খোলা/বন্ধ · মেন্যু খোঁজা · version তালিকা */
 function tcToggle(h){ const b=h.nextElementSibling, s=h.querySelector('span'); const hide=b.style.display!=='none'; b.style.display=hide?'none':''; s.textContent=hide?'+':'−'; }
