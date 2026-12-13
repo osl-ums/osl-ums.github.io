@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Franchisee Student Wise Calculation (For Franchisor) · Erp Design</title>
-<link rel="stylesheet" href="../assets/design.css?v=076f6f1f">
+<link rel="stylesheet" href="../assets/design.css?v=238e6b25">
 </head>
 <body class="v4off">
 
@@ -16,7 +16,7 @@
   <button class="v4btn" id="v4Btn" onclick="document.body.classList.toggle('v4off');this.textContent=document.body.classList.contains('v4off')?'V4 mark: Off':'V4 mark: On'" title="V4-এ যা নতুন/বদলেছে তার চিহ্ন দেখাও/লুকাও">V4 mark: Off</button>
   <button class="vc-chip" id="vcChip" onclick="vcToggle(event)" title="Version control">
     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6 3a3 3 0 0 0-1 5.83V15.2A3 3 0 1 0 9 18a3 3 0 0 0-2-2.82V13a3 3 0 0 1 3-3h4a5 5 0 0 0 5-4.9A3 3 0 1 0 15 5a3 3 0 0 0 .17 1H10a5 5 0 0 0-3 1V8.82A3 3 0 0 0 6 3Z"/></svg>
-    <span id="vcChipNo">v1.0.5</span><span class="cr">▾</span>
+    <span id="vcChipNo">v1.0.6</span><span class="cr">▾</span>
   </button>
   <div class="user">Demo Admin ▾ <span class="pw">⏻</span></div>
 </div>
@@ -96,7 +96,7 @@
 </div>
 
 <script>window.UMS_PAGE="fr_student";</script>
-<script src="../assets/design.js?v=076f6f1f"></script>
+<script src="../assets/design.js?v=238e6b25"></script>
 <!-- ============ VERSION CONTROL ============ -->
 <style>
   .vc-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:8px;padding:5px 10px;margin-right:12px;cursor:pointer;font:inherit;font-size:12.5px;}
@@ -147,10 +147,12 @@
   <iframe id="vcFrame" title="version snapshot"></iframe>
 </div>
 <script>
-// Design ও Testcase-এর একটাই version · v1.0.x format · যেকোনো বদলে দুটোরই নম্বর একসাথে শেষ সংখ্যায় ১ বাড়ে (v1.0.5 → v1.0.6)
+// Design ও Testcase-এর একটাই version · v1.0.x format · যেকোনো বদলে দুটোরই নম্বর একসাথে শেষ সংখ্যায় ১ বাড়ে (v1.0.6 → v1.0.7)
 // নতুনটা সবার উপরে, status:'current' · আগেরটা 'archived'
 const VC_VERSIONS = [
-  {no:'v1.0.5', name:'Testcase menu-তে “সব” → “All”', date:'2026-12-13', author:'Designer', status:'current', file:null,
+  {no:'v1.0.6', name:'Manage পাতায় Date From/To-তে চলতি মাস', date:'2026-12-13', author:'Designer', status:'current', file:null,
+   changes:['Manage · Receipt, Payment & Adjustment (For Franchisor ও For Franchisee): Date From = চলতি মাসের ১ তারিখ, Date To = আজ (default)','মাসের ১ তারিখে খুললে দুটোই একই দিন (যেমন 2026-12-01 to 2026-12-01)','Version নম্বর v1.0.x ক্রমে: আগের V1–V4 = v1.0.0–v1.0.3']},
+  {no:'v1.0.5', name:'Testcase menu-তে “সব” → “All”', date:'2026-12-13', author:'Designer', status:'archived', file:null,
    changes:['Testcase-এর sidebar-এ “সব” group-এর নাম <b>All</b>, ভেতরের মেন্যু <b>All Test Case</b>']},
   {no:'v1.0.4', name:'Design ও Testcase একসাথে · পাতা অনুযায়ী ফাইল', date:'2026-12-13', author:'Designer', status:'archived', file:null,
    changes:['<b>Design ও Testcase-এর একটাই version</b> — আগের V1–V4 এখন v1.0.0–v1.0.3 · এখন থেকে দুটোর নম্বর একসাথে বাড়বে','Receipt-এ <b>Remarks</b> সারি সবসময় · ফাঁকা হলে “—”','Sidebar-এ শুধু active মেন্যুর group খোলা, বাকি বন্ধ (ums-3-এর মতো)','<b>V4 mark</b> শুরুতে Off','Navbar থেকে “v222.4 / course-wise-payment-v4” সরানো','Hosting: <b>osl-ums.github.io/Erp/Design</b> — প্রতিটা পাতা আলাদা ফাইল (মেন্যু group অনুযায়ী folder) · Student Area পাতা','Testcase: <b>osl-ums.github.io/Erp/Testcase</b> — পাতা অনুযায়ী আলাদা ফাইল, UMS-এর মতো navbar ও menu']},
@@ -163,7 +165,7 @@ const VC_VERSIONS = [
   {no:'v1.0.0', name:'Before 2026-07-15 (meeting-এর আগে)', date:'2026-07-15', author:'Designer', status:'archived', file:'versions/v2_2.html',
    changes:['পুরনো নাম (Franchisee→Franchisor)','Amount ১ decimal (trailing zero বাদ)','Q-Cash ছিল না']},
 ];
-let VC_CURRENT='v1.0.5', vcSel='v1.0.5';
+let VC_CURRENT='v1.0.6', vcSel='v1.0.6';
 const vcBd = s=> s==='current'?'bd-cur': s==='noarc'?'bd-noarc':'bd-arc';
 const vcBdT = s=> s==='current'?'current': s==='noarc'?'no snapshot':'archived';
 function vcRenderBody(){
@@ -201,6 +203,6 @@ vcRenderBody();
   mark();
 })();
 </script>
-<script src="../assets/nav.js?v=076f6f1f"></script>
+<script src="../assets/nav.js?v=238e6b25"></script>
 </body>
 </html>

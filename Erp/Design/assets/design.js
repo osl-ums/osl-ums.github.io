@@ -1460,8 +1460,8 @@ function renderManage(kind){
     (kind==='fr' ? row('Receive Branch',sel('mf_tb',OUR_BRANCHES,'All Receive Branch')) : '')+
     row('Receive Mode',sel('mf_mode',['Cash','Bank','MFS'],'All Mode'))+
     row('Date Type','<select id="mf_dtype"><option>Transaction Date</option><option>Entry Date</option></select>')+
-    row('Date From',dateBox('mf_from',''))+
-    row('Date To',dateBox('mf_to',''))+
+    row('Date From',dateBox('mf_from',today().slice(0,8)+'01'))+   // default: চলতি মাসের ১ তারিখ
+    row('Date To',dateBox('mf_to',today()))+   // default: আজ
     row('Display Per Page','<input type="number" id="mf_pp" value="100" min="1">')+
     '</div><div class="mfbtn-row"><button class="btn" onclick="manageView(\''+kind+'\')">View</button></div>';
   let h='<div class="panel panel-primary"><div class="panel-heading" style="cursor:pointer" onclick="togglePanelBody(this,event)"><span>'+mMTitle(kind)+'</span><span class="toggle">−</span></div><div class="panel-body" id="mFilterBody">'+filter+'</div></div>'+
