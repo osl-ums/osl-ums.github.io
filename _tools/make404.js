@@ -1,0 +1,26 @@
+// 404.html: পুরনো লিংক → এখনকার পাতার ফাইল · বাকি …/Student/… → ?p=<path> (Testcase)
+// node _tools/make404.js   (build.js চালানোর পরে, repo-র root থেকে)
+const fs=require('fs');
+const NOW=JSON.parse(fs.readFileSync('route-map.json','utf8'));            // build.js লেখে
+const HY=JSON.parse(fs.readFileSync('_tools/old-hyphen-map.json','utf8'));  // আগের hyphen-যুক্ত নাম
+const ST={fr_rpa:'/Student/FranchisorTransaction/Create',fr_rpa_manage:'/Student/FranchisorTransaction/Index',fr_summary:'/Student/FranchisorCalculation/Summary',fr_course:'/Student/FranchisorCalculation/CourseWise',fr_student:'/Student/FranchisorCalculation/StudentWise',
+ fe_course:'/Student/FranchiseeCalculation/CourseWiseCalculation',fe_rpa:'/Student/FranchiseeReceive/Create',fe_rpa_manage:'/Student/FranchiseeReceive/Index',fe_student:'/Student/FranchiseeCalculation/StudentWiseCalculation',fe_summary:'/Student/FranchiseeCalculation/SummaryReport',
+ head_add:'/Student/FranchiseHead/Create',head_manage:'/Student/FranchiseHead/Index',bname_add:'/Student/FranchiseBank/Create',bname_manage:'/Student/FranchiseBank/Index',bbr_add:'/Student/FranchiseBankBranch/Create',bbr_manage:'/Student/FranchiseBankBranch/Index',bank_add:'/Student/FranchiseBankAccount/Create',bank_manage:'/Student/FranchiseBankAccount/Index',setup_all:'/Student/FranchiseBankSetup/Index'};
+const D={}; for(const k in NOW){ D[ST[k].toLowerCase()]=NOW[k]; D['/'+HY[k].toLowerCase()]=NOW[k]; }
+const h=`<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>
+<script>
+(function(){
+  var p=location.pathname;
+  // আগের Design লিংক (/Ums/Design/Student/… বা hyphen-যুক্ত ফাইল) → এখনকার পাতার ফাইল
+  var D=${JSON.stringify(D)};
+  var d=p.search(/\\/ums\\/design\\//i);
+  if(d>=0){ var f=D[p.slice(d+11).replace(/\\/+$/,"").toLowerCase()]; if(f){ location.replace(p.slice(0,d)+"/Ums/Design/"+f+location.hash); return; } }
+  // Testcase ও অন্যরা: …/Student/… → ?p=<path>
+  var i=p.search(/\\/student\\//i);
+  if(i>=0) location.replace(p.slice(0,i+1)+"?p="+encodeURIComponent(p.slice(i))+location.hash);
+})();
+</script></head>
+<body style="font-family:sans-serif;padding:40px">Page not found.</body></html>
+`;
+fs.writeFileSync('404.html',h); fs.unlinkSync('route-map.json'); console.log('404.html: '+Object.keys(D).length+' old links');

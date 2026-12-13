@@ -12,10 +12,10 @@ const sc=s.indexOf('<script>'), sce=s.indexOf('</script>',sc);
 const js=s.slice(sc+8,sce);
 if(!js.includes('const MENU_META')) throw 'main script not found';
 const GROUPS={
-  'For-Franchisor':{fr_rpa:'Receipt-Payment-Adjustment',fr_rpa_manage:'Manage-Receipt-Payment-Adjustment',fr_summary:'Summary-Report',fr_course:'Course-Wise-Calculation',fr_student:'Student-Wise-Calculation'},
-  'For-Franchisee':{fe_course:'Course-Wise-Calculation',fe_rpa:'Receipt-Payment-Adjustment',fe_rpa_manage:'Manage-Receipt-Payment-Adjustment',fe_student:'Student-Wise-Calculation',fe_summary:'Summary-Report'},
-  'Head-Setup':{head_add:'Add-Head-Information',head_manage:'Manage-Head'},
-  'Bank-Account-Setup':{setup_all:'Bank-Setup-All-in-One',bname_add:'Add-Bank',bname_manage:'Manage-Bank',bbr_add:'Add-Bank-Branch',bbr_manage:'Manage-Bank-Branch',bank_add:'Add-Bank-Account-Information',bank_manage:'Manage-Bank-Account'}
+  'ForFranchisor':{fr_rpa:'ReceiptPaymentAdjustment',fr_rpa_manage:'ManageReceiptPaymentAdjustment',fr_summary:'SummaryReport',fr_course:'CourseWiseCalculation',fr_student:'StudentWiseCalculation'},
+  'ForFranchisee':{fe_course:'CourseWiseCalculation',fe_rpa:'ReceiptPaymentAdjustment',fe_rpa_manage:'ManageReceiptPaymentAdjustment',fe_student:'StudentWiseCalculation',fe_summary:'SummaryReport'},
+  'HeadSetup':{head_add:'AddHeadInformation',head_manage:'ManageHead'},
+  'BankAccountSetup':{setup_all:'BankSetupAllInOne',bname_add:'AddBank',bname_manage:'ManageBank',bbr_add:'AddBankBranch',bbr_manage:'ManageBankBranch',bank_add:'AddBankAccountInformation',bank_manage:'ManageBankAccount'}
 };
 const PAGES={}; for(const g in GROUPS) for(const k in GROUPS[g]) PAGES[k]=g+'/'+GROUPS[g][k]+'.html';
 const NAV=fs.readFileSync(path.join(__dirname,'nav.js'),'utf8');
@@ -36,7 +36,7 @@ const names={fr_rpa:'Receipt, Payment & Adjustment',fr_rpa_manage:'Manage Receip
  fe_course:'Course Wise Calculation',fe_rpa:'Receipt, Payment & Adjustment',fe_rpa_manage:'Manage Receipt, Payment & Adjustment',fe_student:'Student Wise Calculation',fe_summary:'Summary Report',
  head_add:'Add Head Information',head_manage:'Manage Head',setup_all:'Bank Setup (All-in-One)',bname_add:'Add Bank',bname_manage:'Manage Bank',bbr_add:'Add Bank Branch',bbr_manage:'Manage Bank Branch',bank_add:'Add Bank Account Information',bank_manage:'Manage Bank Account'};
 let idx='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Ums › Design</title></head>\n<body style="font-family:sans-serif;padding:30px 40px;line-height:1.9">\n<h2>Ums › Design</h2>\n';
-for(const g in GROUPS){ idx+='<h3>'+g.replace(/-/g,' ')+'</h3>\n<ul>\n'; for(const k in GROUPS[g]) idx+='<li><a href="'+PAGES[k]+'">'+names[k].replace(/&/g,'&amp;')+'</a></li>\n'; idx+='</ul>\n'; }
+for(const g in GROUPS){ idx+='<h3>'+g.replace(/([a-z])([A-Z])/g,'$1 $2')+'</h3>\n<ul>\n'; for(const k in GROUPS[g]) idx+='<li><a href="'+PAGES[k]+'">'+names[k].replace(/&/g,'&amp;')+'</a></li>\n'; idx+='</ul>\n'; }
 fs.writeFileSync(path.join(OUT,'index.html'),idx+'</body></html>\n');
 fs.writeFileSync(path.join(OUT,'..','..','route-map.json'),JSON.stringify(PAGES));
 console.log(Object.keys(PAGES).length+' pages');

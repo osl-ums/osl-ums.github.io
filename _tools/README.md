@@ -4,7 +4,7 @@
 
 Splits the design into one page per menu (`Ums/Design/<Group>/<Page>.html`),
 `Ums/Design/assets/{design.css,design.js,nav.js}` and `Ums/Design/index.html`.
-It also writes `route-map.json` at the repo root (used to build the old-link
-map in 404.html); delete it after use.
+Then run `node _tools/make404.js` (uses the `route-map.json` that build.js writes, then deletes it) to
+rebuild 404.html: old /Ums/Design/Student/… links and old hyphenated file names go to the current files.
 
 Ums/Testcase/index.html is the test-case file copied as is.
