@@ -2,7 +2,9 @@
 // buildtc.js এটা ব্যবহার করে · page(): prefix = এই পাতা থেকে Erp/Testcase/-এর আপেক্ষিক পথ ('' বা '../')
 const SIDEBAR=[
   ['ForFranchisee','For Franchisee',[['CourseWiseCalculation','Course Wise Calculation'],['ReceiptPaymentAdjustment','Receipt, Payment & Adjustment'],['ManageReceiptPaymentAdjustment','Manage Receipt, Payment & Adjustment'],['MoneyReceiptPrint','Money Receipt Print'],['StudentWiseCalculation','Student Wise Calculation'],['SummaryReport','Summary Report']]],
-  ['ForFranchisor','For Franchisor',[['ReceiptPaymentAdjustment','Receipt, Payment & Adjustment'],['ManageReceiptPaymentAdjustment','Manage Receipt, Payment & Adjustment'],['MoneyReceiptPrint','Money Receipt Print'],['SummaryReport','Summary Report'],['CourseWiseCalculation','Course Wise Calculation'],['StudentWiseCalculation','Student Wise Calculation']]]
+  ['ForFranchisor','For Franchisor',[['ReceiptPaymentAdjustment','Receipt, Payment & Adjustment'],['ManageReceiptPaymentAdjustment','Manage Receipt, Payment & Adjustment'],['MoneyReceiptPrint','Money Receipt Print'],['SummaryReport','Summary Report'],['CourseWiseCalculation','Course Wise Calculation'],['StudentWiseCalculation','Student Wise Calculation']]],
+  ['Setup','Setup',[['HeadBankSetup','Head ও Bank Account Setup']]],
+  ['Common','সব পাতা',[['MenuCopy','Menu ও Copy']]]
 ];
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const CSS=`<style id="umsShell">

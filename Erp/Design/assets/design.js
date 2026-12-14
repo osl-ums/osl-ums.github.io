@@ -1547,21 +1547,21 @@ window.manageDetails=(idx)=>{
   } else {
     f.push([/^Payment/.test(r.particular||'')?'Payment Mode':'Receive Mode', r.mode]);
     if(r.mode==='Bank'){
-      f.push(['Deposited Bank', r.depositedBank||'·']);
-      f.push(['Deposited Bank Branch', r.depositedBranch||'·']);
-      f.push(['Deposited Bank Account No.', r.depositedAcc||'·']);
-      f.push(['Depositor Bank', r.depositorBank||'·']);
-      f.push(['Depositor Bank Branch', r.depositorBranch||'·']);
-      f.push(['Depositor Bank Account No.', r.depositorAcc||'·']);
-      f.push(['Cheque / Instrument No.', r.chequeNo||'·']);
-      f.push(['Cheque Date', r.chequeDate||'·']);
+      f.push(['Deposited Bank', r.depositedBank||'—']);
+      f.push(['Deposited Bank Branch', r.depositedBranch||'—']);
+      f.push(['Deposited Bank Account No.', r.depositedAcc||'—']);
+      f.push(['Depositor Bank', r.depositorBank||'—']);
+      f.push(['Depositor Bank Branch', r.depositorBranch||'—']);
+      f.push(['Depositor Bank Account No.', r.depositorAcc||'—']);
+      f.push(['Cheque / Instrument No.', r.chequeNo||'—']);
+      f.push(['Cheque Date', r.chequeDate||'—']);
     } else if(r.mode==='MFS'){
-      f.push(['MFS Account No', r.mfsAcc||'·']);
+      f.push(['MFS Account No', r.mfsAcc||'—']);
     }
     f.push(['Amount', Number(r.amount).toLocaleString()]);
-    if(isFr) f.push(['Receive Branch', r.ourBranch||'·']);
+    if(isFr) f.push(['Receive Branch', r.ourBranch||'—']);
   }
-  f.push(['Remarks', r.remarks||'·']);
+  f.push(['Remarks', r.remarks||'—']);
   const cb=r.createdBy||userTxt(r.entryBy), mb=r.modifiedBy||userTxt(r.entryBy);
   const ct=r.createdTime||r.entryDate||(r.date+' 10:15 AM'), mt=r.modifiedTime||((r.entryDate||r.date).slice(0,10)+' 03:40 PM');   // Creation Date-Time = Entry Date
   const audit=[['Created By',cb],['Creation Date-Time',ct],['Modified By',mb],['Modification Date-Time',mt]];
@@ -1570,7 +1570,7 @@ window.manageDetails=(idx)=>{
   window.scrollTo({top:0,behavior:'smooth'});
 };
 function detailsTableHtml(f, audit){
-  const item=([k,v])=>'<div class="di"><div class="dk">'+k+' :</div><div class="dv">'+(v==null||v===''?'·':v)+'</div></div>';
+  const item=([k,v])=>'<div class="di"><div class="dk">'+k+' :</div><div class="dv">'+(v==null||v===''||v==='·'?'—':v)+'</div></div>';
   return '<div class="dgrid">'+f.concat(audit).map(item).join('')+'</div>'+
     '<div class="back-link"><button class="btn btn-default" onclick="backToManage()">&larr; Back to Manage</button></div>';
 }

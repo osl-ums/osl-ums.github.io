@@ -32,7 +32,11 @@ const GROUPS={
     ['MoneyReceiptPrint','Money Receipt Print',['MRP'],'ReceiptPaymentAdjustment'],
     ['SummaryReport','Summary Report',['SUM','RPT'],'SummaryReport'],
     ['CourseWiseCalculation','Course Wise Calculation',['RPT'],'CourseWiseCalculation'],
-    ['StudentWiseCalculation','Student Wise Calculation',['RPT'],'StudentWiseCalculation']]}
+    ['StudentWiseCalculation','Student Wise Calculation',['RPT'],'StudentWiseCalculation']]},
+  Setup:{label:'Setup',pages:[
+    ['HeadBankSetup','Head ও Bank Account Setup',['SET'],'BankAccountSetup/AddBank']]},
+  Common:{label:'সব পাতা',pages:[
+    ['MenuCopy','Menu ও Copy',['GEN'],'ForFranchisor/ReceiptPaymentAdjustment']]}
 };
 const esc=t=>t.replace(/&/g,'&amp;');
 const count=codes=>{ const raw=s.slice(s.indexOf('const RAW_ALL=['),s.indexOf('\n];',s.indexOf('const RAW_ALL=['))); return codes.reduce((n,c)=>n+(raw.match(new RegExp("^\\['"+c+"',",'gm'))||[]).length,0); };
@@ -52,7 +56,7 @@ function page(rel,label,codes,designRel){
 }
 const MAP={};
 for(const g in GROUPS) for(const [file,label,codes,design] of GROUPS[g].pages){
-  const rel=g+'/'+file+'.html'; MAP[rel]=codes; page(rel,GROUPS[g].label+' › '+label,codes,g+'/'+design+'.html'); }
+  const rel=g+'/'+file+'.html'; MAP[rel]=codes; page(rel,GROUPS[g].label+' › '+label,codes,(design.includes('/')?design:g+'/'+design)+'.html'); }
 page('All.html','All Test Case',null,null);
 { const head=s.slice(0,s.indexOf('<body>')).replace('</style>','</style>\n'+SH.CSS).replace(/<title>[^<]*<\/title>/,'<title>Student Home Page · Erp Testcase</title>');
   const html=head+'<body class="ums-shell">\n'+SH.open('../','Student','',VER)+'<div class="stu-jumbo"><h1>Student Area</h1></div><div class="stu-foot">&copy; '+new Date().getFullYear()+' - UMS DEV</div>\n'+SH.CLOSE+SH.script(VERSIONS,VER)+((s.match(/<script>\s*\/\* Copy সুবিধা[\s\S]*?<\/script>/)||[''])[0])+'</body>\n</html>\n';
@@ -66,7 +70,7 @@ let idx='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name
   '.card a.row{display:flex;justify-content:space-between;gap:10px;padding:5px 12px;border-top:1px solid #f0f2f5;color:#1f2937}.card a.row:first-of-type{border-top:0}.card a.row:hover{background:#eef4ff;text-decoration:none}'+
   '.n{color:#6b7280;font-variant-numeric:tabular-nums}.all{margin-bottom:12px;max-width:360px}.all a.row{font-weight:600}'+
   '</style></head>\n<body>\n<h2>Erp › Testcase</h2>\n<div class="meta">Version '+VER+' · <a href="Student/">Student Area</a></div>\n'+
-  '<div class="card all"><a class="row" href="All.html"><span>All Test Case</span><span class="n">'+count(['FRE','FEE','FRM','FEM','SUM','RPT','MRP'])+'</span></a></div>\n<div class="grid">\n';
+  '<div class="card all"><a class="row" href="All.html"><span>All Test Case</span><span class="n">'+count(['FRE','FEE','FRM','FEM','SUM','RPT','MRP','SET','GEN'])+'</span></a></div>\n<div class="grid">\n';
 for(const g in GROUPS){ idx+='<div class="card"><h3>'+GROUPS[g].label+'</h3>\n'; for(const [file,label,codes] of GROUPS[g].pages) idx+='<a class="row" href="'+g+'/'+file+'.html"><span>'+esc(label)+'</span><span class="n">'+count(codes)+'</span></a>\n'; idx+='</div>\n'; }
 idx+='</div>\n';
 fs.writeFileSync(path.join(OUT,'index.html'),idx+'</body></html>\n');

@@ -42,7 +42,8 @@ window.UMS_PAGES={"student_home":"Student/index.html","fe_course":"ForFranchisee
   },0); }).observe(document.querySelector('.sidebar'),{subtree:true,attributes:true,attributeFilter:['class']});
   // ৫. Design → ঐ মেন্যুর Testcase (navbar-এ '🧪 Test Case') · যে পাতার Test Case নেই সেখানে দেখায় না
   const TCP={fr_course:'ForFranchisor/CourseWiseCalculation',fr_rpa:'ForFranchisor/ReceiptPaymentAdjustment',fr_rpa_manage:'ForFranchisor/ManageReceiptPaymentAdjustment',fr_student:'ForFranchisor/StudentWiseCalculation',fr_summary:'ForFranchisor/SummaryReport',
-    fe_course:'ForFranchisee/CourseWiseCalculation',fe_rpa:'ForFranchisee/ReceiptPaymentAdjustment',fe_rpa_manage:'ForFranchisee/ManageReceiptPaymentAdjustment',fe_student:'ForFranchisee/StudentWiseCalculation',fe_summary:'ForFranchisee/SummaryReport'};
+    fe_course:'ForFranchisee/CourseWiseCalculation',fe_rpa:'ForFranchisee/ReceiptPaymentAdjustment',fe_rpa_manage:'ForFranchisee/ManageReceiptPaymentAdjustment',fe_student:'ForFranchisee/StudentWiseCalculation',fe_summary:'ForFranchisee/SummaryReport',
+    head_add:'Setup/HeadBankSetup',head_manage:'Setup/HeadBankSetup',bname_add:'Setup/HeadBankSetup',bname_manage:'Setup/HeadBankSetup',bbr_add:'Setup/HeadBankSetup',bbr_manage:'Setup/HeadBankSetup',bank_add:'Setup/HeadBankSetup',bank_manage:'Setup/HeadBankSetup',setup_all:'Setup/HeadBankSetup'};
   const chip=document.getElementById('vcChip');
   if(chip){ const tl=document.createElement('a'); tl.id='tcLink'; tl.textContent='🧪 Test Case'; tl.title='এই মেন্যুর Test Case';
     tl.style.cssText='display:none;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:8px;padding:5px 10px;margin-right:10px;text-decoration:none;font-size:13px;font-weight:600';

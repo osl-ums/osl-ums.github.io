@@ -165,6 +165,18 @@
     </div>
   </div>
   <div class="panel-def">
+    <div class="pd-head" onclick="tcToggle(this)">Setup <span>+</span></div>
+    <div class="pd-body" style="display:none">
+      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../Setup/HeadBankSetup.html">Head ও Bank Account Setup</a>
+    </div>
+  </div>
+  <div class="panel-def">
+    <div class="pd-head" onclick="tcToggle(this)">সব পাতা <span>+</span></div>
+    <div class="pd-body" style="display:none">
+      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../Common/MenuCopy.html">Menu ও Copy</a>
+    </div>
+  </div>
+  <div class="panel-def">
     <div class="pd-head" onclick="tcToggle(this)">All <span>+</span></div>
     <div class="pd-body" style="display:none">
       <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../All.html">All Test Case</a>
@@ -190,11 +202,11 @@
       <div><b>Requirement</b>Receipt_Payment_Adjustment (30-11-26)</div>
       <div><b>Source</b><a href="https://osl-ums.github.io/Erp/Design/" target="_blank">osl-ums.github.io/Erp/Design</a></div>
       <div><b>Prepared</b>2026-12-08</div>
-      <div><b>Updated</b>2026-12-13</div>
+      <div><b>Updated</b>2026-12-14</div>
       <div><b>Environment</b>Test Server</div>
     </div>
     <div class="scope"><b>Scope:</b> Transaction Date · Entry Date · Cheque Date · Entry By · Receive/Payment/Adjustment Branch-এ Unmesh শাখা · Manage-এর নতুন ফিল্টার, কলাম, Page Total ও Grand Total · Summary Report-এর Program/Session/Course multi-select (checkbox) · Report Period-এর নিয়ম · <b>Money Receipt Print</b> (Entry Page #1)।
-      <br><b>Out of scope:</b> V3 থেকে অপরিবর্তিত অংশ (Report পেজের design, সাধারণ Save/Validation, Bank Setup ইত্যাদি)।</div>
+      <br><b>Out of scope:</b> V3 থেকে অপরিবর্তিত অংশ (Report পেজের design, সাধারণ Save ইত্যাদি)। Head ও Bank Account Setup-এর শুধু V5-এ বদলানো অংশ (লাল inline error, Locked tooltip, Export/Print না থাকা, Update-এ audit) Scope-এ আছে।</div>
   </section>
 
   <div class="cards" id="cards"></div>
@@ -233,7 +245,9 @@ const M={
   FEM:'Manage Receipt, Payment & Adjustment (For Franchisee)',
   SUM:'Franchisee Summary Report (For Franchisor & For Franchisee)',
   RPT:'Report Period (Course Wise · Student Wise · Summary)',
-  MRP:'Money Receipt Print (For Franchisor & For Franchisee)'
+  MRP:'Money Receipt Print (For Franchisor & For Franchisee)',
+  SET:'Head Setup ও Bank Account Setup',
+  GEN:'সব পাতা (Menu ও Copy)'
 };
 // [menuCode, feature, testCase, expected, type, precondition?, note?]
 const RAW_ALL=[
@@ -323,6 +337,7 @@ const RAW_ALL=[
 ['FRM','Course / Head','Others entry-র Details-এ Program / Session / Course-এর বদলে Receive Type (বা Payment Type) = Others ও Head / Particulars দেখাচ্ছে কিনা; Payment entry-তে Mode-এর নাম “Payment Mode” আসছে কিনা।','Others ও Head দেখাবে; Payment-এ “Payment Mode”।',F,'Receive / Payment Type = Others দিয়ে করা entry'],
 ['FRM','Course / Head','Others entry Edit করলে form-এ Receive Type = Others এবং Head / Particulars-এ আগের Head বসানো থাকছে কিনা।','আগের মানসহ ভরা থাকবে।',F,'Receive / Payment Type = Others দিয়ে করা entry'],
 ['FRM','Course / Head','কোনো filter ছাড়া View চাপলে তালিকা Transaction Date অনুযায়ী নতুন থেকে পুরনো সাজানো থাকছে কিনা, আর Others/Head entry নিজের তারিখের জায়গায় (প্রথম page-এও) Course / Head কলামে Head-সহ দেখাচ্ছে কিনা।','নতুন তারিখ আগে; Head entry শেষে আলাদা করে জমে থাকবে না।',F,'Others দিয়ে করা entry আছে'],
+['FRM','Details','Details-এ মান নেই এমন ঘরে (যেমন Remarks ফাঁকা) “—” দেখাচ্ছে কিনা; কোথাও “·” চিহ্ন নেই কিনা (Money Receipt-এর মতো)।','“—” দেখাবে; “·” থাকবে না।',U,'Remarks ছাড়া Save করা একটি entry'],
 
 // ===== Franchisee manage =====
 ['FEM','ফিল্টার','Course-এর পরে “Other Franchisee” ফিল্টার আছে এবং Receive Branch ও Particulars ফিল্টার নেই কিনা।','Other Franchisee থাকবে; Receive Branch ও Particulars থাকবে না।',F],
@@ -332,13 +347,15 @@ const RAW_ALL=[
 ['FEM','Receive Mode (Bank)','Receive Mode-এ Cash বা MFS সিলেক্ট করলে Receive Type ফিল্ড লুকিয়ে যাচ্ছে কিনা।','দেখাবে না।',B],
 ['FEM','Receive Mode (Bank)','Receive Type ফিল্ড Single Select Dropdown হিসেবে আসছে এবং By Default “All” সিলেক্টেড থাকছে কিনা।','আসবে; Default “All”।',F],
 ['FEM','Receive Mode (Bank)','Bank থেকে Cash/MFS-এ বদলে আবার Bank দিলে Receive Type আবার “All”-এ ফিরে আসছে কিনা।','“All”-এ ফিরে আসবে।',F,'','নিশ্চিত করতে হবে — আগের বাছাই রাখবে নাকি reset হবে, FRS-এ লেখা নেই'],
-['FEM','Receive Mode (Bank)','Receive Mode = Bank দিয়ে View করলে শুধু Bank mode-এর entry দেখাচ্ছে কিনা; কোনো Bank entry না থাকলে “No entries found for the selected filters.” দেখাচ্ছে কিনা।','শুধু Bank entry দেখাবে; না থাকলে বার্তা দেখাবে।',B,'বর্তমানে Franchisee-র কোনো Bank entry নেই'],
+['FEM','Receive Mode (Bank)','Receive Mode = Bank দিয়ে View করলে শুধু Bank mode-এর entry দেখাচ্ছে কিনা।','শুধু Bank entry দেখাবে।',B],
 ['FEM','Date Type','Date Type (Transaction Date / Entry Date) অনুযায়ী Date From/To ফিল্টার ঠিকভাবে কাজ করছে কিনা।','করবে।',B],
 ['FEM','কলাম','তালিকার কলাম এই ক্রমে আছে কিনা: SL, Transaction Date, Organization, Program, Session, Course, Other Franchisee, Mode, Amount, Entry Date, Entry By, Action।','এই ক্রমে থাকবে।',U],
 ['FEM','Page/Grand Total','Page Total (এই পাতার) ও Grand Total (সব পাতার) row দেখাচ্ছে এবং যোগফল ঠিক আছে কিনা।','দেখাবে এবং ঠিক থাকবে।',B],
 ['FEM','Details','Details-এ Transaction Date, Entry Date (System) ও Entry By দেখাচ্ছে এবং Cheque Date দেখাচ্ছে না কিনা।','প্রথম তিনটি দেখাবে, Cheque Date দেখাবে না।',F],
 ['FEM','Date Type','পাতা খুললে Date From = চলতি মাসের ১ তারিখ ও Date To = আজকের তারিখ আগে থেকে বসানো আছে কিনা (যেমন 2026-12-13-এ 2026-12-01 to 2026-12-13; মাসের ১ তারিখে 2026-12-01 to 2026-12-01)।','থাকবে; View চাপলে চলতি মাসের entry দেখাবে।',F],
 ['FEM','Edit','Edit form-এ Update-এর পাশে Cancel বোতাম আছে এবং Cancel চাপলে কিছু না বদলে Manage তালিকায় ফিরে যাচ্ছে কিনা।','Cancel থাকবে; তালিকায় ফিরবে, entry অপরিবর্তিত থাকবে।',F,'Manage তালিকা থেকে কোনো entry-র Edit আইকনে ক্লিক'],
+['FEM','ফিল্টার','এমন ফিল্টার দিয়ে View করলে যাতে কোনো entry মেলে না (যেমন Date From/To-তে এমন দিন যেদিন কোনো entry নেই), “No entries found for the selected filters.” বার্তা দেখাচ্ছে কিনা।','বার্তা দেখাবে; তালিকা দেখাবে না।',F],
+['FEM','Details','Details-এ মান নেই এমন ঘরে (যেমন Remarks ফাঁকা) “—” দেখাচ্ছে কিনা; কোথাও “·” চিহ্ন নেই কিনা।','“—” দেখাবে; “·” থাকবে না।',U,'Remarks ছাড়া Save করা একটি entry'],
 
 // ===== Summary =====
 ['SUM','Multi-select','Program, Session ও Course — তিনটিই checkbox-সহ dropdown কিনা (খুললে Search, “Select all” ও প্রতিটি value-র পাশে checkbox)।','checkbox-সহ dropdown দেখাবে।',U],
@@ -369,7 +386,7 @@ const RAW_ALL=[
 ['MRP','Save-এর পর Print','Preview Close করার পর বার্তার Print বাটনে ক্লিক করলে একই নম্বরের রিসিট আবার খুলছে কিনা।','একই Receipt No.-এর রিসিট খুলবে।',F],
 ['MRP','Save-এর পর Print','Preview-এর Close বাটন, বাইরের কালো অংশে ক্লিক এবং Esc চাপলে Preview বন্ধ হচ্ছে কিনা।','তিনভাবেই বন্ধ হবে; entry form আগের অবস্থায় থাকবে।',F],
 ['MRP','Receipt No.','রিসিটের নম্বর ums-3-এর Money Receipt-এর মতো শুধু ১০ অঙ্কের সংখ্যা (যেমন #3220266979) আসছে কিনা — সামনে কোনো অক্ষর, সাল বা ড্যাশ নেই; Receive, Payment ও Adjustment তিনটিতেই।','১০ অঙ্কের নম্বর আসবে।',B],
-['MRP','Receipt No.','For Franchisee মেন্যুর রিসিটেও একই রকম ১০ অঙ্কের নম্বর আসছে এবং For Franchisor-এর কোনো নম্বরের সাথে মিলে যাচ্ছে না কিনা।','১০ অঙ্কের নম্বর আসবে; কোনো নম্বর দুবার আসবে না।',B],
+['MRP','Receipt No.','For Franchisee মেন্যুর রিসিটেও একই রকম ১০ অঙ্কের নম্বর আসছে এবং For Franchisor-এর কোনো নম্বরের সাথে মিলে যাচ্ছে না কিনা।','১০ অঙ্কের নম্বর আসবে; কোনো নম্বর দুবার আসবে না।',B,'','Design demo-তে For Franchisor ও For Franchisee আলাদা পাতা, তাই দুই পাতায় নতুন Save করলে একই নম্বর আসতে পারে · আসল System-এ (Server) এক ধারা, কোনো নম্বর দুবার আসবে না'],
 ['MRP','Receipt No.','পরপর দুটি entry Save করলে দ্বিতীয়টির নম্বর প্রথমটির চেয়ে বড় এবং আলাদা হচ্ছে কিনা (ums-3-এর মতো পরপর ক্রমিক হওয়া জরুরি নয়)।','বড় ও আলাদা নম্বর হবে; কোনো নম্বর দুবার আসবে না।',B],
 ['MRP','Receipt No.','Receive, Payment ও Adjustment — তিন ধরনের নম্বর একটাই ধারায় চলছে কিনা (ums-3-এর মতো; ধরন অনুযায়ী আলাদা ক্রম নেই)।','একটাই ধারা; কোনো নম্বর দুবার আসবে না।',B],
 ['MRP','Receipt No.','রিসিটের নম্বরে Transaction Date-এর সাল বা অন্য কোনো অংশ (FR-/MR-/yyyy-) আছে কিনা।','থাকবে না; শুধু ১০ অঙ্ক।',B],
@@ -421,6 +438,24 @@ const RAW_ALL=[
 ['MRP','নিশ্চিত করতে হবে','Delete করা entry-র রিসিট আর Print করা যাচ্ছে কিনা।','যাবে না।',B,'','নিশ্চিত করতে হবে — Design-এ Delete-এর পর entry তালিকা থেকে সরে যায়; Server-এ Print URL সরাসরি খুললে কী হবে, তা ঠিক করতে হবে'],
 ['MRP','নিশ্চিত করতে হবে','অন্য Branch-এর বা Print permission নেই এমন user রিসিট Print করতে পারছে কিনা।','পারবে না।',B,'','নিশ্চিত করতে হবে — permission-এর নিয়ম FRS-এ লেখা নেই'],
 ['MRP','টাকা','রিসিটের টাকার সারিতে বাঁয়ে “Received/Paid Amount (in words): …” এবং ডানে বক্সে “Tk. …” (অঙ্ক) দেখাচ্ছে কিনা।','কথায় বাঁয়ে, অঙ্ক ডানে দেখাবে।',U],
+
+// ===== Head Setup ও Bank Account Setup (V5-এ বদলানো অংশ) =====
+['SET','Inline Error','Add Bank-এ Bank Name ফাঁকা রেখে Save করলে popup (alert) নয়, ঘরের নিচে লাল “Please enter Bank Name” বার্তা দেখাচ্ছে কিনা।','ঘরের নিচে লাল বার্তা দেখাবে; Save হবে না।',F],
+['SET','Inline Error','Add Bank-এ আগে থেকে থাকা Bank-এর নাম দিয়ে Save করলে “This Bank Name already exists.” দেখাচ্ছে কিনা।','বার্তা দেখাবে; Save হবে না।',B],
+['SET','Inline Error','Add Bank Branch-এ Bank ও Branch ফাঁকা রেখে Save করলে “Please select Bank Name” ও “Please enter Branch Name”, আর একই Bank-এ আগে থাকা Branch দিলে “This Branch already exists under this Bank.” দেখাচ্ছে কিনা।','বার্তাগুলো দেখাবে; Save হবে না।',F],
+['SET','Inline Error','Add Bank Account Information-এ সব ফাঁকা রেখে Save করলে “Please select Bank Name”, “Please select Branch”, “Please enter Account Name” ও “Please enter Account Number” — প্রতিটি নিজের ঘরের নিচে দেখাচ্ছে কিনা।','চারটি বার্তা দেখাবে; Save হবে না।',F],
+['SET','Inline Error','Add Head Information-এ Head Name ফাঁকা রাখলে “Please enter Head Name”, আগে থাকা নাম দিলে “This Head Name already exists.” দেখাচ্ছে কিনা।','বার্তা দেখাবে; Save হবে না।',F],
+['SET','Inline Error','লাল বার্তা আসার পর ঐ ঘরে মান দিলে বা বাছলে বার্তা ও লাল border চলে যাচ্ছে কিনা।','চলে যাবে।',U],
+['SET','Inline Error','Bank Setup (All-in-One)-এর Bank, Branch ও Account — তিন tab-এই একইভাবে ঘরের নিচে লাল বার্তা দেখাচ্ছে কিনা।','দেখাবে।',F],
+['SET','Locked','Manage Bank / Bank Branch / Bank Account / Head-এ লেনদেনে ব্যবহার হওয়া সারির Edit ও Delete আইকন ধূসর এবং hover করলে “Locked · লেনদেনে ব্যবহার হয়েছে, Edit করা যাবে না” / “… Delete করা যাবে না” দেখাচ্ছে কিনা।','ধূসর থাকবে, tooltip দেখাবে; ক্লিক করলে কিছু হবে না।',U],
+['SET','Locked','লেনদেন নেই এমন সারিতে (যেমন Islami Bank Bangladesh) Edit ও Delete চালু আছে কিনা।','চালু থাকবে।',B],
+['SET','Edit','Bank Account Edit করে Update করলে Details-এ Created By ও Creation Date-Time আগের মতোই থাকছে এবং Modified By / Modification Date-Time বদলাচ্ছে কিনা।','Created আগের মতো থাকবে; Modified নতুন হবে।',B,'আগে Save করা একটি Bank Account'],
+['SET','Export/Print','Add Bank, Add Bank Branch, Add Bank Account Information, Bank Setup (All-in-One) ও Add Head Information পাতায় Export / Print বোতাম দেখাচ্ছে কিনা।','দেখাবে না।',U],
+
+// ===== সব পাতা · Menu ও Copy =====
+['GEN','Menu','বাঁয়ের Menu / Sub-menu এবং উপরের Navbar-এর লেখা mouse দিয়ে টেনে mark করে Copy করা যাচ্ছে কিনা, এবং টেনে mark করলে পাতা বদলাচ্ছে না কিনা।','mark ও Copy করা যাবে; পাতা বদলাবে না।',U],
+['GEN','Menu','Menu / Sub-menu-তে সাধারণভাবে click করলে ঐ পাতা খুলছে কিনা।','খুলবে।',F],
+['GEN','Copy','Dropdown বা Input ঘরে mouse রাখলে ডানে কোনো ⧉ Copy আইকন দেখাচ্ছে কিনা।','দেখাবে না; লেখা mouse দিয়ে mark করে Copy করতে হবে।',U],
 ];
 // পাতা অনুযায়ী: শুধু এই পাতার Menu-র Test Case (TC ID আগের মতোই থাকে)
 const RAW=window.TC_PAGE?RAW_ALL.filter(r=>TC_PAGE.codes.includes(r[0])):RAW_ALL;
