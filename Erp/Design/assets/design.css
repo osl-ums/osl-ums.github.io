@@ -423,7 +423,7 @@
   .mr-tbl td { border: 1px solid #c6ccd6; padding: 4px 7px; vertical-align: middle; font-size: 12px; overflow-wrap: anywhere; }
   .mr-tbl td.k { background: #f5f7fa; font-weight: 700; text-align: right; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .mr-amt { display: flex; align-items: stretch; margin-top: 7px; border: 1.5px solid #1d2330; }
-  .mr-amt .fig { min-width: 46mm; padding: 5px 9px; font-size: 17px; font-weight: 800; border-right: 1.5px solid #1d2330; display: flex; align-items: center; gap: 6px; background: #f5f7fa; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mr-amt .fig { min-width: 46mm; padding: 5px 9px; font-size: 17px; font-weight: 800; border-left: 1.5px solid #1d2330; display: flex; align-items: center; justify-content: flex-end; gap: 6px; background: #f5f7fa; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .mr-amt .wrd { flex: 1; padding: 5px 9px; font-size: 12px; display: flex; align-items: center; }
   .mr-amt .wrd i { font-style: normal; color: #4a5568; margin-right: 6px; white-space: nowrap; }
   .mr-sign { display: flex; justify-content: flex-end; padding-top: 20mm; }

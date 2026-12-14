@@ -1805,7 +1805,7 @@ function mrCopyHtml(rc){
       '<div></div></div>'+   // ডান পাশ খালি (লোগো-নাম মাঝে রাখতে) · "Office Copy" বাদ
     '<div class="mr-meta"><div>'+(rc.reprint?'<span class="mr-tag" style="margin-left:0">REPRINT</span>':'')+(rc.revised?'<span class="mr-tag">REVISED</span>':'')+'</div><div>Entry Date: <b>'+mrEsc(rc.entryDate||'')+'</b></div></div>'+
     '<table class="mr-tbl"><colgroup><col class="k"><col class="v"><col class="k"><col class="v"></colgroup>'+rows+'</table>'+
-    '<div class="mr-amt"><div class="fig">'+mrTk(rc.amount)+'</div><div class="wrd"><i>'+amtLbl+' (in words):</i><b>'+mrWords(rc.amount)+'</b></div></div>'+
+    '<div class="mr-amt"><div class="wrd"><i>'+amtLbl+' (in words):</i><b>'+mrWords(rc.amount)+'</b></div><div class="fig">'+mrTk(rc.amount)+'</div></div>'+   // কথায় বাঁয়ে · অঙ্ক ডানে (চেক/রসিদের প্রচলিত নিয়ম)
     '<div class="mr-sign"><div class="sg"><div class="sg-user">'+mrEsc(rc.entryBy||'')+'</div><div class="sg-lbl">Entry By</div></div></div>'+
     '</div>';
 }
