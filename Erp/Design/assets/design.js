@@ -1916,13 +1916,13 @@ function buildFilters(){
     // V5: Summary Report-এ Program / Session / Course checkbox দিয়ে একাধিক বাছাই (Search + Select all)
     g+=fgV4('Program',sumMsel('prog'),true);
     g+=fgV4('Session',sumMsel('sess'),true);
+    g+=fgV4('Course',sumMsel('course'),true);   // Course · Session-এর ঠিক পরে
   } else {
   g+=fg('Program',selc('f_program',programsFor(STATE.org),STATE.program,!!STATE.org),true);
   g+=fg('Session',selc('f_session',sessionsFor(STATE.org,STATE.program),STATE.session,!!STATE.program),true);
   }
   g+=fg('Franchisee Branch',selc('f_branch',FRANCHISEE_BRANCHES,STATE.branch,true),true);   // always enabled · independent of other filters
   if(scope==='summary'){
-    g+=fgV4('Course',sumMsel('course'),true);
     g+=fg('Reporting Type','<select id="f_rt" onchange="onFilter(\'f_rt\',this.value)">'+['All','Sales & Service','Others'].map(o=>'<option'+(o===STATE.reportingType?' selected':'')+'>'+o+'</option>').join('')+'</select>');
     // Sales Scope (Program wise / Course wise) শুধু "Sales & Service"-এর জন্য — অন্য কিছু বাছলে field-ই দেখাবে না
     if(STATE.reportingType==='Sales & Service')
