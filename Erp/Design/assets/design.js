@@ -560,6 +560,9 @@ const OUR_BRANCHES=['Farmgate Udvash','Dhanmondi Udvash','Mirpur Udvash','Pantha
 /* ===== Bank master data =====
    Bank (নাম) → Branch (bank-এর under-এ) → Account (Add Bank Account Information)
    কোনো bank/branch-এর under-এ payment ঢুকে গেলে সেটা আর edit/delete করা যাবে না */
+/* Setup-এ Update করলে Modified By / Modification Date-Time (Created আগের মতোই থাকে) · তারিখ setup-এর ধরনে: 14-Dec-2026 03:40 PM */
+function setupMod(){ const d=new Date(), mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]; let h=d.getHours(); const ap=h>=12?'PM':'AM'; h=h%12||12;
+  return {modifiedBy:'Demo Admin', modifiedAt:String(d.getDate()).padStart(2,'0')+'-'+mo+'-'+d.getFullYear()+' '+String(h).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' '+ap}; }
 let BANK_NAME_ROWS=[
   {name:'Southeast Bank',  createdBy:'Demo Admin', createdAt:'01-Jan-2026 09:30 AM', modifiedBy:'', modifiedAt:''},
   {name:'Prime Bank',   createdBy:'Demo Admin', createdAt:'01-Jan-2026 09:31 AM', modifiedBy:'', modifiedAt:''},
@@ -871,7 +874,7 @@ window.addBankName=()=>{ const el=document.getElementById('bn_name'); const name
   if(BN_EDIT_IDX!=null){ const old=BANK_NAME_ROWS[BN_EDIT_IDX].name;
     BANK_BRANCH_ROWS.forEach(b=>{ if(b.bank===old) b.bank=name; });          // branch গুলোর bank নামও বদলাও
     BANK_ACC_ROWS.forEach(a=>{ if(a.bank===old) a.bank=name; });
-    BANK_NAME_ROWS[BN_EDIT_IDX].name=name; BN_EDIT_IDX=null; showBanner('✓ Bank updated।','bank'); }
+    Object.assign(BANK_NAME_ROWS[BN_EDIT_IDX],{name},setupMod()); BN_EDIT_IDX=null; showBanner('✓ Bank updated।','bank'); }
   else { BANK_NAME_ROWS.push({name,createdBy:'Demo Admin',createdAt:'—',modifiedBy:'',modifiedAt:''}); showBanner('✓ Bank saved — Branch ও Account form-এ আসবে।'); }
   document.getElementById('reportArea').innerHTML=renderBankNameAdd();
 };
@@ -946,7 +949,7 @@ window.addBankBranch=()=>{ const g=id=>(document.getElementById(id)?document.get
   if(dup>=0 && dup!==BBR_EDIT_IDX){ stErrs([['bbr_branch','This Branch already exists under this Bank.']]); return; }
   if(BBR_EDIT_IDX!=null){ const o=BANK_BRANCH_ROWS[BBR_EDIT_IDX];
     BANK_ACC_ROWS.forEach(a=>{ if(a.bank===o.bank&&a.branch===o.branch){ a.bank=bank; a.branch=branch; } });
-    Object.assign(o,{bank,branch}); BBR_EDIT_IDX=null; showBanner('✓ Branch updated।','branch'); }
+    Object.assign(o,{bank,branch},setupMod()); BBR_EDIT_IDX=null; showBanner('✓ Branch updated।','branch'); }
   else { BANK_BRANCH_ROWS.push({bank,branch,createdBy:'Demo Admin',createdAt:'—',modifiedBy:'',modifiedAt:''}); showBanner('✓ Branch saved — Account form-এ ঐ Bank-এর নিচে আসবে।'); }
   document.getElementById('reportArea').innerHTML=renderBankBranchAdd();
 };
@@ -999,7 +1002,7 @@ window.stSaveBank=()=>{ const el=document.getElementById('st_bn_name'); const na
   if(STAB.edit.bank!=null){ const old=BANK_NAME_ROWS[STAB.edit.bank].name;
     BANK_BRANCH_ROWS.forEach(b=>{ if(b.bank===old) b.bank=name; });
     BANK_ACC_ROWS.forEach(a=>{ if(a.bank===old) a.bank=name; });
-    BANK_NAME_ROWS[STAB.edit.bank].name=name; STAB.edit.bank=null; showBanner('✓ Bank updated।','bank'); }
+    Object.assign(BANK_NAME_ROWS[STAB.edit.bank],{name},setupMod()); STAB.edit.bank=null; showBanner('✓ Bank updated।','bank'); }
   else { BANK_NAME_ROWS.push({name,createdBy:'Demo Admin',createdAt:'—',modifiedBy:'',modifiedAt:''}); showBanner('✓ Bank saved।','bank'); }
   stRerender();
 };
@@ -1025,7 +1028,7 @@ window.stSaveBranch=()=>{ const g=id=>(document.getElementById(id)?document.getE
   if(dup>=0 && dup!==STAB.edit.branch){ stErrs([['st_br_branch','This Branch already exists under this Bank.']]); return; }
   if(STAB.edit.branch!=null){ const o=BANK_BRANCH_ROWS[STAB.edit.branch];
     BANK_ACC_ROWS.forEach(a=>{ if(a.bank===o.bank&&a.branch===o.branch){ a.bank=bank; a.branch=branch; } });
-    Object.assign(o,{bank,branch}); STAB.edit.branch=null; showBanner('✓ Branch updated।','branch'); }
+    Object.assign(o,{bank,branch},setupMod()); STAB.edit.branch=null; showBanner('✓ Branch updated।','branch'); }
   else { BANK_BRANCH_ROWS.push({bank,branch,createdBy:'Demo Admin',createdAt:'—',modifiedBy:'',modifiedAt:''}); showBanner('✓ Branch saved।','branch'); }
   stRerender();
 };
@@ -1054,7 +1057,7 @@ function setupAccountPane(){
 window.stSaveAccount=()=>{ const g=id=>(document.getElementById(id)?document.getElementById(id).value.trim():'');
   const owner=g('st_ba_owner'),bank=g('st_ba_bank'),branch=g('st_ba_branch'),accName=g('st_ba_accname'),acc=g('st_ba_acc');
   if(stErrs(stReq([['st_ba_bank','Please select Bank Name'],['st_ba_branch','Please select Branch'],['st_ba_accname','Please enter Account Name'],['st_ba_acc','Please enter Account Number']]))) return;
-  if(STAB.edit.account!=null){ Object.assign(BANK_ACC_ROWS[STAB.edit.account],{owner,bank,branch,accName,acc}); STAB.edit.account=null; showBanner('✓ Bank Account updated।','account'); }
+  if(STAB.edit.account!=null){ Object.assign(BANK_ACC_ROWS[STAB.edit.account],{owner,bank,branch,accName,acc},setupMod()); STAB.edit.account=null; showBanner('✓ Bank Account updated।','account'); }
   else { BANK_ACC_ROWS.push({owner,bank,branch,accName,acc,txn:0,createdBy:'Demo Admin',createdAt:'—',modifiedBy:'',modifiedAt:''}); showBanner('✓ Bank Account saved।','account'); }
   STAB.baBank=''; stRerender();
 };
@@ -1197,7 +1200,7 @@ window.addHead=()=>{ const g=id=>(document.getElementById(id)?document.getElemen
   if(stErrs(stReq([['hd_name','Please enter Head Name']]))) return;
   const dup=HEAD_ROWS.findIndex(r=>r.name.toLowerCase()===name.toLowerCase());
   if(dup>=0 && dup!==HEAD_EDIT_IDX){ stErrs([['hd_name','This Head Name already exists.']]); return; }
-  if(HEAD_EDIT_IDX!=null){ Object.assign(HEAD_ROWS[HEAD_EDIT_IDX],{name,type}); HEAD_EDIT_IDX=null; showBanner('✓ Head updated।'); }
+  if(HEAD_EDIT_IDX!=null){ Object.assign(HEAD_ROWS[HEAD_EDIT_IDX],{name,type},setupMod()); HEAD_EDIT_IDX=null; showBanner('✓ Head updated।'); }
   else { HEAD_ROWS.push({name,type,txn:0,createdBy:'Demo Admin',createdAt:'—',modifiedBy:'',modifiedAt:''}); showBanner('✓ Head saved — Payment form-এর "Head / Particulars"-এ আসবে।'); }
   document.getElementById('reportArea').innerHTML=renderHeadAdd();
 };
@@ -1303,7 +1306,7 @@ window.addBankAcc=()=>{ const g=id=>(document.getElementById(id)?document.getEle
   const owner=g('ba_owner'),bank=g('ba_bank'),branch=g('ba_branch'),accName=g('ba_accname'),acc=g('ba_acc');
   if(stErrs(stReq([['ba_bank','Please select Bank Name'],['ba_branch','Please select Branch'],['ba_accname','Please enter Account Name'],['ba_acc','Please enter Account Number']]))) return;
   // Fix: Update-এ আগের Created By / Date ও txn হারাত (পুরো row নতুন করে বসত) · এখন শুধু বদলানো ঘরগুলো
-  if(BANK_EDIT_IDX!=null){ Object.assign(BANK_ACC_ROWS[BANK_EDIT_IDX],{owner,bank,branch,accName,acc}); BANK_EDIT_IDX=null; showBanner('✓ Bank Account updated।','account'); }
+  if(BANK_EDIT_IDX!=null){ Object.assign(BANK_ACC_ROWS[BANK_EDIT_IDX],{owner,bank,branch,accName,acc},setupMod()); BANK_EDIT_IDX=null; showBanner('✓ Bank Account updated।','account'); }
   else { BANK_ACC_ROWS.push({owner,bank,branch,accName,acc,txn:0,createdBy:'Demo Admin',createdAt:'—',modifiedBy:'',modifiedAt:''}); showBanner('✓ Bank Account saved — "Manage Bank Account"-এ দেখুন; RPA entry-র Bank mode-এও আসবে।'); }
   document.getElementById('reportArea').innerHTML=renderBankAdd();
 };
