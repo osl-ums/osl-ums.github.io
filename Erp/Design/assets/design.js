@@ -1892,6 +1892,7 @@ mvSeedAllOptions();   // V5 · ORG_MAP তৈরি হওয়ার পর �
     if(r.remarks==='June settlement') r.remarks='Monthly settlement';
     r.date=iso(nd);
   });
+  MANAGE_ROWS.fr.sort((a,b)=>b.date.localeCompare(a.date));   // তালিকা নতুন তারিখ আগে · শেষে যোগ হওয়া Others/Head নমুনাও নিজের তারিখের জায়গায় (প্রথম page-এ) আসে
 })();
 (function(){          // নতুন নমুনাসহ সব entry-র Receipt No. আবার তারিখ অনুযায়ী ক্রমিক
   Object.keys(MR_SEQ).forEach(k=>delete MR_SEQ[k]); MR_LASTNO=MR_NO_START;
