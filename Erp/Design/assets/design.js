@@ -1754,59 +1754,69 @@ function mrFromRow(r,kind,reprint){
   if(!reprint) MR_LAST=rc;
   return rc;
 }
-/* রিসিটের ঘরগুলো · entry-র ধরন অনুযায়ী */
-function mrPairs(rc){
-  const fr=rc.kind==='fr', a=mrAction(rc.particular), P=[];
+const MR_SITE={UDVASH:'www.udvash.com'};   // ums-3-এর রিসিটের নিচের website · অন্য প্রতিষ্ঠানের ঠিকানা জানা নেই
+/* ums-3-এর Money Receipt-এর মতো দুই কলাম · বাঁয়ে পক্ষ/Program, ডানে টাকার তথ্য */
+function mrSides(rc){
+  const fr=rc.kind==='fr', a=mrAction(rc.particular), L=[], R=[];
   const who = !fr ? 'Received From (Other Franchisee)'
     : a==='payment' ? 'Paid To (Franchisee)'
     : /^Adjustment Add/.test(rc.particular) ? 'Bill For (Franchisee)'
     : /^Adjustment Less/.test(rc.particular) ? 'Bill Receive From (Franchisee)'
     : a==='adjustment' ? 'Franchisee Branch'
     : 'Received From (Franchisee)';
-  P.push([who, rc.branch]);
-  if(fr && a!=='payment') P.push(['Particulars', rc.particular]);   // Payment-এ Particulars সবসময় "Payment To Franchisee" · শিরোনামেই বোঝা যায় তাই বাদ
-  P.push(['Transaction Date', rc.date]);
-  P.push(['Organization', rc.org]);
+  L.push([who, rc.branch]);
+  L.push(['Organization', rc.org]);
   if(rc.p2p){
-    P.push(['From · Program', rc.p2p.fp],['To · Program', rc.p2p.tp],['From · Session', rc.p2p.fs],['To · Session', rc.p2p.ts],['From · Course', rc.p2p.fc],['To · Course', rc.p2p.tc]);
+    L.push(['From · Program', rc.p2p.fp],['From · Session', rc.p2p.fs],['From · Course', rc.p2p.fc],['To · Program', rc.p2p.tp],['To · Session', rc.p2p.ts],['To · Course', rc.p2p.tc]);
   } else {
-    if(fr && a!=='adjustment') P.push([a==='payment'?'Payment Type':'Receive Type', rc.recFor]);
-    if(rc.head){ P.push(['Head / Particulars', rc.head]); }
-    else { P.push(['Program', rc.program],['Session', rc.session],['Course', rc.course]); }
-    if(a!=='adjustment'){
-      P.push([a==='payment'?'Payment Mode':'Receive Mode', rc.mode]);
-      if(rc.mode==='Bank'){
-        P.push(['Deposited Bank', [rc.depBank,rc.depBranch].filter(Boolean).join(', ')],['Deposited A/C No.', rc.depAcc],
-               ['Depositor Bank', [rc.dorBank,rc.dorBranch].filter(Boolean).join(', ')],['Depositor A/C No.', rc.dorAcc],
-               ['Cheque / Instrument No.', rc.chq],['Cheque Date', rc.chqDate]);
-      } else if(rc.mode==='MFS'){
-        if(rc.sacc||rc.racc) P.push(['Sender MFS', [rc.sop,rc.sacc].filter(Boolean).join(' · ')],['Receiver MFS', [rc.rop,rc.racc].filter(Boolean).join(' · ')]);
-        else P.push(['MFS Account No.', rc.mfsAcc]);
-      }
+    if(fr && a!=='adjustment') L.push([a==='payment'?'Payment Type':'Receive Type', rc.recFor]);
+    if(rc.head) L.push(['Head / Particulars', rc.head]);
+    else L.push(['Program', rc.program],['Session', rc.session],['Course', rc.course]);
+  }
+  if(fr && !rc.p2p) L.push([a==='payment'?'Payment Branch':a==='adjustment'?'Adjustment Branch':'Receive Branch', rc.ourBranch]);
+  L.push(['Remarks', rc.remarks||'—']);
+  // ডান কলাম · ums-3-এর "(Tuition Fee + …)"-এর জায়গায় লেনদেনের ধরন (Particulars) · Payment-এ Particulars সবসময় এক, তাই সেখানে নেই
+  const grp = (fr && a!=='payment') ? rc.particular : '';
+  if(a!=='adjustment'){
+    R.push([a==='payment'?'Payment Mode':'Receive Mode', rc.mode]);
+    if(rc.mode==='Bank'){
+      R.push(['Deposited Bank', [rc.depBank,rc.depBranch].filter(Boolean).join(', ')],['Deposited A/C No.', rc.depAcc],
+             ['Depositor Bank', [rc.dorBank,rc.dorBranch].filter(Boolean).join(', ')],['Depositor A/C No.', rc.dorAcc],
+             ['Cheque / Instrument No.', rc.chq],['Cheque Date', rc.chqDate]);
+    } else if(rc.mode==='MFS'){
+      if(rc.sacc||rc.racc) R.push(['Sender MFS', [rc.sop,rc.sacc].filter(Boolean).join(' · ')],['Receiver MFS', [rc.rop,rc.racc].filter(Boolean).join(' · ')]);
+      else R.push(['MFS Account No.', rc.mfsAcc]);
     }
   }
-  if(fr && !rc.p2p) P.push([a==='payment'?'Payment Branch':a==='adjustment'?'Adjustment Branch':'Receive Branch', rc.ourBranch]);
-  return P;
+  const amtLbl = a==='adjustment' ? (/^Program/.test(rc.particular)?'Amount':'Bill Amount') : a==='payment' ? 'Paid Amount' : 'Received Amount';
+  R.push([amtLbl, mrAmt(rc.amount), 1]);                 // ums-3-এর "Paid Amount"-এর মতো মোটা হরফে
+  R.push(['In Words', mrWords(rc.amount)]);
+  R.push(['Transaction Date', rc.date]);                  // ums-3-এর "Date of Payment"-এর জায়গায়
+  return {L, R, grp};
+}
+const mrAmt=n=>(Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function mrKv(rows,cls,grp){
+  const ok=rows.filter(([k,v])=>v!=null && v!=='' && v!=='·');
+  return '<div class="mr-kv'+(cls?' '+cls:'')+'">'+(grp?'<div class="grp">('+mrEsc(grp)+')</div>':'')+
+    ok.map(([k,v,b])=>'<div class="k'+(b?' b':'')+'">'+mrEsc(k)+'</div><div class="'+(b?'b':'')+'">:</div><div class="v'+(b?' b':'')+'">'+mrEsc(v)+'</div>').join('')+'</div>';
 }
 function mrCopyHtml(rc){
   const a=mrAction(rc.particular), B=MR_BRAND[rc.org];
   // ২য় লাইন: Program + Session (Program → Program-এ From-এর) · Others-এ Head
   const scope = rc.p2p ? [rc.p2p.fp,rc.p2p.fs].filter(Boolean).join(' ') : rc.head ? rc.head : [rc.program,rc.session].filter(x=>x&&x!=='·').join(' ');
-  const pairs=mrPairs(rc).filter(([k,v])=>v!=null && v!=='' && v!=='·');
-  let rows=''; for(let i=0;i<pairs.length;i+=2){ const x=pairs[i], y=pairs[i+1];
-    rows+='<tr><td class="k">'+mrEsc(x[0])+'</td><td>'+mrEsc(x[1])+'</td>'+(y?'<td class="k">'+mrEsc(y[0])+'</td><td>'+mrEsc(y[1])+'</td>':'<td class="k"></td><td></td>')+'</tr>'; }
-  rows+='<tr><td class="k">Remarks</td><td colspan="3">'+mrEsc(rc.remarks||'—')+'</td></tr>';   // ফাঁকা হলেও সারি থাকে (—)
-  const amtLbl = a==='adjustment' ? (/^Program/.test(rc.particular)?'Amount':'Bill Amount') : a==='payment' ? 'Paid Amount' : 'Received Amount';
+  const S=mrSides(rc), site=MR_SITE[rc.org];
+  const tags=(rc.reprint?'<span class="mr-tag">REPRINT</span>':'')+(rc.revised?'<span class="mr-tag">REVISED</span>':'');
   return '<div class="mr-copy">'+(rc.revised?'<div class="mr-wm">REVISED</div>':'')+
     '<div class="mr-head"><div class="mr-logo">'+(B?'<img src="'+B.logo+'" alt="'+mrEsc(rc.org)+'">':'')+'</div>'+
       '<div class="mr-brand"><div class="l1">'+(B?'<img src="'+B.word+'" alt="'+mrEsc(rc.org)+'"><span>'+mrEsc(B.tag)+'</span>':'<b>'+mrEsc(rc.org||'—')+'</b>')+'</div>'+
       (scope?'<div class="l2">'+mrEsc(scope)+'</div>':'')+
-      '<div class="l3 '+a+'">'+mrDocName(rc.particular)+' #'+mrEsc(rc.no)+'</div></div>'+
-      '<div></div></div>'+   // ডান পাশ খালি (লোগো-নাম মাঝে রাখতে) · "Office Copy" বাদ
-    '<div class="mr-meta"><div>'+(rc.reprint?'<span class="mr-tag" style="margin-left:0">REPRINT</span>':'')+(rc.revised?'<span class="mr-tag">REVISED</span>':'')+'</div><div>Entry Date: <b>'+mrEsc(rc.entryDate||'')+'</b></div></div>'+
-    '<table class="mr-tbl"><colgroup><col class="k"><col class="v"><col class="k"><col class="v"></colgroup>'+rows+'</table>'+
-    '<div class="mr-amt"><div class="wrd"><i>'+amtLbl+' (in words):</i><b>'+mrWords(rc.amount)+'</b></div><div class="fig">'+mrTk(rc.amount)+'</div></div>'+   // কথায় বাঁয়ে · অঙ্ক ডানে (চেক/রসিদের প্রচলিত নিয়ম)
-    '<div class="mr-sign"><div class="sg"><div class="sg-user">'+mrEsc(rc.entryBy||'')+'</div><div class="sg-lbl">Entry By</div></div></div>'+
+      '<div class="l3">'+mrDocName(rc.particular)+' #'+mrEsc(rc.no)+'</div></div>'+
+      // ডানের ঘর · ums-3-এ এখানে online সেবা ও QR · voucher-এ তার বদলে Entry Date (System) ও REPRINT/REVISED
+      '<div class="mr-side">'+(tags?'<div>'+tags+'</div>':'')+'<div>Entry Date</div><b>'+mrEsc(rc.entryDate||'')+'</b></div></div>'+
+    '<div class="mr-body">'+mrKv(S.L,'')+mrKv(S.R,'r',S.grp)+'</div>'+
+    '<div class="mr-foot"><div class="nb">N.B. Please preserve this voucher for future reference</div>'+
+      '<div class="sg"><div class="nm">'+mrEsc(rc.entryBy||'')+'</div><div class="lb">Entry By</div></div></div>'+
+    '<div class="mr-addr">'+(rc.kind==='fr'&&rc.ourBranch&&!rc.p2p?'<b>Branch:</b> '+mrEsc(rc.ourBranch):'')+(site?'<br><b>'+site+'</b>':'')+'</div>'+
     '</div>';
 }
 function mrRender(){

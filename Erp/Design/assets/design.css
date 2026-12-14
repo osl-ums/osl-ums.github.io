@@ -399,39 +399,32 @@
   .mr-bar button.pr { background: #1e9e57; border-color: #1e9e57; }
   .mr-bar button:hover { opacity: .88; }
   .mr-page { width: 210mm; margin: 0 auto; background: #fff; box-shadow: 0 10px 34px rgba(0,0,0,.35); }
-  .mr-copy { box-sizing: border-box; padding: 8mm 11mm 7mm; display: flex; flex-direction: column; font-size: 12.5px; color: #1d2330; position: relative; overflow: hidden; }
-  .mr-head { display: grid; grid-template-columns: 24mm 1fr 24mm; align-items: center; border-bottom: 2px solid #1d2330; padding-bottom: 6px; }
-  .mr-logo img { height: 23mm; width: auto; display: block; }
-  .mr-logo .noimg { font-size: 20px; font-weight: 800; }
-  .mr-brand { text-align: center; color: #1d2330; }
-  .mr-brand .l1 { display: flex; justify-content: center; align-items: flex-end; gap: 7px; font-size: 20px; line-height: 1; }
-  .mr-brand .l1 img { height: 22px; width: auto; display: block; }
+  /* ums-3-এর Money Receipt-এর ছাঁচ · সাদা-কালো, ঘর/রঙ ছাড়া "Label : Value" দুই কলাম */
+  .mr-copy { box-sizing: border-box; padding: 9mm 9mm 7mm; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #111; position: relative; overflow: hidden; }
+  .mr-head { display: grid; grid-template-columns: 21mm 1fr 58mm; column-gap: 4mm; align-items: center; border-bottom: 1px solid #111; padding-bottom: 5px; }
+  .mr-logo img { height: 20mm; width: auto; display: block; }
+  .mr-brand { text-align: center; }
+  .mr-brand .l1 { display: flex; justify-content: center; align-items: flex-end; gap: 6px; font-size: 19px; line-height: 1; }
+  .mr-brand .l1 img { height: 21px; width: auto; display: block; }
   .mr-brand .l2 { font-size: 15px; font-weight: 700; margin-top: 7px; }
-  .mr-brand .l3 { font-size: 13.5px; font-weight: 700; margin-top: 6px; }
-  .mr-brand .l3.payment { color: #932020; }
-  .mr-brand .l3.adjustment { color: #8a5e08; }
-  .mr-org { font-size: 21px; font-weight: 800; letter-spacing: .5px; line-height: 1.1; }
-  .mr-orgsub { font-size: 11px; color: #4a5568; margin-top: 2px; }
-  .mr-title { text-align: right; margin: 6px 0 4px; }
-  .mr-title span { display: inline-block; font-size: 15px; font-weight: 800; letter-spacing: 2px; padding: 3px 18px; border: 1.5px solid #1d2330; border-radius: 3px; }
-  .mr-title.payment span { border-color: #932020; color: #932020; }
-  .mr-title.adjustment span { border-color: #8a5e08; color: #8a5e08; }
-  .mr-meta { display: flex; justify-content: space-between; font-size: 12px; margin: 2px 0 6px; }
-  .mr-meta b { font-size: 12.5px; }
-  .mr-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }   /* মাঝের দাগ ঠিক মাঝখানে · লম্বা মান wrap হয় */
-  .mr-tbl col.k { width: 23%; } .mr-tbl col.v { width: 27%; }
-  .mr-tbl td { border: 1px solid #c6ccd6; padding: 4px 7px; vertical-align: middle; font-size: 12px; overflow-wrap: anywhere; }
-  .mr-tbl td.k { background: #f5f7fa; font-weight: 700; text-align: right; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .mr-amt { display: flex; align-items: stretch; margin-top: 7px; border: 1.5px solid #1d2330; }
-  .mr-amt .fig { min-width: 46mm; padding: 5px 9px; font-size: 17px; font-weight: 800; border-left: 1.5px solid #1d2330; display: flex; align-items: center; justify-content: flex-end; gap: 6px; background: #f5f7fa; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .mr-amt .wrd { flex: 1; padding: 5px 9px; font-size: 12px; display: flex; align-items: center; }
-  .mr-amt .wrd i { font-style: normal; color: #4a5568; margin-right: 6px; white-space: nowrap; }
-  .mr-sign { display: flex; justify-content: flex-end; padding-top: 20mm; }
-  .mr-sign .sg { flex: 0 0 34%; text-align: center; }
-  .mr-sign .sg-user { font-size: 12px; font-weight: 600; color: #1d2330; padding-bottom: 3px; word-break: break-all; }
-  .mr-sign .sg-lbl { border-top: 1px solid #1d2330; padding-top: 3px; font-size: 11.5px; font-weight: 600; }
+  .mr-brand .l3 { font-size: 12.5px; font-weight: 700; margin-top: 7px; }
+  .mr-side { align-self: stretch; border-left: 1px solid #111; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; text-align: center; font-size: 12.5px; padding: 2px 0 2px 3mm; }
+  .mr-side b { font-size: 13px; }
+  .mr-body { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; margin-top: 4mm; }
+  .mr-kv { display: grid; grid-template-columns: 40mm 4mm 1fr; row-gap: 2px; align-content: start; }
+  .mr-kv.r { grid-template-columns: 44mm 4mm 1fr; }
+  .mr-kv > div { line-height: 1.35; }
+  .mr-kv .v { overflow-wrap: anywhere; }
+  .mr-kv .b { font-weight: 700; }
+  .mr-kv .grp { grid-column: 1 / -1; margin-bottom: 3px; }
+  .mr-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; margin-top: 16mm; border-bottom: 1px solid #111; padding-bottom: 4px; }
+  .mr-foot .nb { font-size: 12.5px; font-weight: 700; text-transform: uppercase; }
+  .mr-foot .sg { flex: 0 0 64mm; text-align: center; }
+  .mr-foot .sg .nm { border-top: 1px solid #111; padding-top: 4px; font-size: 15px; font-weight: 700; word-break: break-all; }
+  .mr-foot .sg .lb { font-size: 11px; color: #333; margin-top: 1px; }
+  .mr-addr { text-align: center; font-size: 12px; margin-top: 5px; line-height: 1.4; }
   .mr-wm { position: absolute; top: 45%; left: 50%; transform: translate(-50%,-50%) rotate(-18deg); font-size: 64px; font-weight: 900; color: rgba(201,56,56,.10); letter-spacing: 8px; pointer-events: none; white-space: nowrap; }
-  .mr-tag { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 3px; background: #fdecec; color: #a12a2a; border: 1px solid #f2c3c3; vertical-align: middle; }
+  .mr-tag { display: inline-block; margin: 0 3px; font-size: 10px; font-weight: 700; padding: 1px 6px; border: 1px solid #111; border-radius: 2px; vertical-align: middle; }
   @media print {
     @page { size: A4 portrait; margin: 0; }
     body.mr-printing > *:not(#mrOv) { display: none !important; }
