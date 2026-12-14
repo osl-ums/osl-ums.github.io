@@ -351,7 +351,7 @@ const cf2fMeta={A:{txt:1},B:{},C:{sum:1},D:{sum:1},E:{sum:1},F:{sum:1},G:{sum:1}
 R.fe_course = {
   scope:'course', for:'franchisee',
   types:[
-    {name:'Rajshahi → All', spec:()=>({header:()=>hdrCourse('A','franchisee'),cols:courseCols,meta:courseMetaA,derive:deriveCourseA,notes:NB,rows:[
+    {name:'Franchisee → All', spec:()=>({header:()=>hdrCourse('A','franchisee'),cols:courseCols,meta:courseMetaA,derive:deriveCourseA,notes:NB,rows:[
       // Excel "Rajshahi To All" (Note-13) R13 হুবহু
       {A:'Engineering Full Course',B:'2026',C:19000,D:15000,E:10000,F:2000,G:20000,I:50,K:14000,L:4000,M:5000,N:1000,O:9000,P:11000,Q:5000,R:1000},
       {A:'Biology',B:'2026',C:5000,D:0,E:7000,F:0,G:10000,I:50,K:3000,L:0,M:5000,N:0,O:3000,P:0,Q:2000,R:0},
@@ -620,6 +620,7 @@ window.efBank=(side,val)=>{ const s=efSnapshot(); EFORM[side+'Bank']=val; EFORM[
 window.efBranch=(side,val)=>{ const s=efSnapshot(); EFORM[side+'Branch']=val; const accs=accountsOf(EFORM[side+'Bank'],val); EFORM[side+'Acc']= accs.length===1?accs[0]:''; document.getElementById('reportArea').innerHTML=renderEntryFormNew(); efRestore(s); };
 let EFORM={ kind:'fr', entryType:'RPA Entry Form', particular:'Received From Franchisee', recFor:'Sales & Service', mode:'Cash', recType:'Cash Deposit' };
 window.efSet=(k,v)=>{
+  if(EFORM.editing && k==='particular') return;              // Edit চলাকালে Particulars বদলায় না
   const saved=efSnapshot();                                   // keep whatever the user already filled
   EFORM[k]=v;
   if(k==='eorg'){ EFORM.eprog=''; EFORM.esess=''; EFORM.afProg=''; EFORM.afSess=''; EFORM.afCourse=''; EFORM.atProg=''; EFORM.atSess=''; }  // Org বদলালে Program/Session reset (cascade · main + Course→Course From/To)
@@ -641,7 +642,8 @@ function efSel(id,arr,cur,onCh,ph){
 }
 function efSubmit(t){ return '<div class="ef-submit"><button class="btn btn-success" onclick="efDoSubmit(\''+t+'\')">'+t+'</button></div>'; }
 function actionOf(p){ if(/^Payment/.test(p)) return 'payment'; if(/^Adjustment/.test(p)||/^Program/.test(p)) return 'adjustment'; return 'receive'; }
-window.setAction=(a)=>{ const fr=EFORM.kind==='fr';
+window.setAction=(a)=>{ if(EFORM.editing) return;   // Edit চলাকালে অন্য action-এ যাওয়া যাবে না
+  const fr=EFORM.kind==='fr';
   const p = a==='payment' ? (fr?'Payment To Franchisee':'Payment To Other Franchisee')
           : a==='adjustment' ? 'Adjustment Add (Bill for Franchisee)'
           : (fr?'Received From Franchisee':'Receive From Other Franchisee');
@@ -685,6 +687,16 @@ window.efDoSubmit=(label)=>{
   mrOpen(rc);
 };
 /* clear the red box as soon as the user fills a field */
+/* setup form (Bank / Branch / Account / Head) · RPA form-এর মতো ঘরের নিচে লাল বার্তা */
+function stErrs(list){   // list: [[id,msg],...] · প্রথম ঘরে focus · কিছু থাকলে true
+  document.querySelectorAll('.eform2 .ef-err').forEach(e=>e.remove()); document.querySelectorAll('.eform2 .invalid').forEach(e=>e.classList.remove('invalid'));
+  list.forEach(([id,msg])=>{ const el=document.getElementById(id); if(!el) return; el.classList.add('invalid');
+    const err=document.createElement('div'); err.className='ef-err'; err.textContent=msg; (el.closest('.efctl')||el.parentElement).appendChild(err); });
+  if(list.length){ const f=document.getElementById(list[0][0]); if(f) f.focus(); }
+  return list.length>0;
+}
+function stReq(spec){ return spec.filter(([id])=>{ const e=document.getElementById(id); return e && !String(e.value||'').trim(); }); }
+document.addEventListener('change',e=>{ if(e.target.closest&&e.target.closest('.eform2')) efClearInvalid(e.target); });
 function efClearInvalid(t){ if(!t||!t.classList) return; t.classList.remove('invalid'); const db=t.closest&&t.closest('.datebox'); if(db) db.querySelectorAll('.invalid').forEach(x=>x.classList.remove('invalid')); const row=t.closest&&t.closest('.efrow'); if(row){ const e=row.querySelector('.ef-err'); if(e) e.remove(); } }
 document.addEventListener('input',e=>{ if(e.target.closest&&e.target.closest('.eform2')) efClearInvalid(e.target); });
 document.addEventListener('change',e=>{ if(e.target.closest&&e.target.closest('.eform2')) efClearInvalid(e.target); });
@@ -705,15 +717,16 @@ function renderEntryFormNew(){
   // Excel অনুযায়ী: Franchisor-এ ৩টি action tab; Franchisee-তে কোনো tab নেই (একটাই Receipt form · Note-20)
   if(E.kind==='fr'){
     const acts=[['receive','Receive','↓'],['payment','Payment','↑'],['adjustment','Adjustment','⇄']];
-    h+='<div class="ef-acttabs">'+acts.map(a=>'<button type="button" class="ef-atab '+a[0]+(act===a[0]?' active':'')+'" onclick="setAction(\''+a[0]+'\')"><span class="ic">'+a[2]+'</span>'+a[1]+'</button>').join('')+'</div>';
+    h+='<div class="ef-acttabs">'+acts.map(a=>'<button type="button" class="ef-atab '+a[0]+(act===a[0]?' active':'')+'"'+(E.editing?' disabled title="Edit চলাকালে বদলানো যাবে না"':'')+' onclick="setAction(\''+a[0]+'\')"><span class="ic">'+a[2]+'</span>'+a[1]+'</button>').join('')+'</div>';
   }
   const isP2P = /^Program/.test(E.particular);
   if(act==='adjustment' && E.kind==='fr'){
     const cur = isP2P?'p2p' : (/^Adjustment Add/.test(E.particular)?'add':'less');
+    const dis = E.editing?' disabled':'';   // Edit চলাকালে Adjustment-এর ধরন বদলানো যাবে না
     h+='<div class="ef-subtoggle"><span class="lbl">Adjustment :</span>'+
-      '<button type="button" class="ef-stog'+(cur==='add'?' active':'')+'" onclick="efSet(\'particular\',\'Adjustment Add (Bill for Franchisee)\')">Add · Bill for Franchisee</button>'+
-      '<button type="button" class="ef-stog'+(cur==='less'?' active':'')+'" onclick="efSet(\'particular\',\'Adjustment Less (Bill for Franchisor)\')">Less · Bill for Franchisor</button>'+
-      '<button type="button" class="ef-stog'+(cur==='p2p'?' active':'')+'" onclick="efSet(\'particular\',\'Program to Program Adjustment\')">Program → Program</button></div>';
+      '<button type="button" class="ef-stog'+(cur==='add'?' active':'')+'"'+dis+' onclick="efSet(\'particular\',\'Adjustment Add (Bill for Franchisee)\')">Add · Bill for Franchisee</button>'+
+      '<button type="button" class="ef-stog'+(cur==='less'?' active':'')+'"'+dis+' onclick="efSet(\'particular\',\'Adjustment Less (Bill for Franchisor)\')">Less · Bill for Franchisor</button>'+
+      '<button type="button" class="ef-stog'+(cur==='p2p'?' active':'')+'"'+dis+' onclick="efSet(\'particular\',\'Program to Program Adjustment\')">Program → Program</button></div>';
   }
   if(isP2P){
     // Program → Program Adjustment form · From (বাম কলাম) ও To (ডান কলাম) পাশাপাশি · প্রতি পাশে Program → Session → Course cascade
@@ -840,7 +853,7 @@ function renderBankNameTable(){
     const locked=bankTxn(r.name)>0;   // এই bank-এর under-এ payment আছে
     const act = locked
       ? '<a class="i-view" title="Details" onclick="bankNameDetails('+r._idx+')">'+SVG_VIEW+'</a>'+
-        '<a class="i-edit i-off">'+SVG_EDIT+'</a><a class="i-del i-off">'+SVG_DEL+'</a>'
+        '<a class="i-edit i-off" title="Locked · লেনদেনে ব্যবহার হয়েছে, Edit করা যাবে না">'+SVG_EDIT+'</a><a class="i-del i-off" title="Locked · লেনদেনে ব্যবহার হয়েছে, Delete করা যাবে না">'+SVG_DEL+'</a>'
       : '<a class="i-view" title="Details" onclick="bankNameDetails('+r._idx+')">'+SVG_VIEW+'</a>'+
         '<a class="i-edit" title="Edit" onclick="bankNameEdit('+r._idx+')">'+SVG_EDIT+'</a>'+
         '<a class="i-del" title="Delete" onclick="bankNameDelete('+r._idx+')">'+SVG_DEL+'</a>';
@@ -867,9 +880,9 @@ window.bankNameEdit=(idx)=>{ const r=BANK_NAME_ROWS[idx];
   BN_EDIT_IDX=idx; gotoSetup('bname_add'); };
 window.cancelBankNameEdit=()=>{ BN_EDIT_IDX=null; document.getElementById('reportArea').innerHTML=renderBankNameAdd(); };
 window.addBankName=()=>{ const el=document.getElementById('bn_name'); const name=el?el.value.trim():'';
-  if(!name){ alert('Bank Name দিন।'); return; }
+  if(stErrs(stReq([['bn_name','Please enter Bank Name']]))) return;
   const dup=BANK_NAME_ROWS.findIndex(r=>r.name.toLowerCase()===name.toLowerCase());
-  if(dup>=0 && dup!==BN_EDIT_IDX){ alert('এই নামে Bank আগে থেকেই আছে।'); return; }
+  if(dup>=0 && dup!==BN_EDIT_IDX){ stErrs([['bn_name','This Bank Name already exists.']]); return; }
   if(BN_EDIT_IDX!=null){ const old=BANK_NAME_ROWS[BN_EDIT_IDX].name;
     BANK_BRANCH_ROWS.forEach(b=>{ if(b.bank===old) b.bank=name; });          // branch গুলোর bank নামও বদলাও
     BANK_ACC_ROWS.forEach(a=>{ if(a.bank===old) a.bank=name; });
@@ -915,7 +928,7 @@ function renderBankBranchTable(){
     const locked=branchTxn(r.bank,r.branch)>0;
     const act = locked
       ? '<a class="i-view" title="Details" onclick="bankBranchDetails('+r._idx+')">'+SVG_VIEW+'</a>'+
-        '<a class="i-edit i-off">'+SVG_EDIT+'</a><a class="i-del i-off">'+SVG_DEL+'</a>'
+        '<a class="i-edit i-off" title="Locked · লেনদেনে ব্যবহার হয়েছে, Edit করা যাবে না">'+SVG_EDIT+'</a><a class="i-del i-off" title="Locked · লেনদেনে ব্যবহার হয়েছে, Delete করা যাবে না">'+SVG_DEL+'</a>'
       : '<a class="i-view" title="Details" onclick="bankBranchDetails('+r._idx+')">'+SVG_VIEW+'</a>'+
         '<a class="i-edit" title="Edit" onclick="bankBranchEdit('+r._idx+')">'+SVG_EDIT+'</a>'+
         '<a class="i-del" title="Delete" onclick="bankBranchDelete('+r._idx+')">'+SVG_DEL+'</a>';
@@ -943,10 +956,9 @@ window.bankBranchEdit=(idx)=>{ const r=BANK_BRANCH_ROWS[idx];
 window.cancelBankBranchEdit=()=>{ BBR_EDIT_IDX=null; document.getElementById('reportArea').innerHTML=renderBankBranchAdd(); };
 window.addBankBranch=()=>{ const g=id=>(document.getElementById(id)?document.getElementById(id).value.trim():'');
   const bank=g('bbr_bank'), branch=g('bbr_branch');
-  if(!bank){ alert('Bank Name বাছুন।'); return; }
-  if(!branch){ alert('Branch Name দিন।'); return; }
+  if(stErrs(stReq([['bbr_bank','Please select Bank Name'],['bbr_branch','Please enter Branch Name']]))) return;
   const dup=BANK_BRANCH_ROWS.findIndex(r=>r.bank===bank&&r.branch.toLowerCase()===branch.toLowerCase());
-  if(dup>=0 && dup!==BBR_EDIT_IDX){ alert('এই Bank-এ এই নামে Branch আগে থেকেই আছে।'); return; }
+  if(dup>=0 && dup!==BBR_EDIT_IDX){ stErrs([['bbr_branch','This Branch already exists under this Bank.']]); return; }
   if(BBR_EDIT_IDX!=null){ const o=BANK_BRANCH_ROWS[BBR_EDIT_IDX];
     BANK_ACC_ROWS.forEach(a=>{ if(a.bank===o.bank&&a.branch===o.branch){ a.bank=bank; a.branch=branch; } });
     Object.assign(o,{bank,branch}); BBR_EDIT_IDX=null; showBanner('✓ Branch updated।','branch'); }
@@ -977,7 +989,7 @@ function stActions(kind,i,locked){
   const q="'"+kind+"',"+i;
   return '<span class="iaction"><a class="i-view" title="Details" onclick="stDetails('+q+')">'+SVG_VIEW+'</a>'+
     (locked
-      ? '<a class="i-edit i-off">'+SVG_EDIT+'</a><a class="i-del i-off">'+SVG_DEL+'</a>'
+      ? '<a class="i-edit i-off" title="Locked · লেনদেনে ব্যবহার হয়েছে, Edit করা যাবে না">'+SVG_EDIT+'</a><a class="i-del i-off" title="Locked · লেনদেনে ব্যবহার হয়েছে, Delete করা যাবে না">'+SVG_DEL+'</a>'
       : '<a class="i-edit" title="Edit" onclick="stEdit('+q+')">'+SVG_EDIT+'</a>'+
         '<a class="i-del" title="Delete" onclick="stDel('+q+')">'+SVG_DEL+'</a>')+'</span>';
 }
@@ -996,9 +1008,9 @@ function setupBankPane(){
   return h+'</tbody></table></div>';
 }
 window.stSaveBank=()=>{ const el=document.getElementById('st_bn_name'); const name=el?el.value.trim():'';
-  if(!name){ alert('Bank Name দিন।'); return; }
+  if(stErrs(stReq([['st_bn_name','Please enter Bank Name']]))) return;
   const dup=BANK_NAME_ROWS.findIndex(r=>r.name.toLowerCase()===name.toLowerCase());
-  if(dup>=0 && dup!==STAB.edit.bank){ alert('এই নামে Bank আগে থেকেই আছে।'); return; }
+  if(dup>=0 && dup!==STAB.edit.bank){ stErrs([['st_bn_name','This Bank Name already exists.']]); return; }
   if(STAB.edit.bank!=null){ const old=BANK_NAME_ROWS[STAB.edit.bank].name;
     BANK_BRANCH_ROWS.forEach(b=>{ if(b.bank===old) b.bank=name; });
     BANK_ACC_ROWS.forEach(a=>{ if(a.bank===old) a.bank=name; });
@@ -1023,10 +1035,9 @@ function setupBranchPane(){
 }
 window.stSaveBranch=()=>{ const g=id=>(document.getElementById(id)?document.getElementById(id).value.trim():'');
   const bank=g('st_br_bank'), branch=g('st_br_branch');
-  if(!bank){ alert('Bank Name বাছুন।'); return; }
-  if(!branch){ alert('Branch Name দিন।'); return; }
+  if(stErrs(stReq([['st_br_bank','Please select Bank Name'],['st_br_branch','Please enter Branch Name']]))) return;
   const dup=BANK_BRANCH_ROWS.findIndex(r=>r.bank===bank&&r.branch.toLowerCase()===branch.toLowerCase());
-  if(dup>=0 && dup!==STAB.edit.branch){ alert('এই Bank-এ এই নামে Branch আগে থেকেই আছে।'); return; }
+  if(dup>=0 && dup!==STAB.edit.branch){ stErrs([['st_br_branch','This Branch already exists under this Bank.']]); return; }
   if(STAB.edit.branch!=null){ const o=BANK_BRANCH_ROWS[STAB.edit.branch];
     BANK_ACC_ROWS.forEach(a=>{ if(a.bank===o.bank&&a.branch===o.branch){ a.bank=bank; a.branch=branch; } });
     Object.assign(o,{bank,branch}); STAB.edit.branch=null; showBanner('✓ Branch updated।','branch'); }
@@ -1057,7 +1068,7 @@ function setupAccountPane(){
 }
 window.stSaveAccount=()=>{ const g=id=>(document.getElementById(id)?document.getElementById(id).value.trim():'');
   const owner=g('st_ba_owner'),bank=g('st_ba_bank'),branch=g('st_ba_branch'),accName=g('st_ba_accname'),acc=g('st_ba_acc');
-  if(!bank||!branch||!acc){ alert('Bank Name, Branch ও Account Number দিন।'); return; }
+  if(stErrs(stReq([['st_ba_bank','Please select Bank Name'],['st_ba_branch','Please select Branch'],['st_ba_accname','Please enter Account Name'],['st_ba_acc','Please enter Account Number']]))) return;
   if(STAB.edit.account!=null){ Object.assign(BANK_ACC_ROWS[STAB.edit.account],{owner,bank,branch,accName,acc}); STAB.edit.account=null; showBanner('✓ Bank Account updated।','account'); }
   else { BANK_ACC_ROWS.push({owner,bank,branch,accName,acc,txn:0,createdBy:'Demo Admin',createdAt:'—',modifiedBy:'',modifiedAt:''}); showBanner('✓ Bank Account saved।','account'); }
   STAB.baBank=''; stRerender();
@@ -1165,7 +1176,7 @@ function renderHeadTable(){
     const locked=(r.txn||0)>0;   // payment হয়ে গেছে → Edit/Delete বন্ধ, শুধু Details
     const act = locked
       ? '<a class="i-view" title="Details" onclick="headDetails('+r._idx+')">'+SVG_VIEW+'</a>'+
-        '<a class="i-edit i-off">'+SVG_EDIT+'</a><a class="i-del i-off">'+SVG_DEL+'</a>'
+        '<a class="i-edit i-off" title="Locked · লেনদেনে ব্যবহার হয়েছে, Edit করা যাবে না">'+SVG_EDIT+'</a><a class="i-del i-off" title="Locked · লেনদেনে ব্যবহার হয়েছে, Delete করা যাবে না">'+SVG_DEL+'</a>'
       : '<a class="i-view" title="Details" onclick="headDetails('+r._idx+')">'+SVG_VIEW+'</a>'+
         '<a class="i-edit" title="Edit" onclick="headEdit('+r._idx+')">'+SVG_EDIT+'</a>'+
         '<a class="i-del" title="Delete" onclick="headDelete('+r._idx+')">'+SVG_DEL+'</a>';
@@ -1198,9 +1209,9 @@ window.headEdit=(idx)=>{ if(headLocked(idx)){ alert('এই Head দিয়ে
 window.cancelHeadEdit=()=>{ HEAD_EDIT_IDX=null; document.getElementById('reportArea').innerHTML=renderHeadAdd(); };
 window.addHead=()=>{ const g=id=>(document.getElementById(id)?document.getElementById(id).value.trim():'');
   const name=g('hd_name'), type=g('hd_type');
-  if(!name){ alert('Head Name দিন।'); return; }
+  if(stErrs(stReq([['hd_name','Please enter Head Name']]))) return;
   const dup=HEAD_ROWS.findIndex(r=>r.name.toLowerCase()===name.toLowerCase());
-  if(dup>=0 && dup!==HEAD_EDIT_IDX){ alert('এই নামে Head আগে থেকেই আছে।'); return; }
+  if(dup>=0 && dup!==HEAD_EDIT_IDX){ stErrs([['hd_name','This Head Name already exists.']]); return; }
   if(HEAD_EDIT_IDX!=null){ Object.assign(HEAD_ROWS[HEAD_EDIT_IDX],{name,type}); HEAD_EDIT_IDX=null; showBanner('✓ Head updated।'); }
   else { HEAD_ROWS.push({name,type,txn:0,createdBy:'Demo Admin',createdAt:'—',modifiedBy:'',modifiedAt:''}); showBanner('✓ Head saved — Payment form-এর "Head / Particulars"-এ আসবে।'); }
   document.getElementById('reportArea').innerHTML=renderHeadAdd();
@@ -1263,7 +1274,7 @@ function renderBankTable(){
     const locked=(r.txn||0)>0;   // payment থাকলে Edit/Delete বন্ধ — শুধু Details
     const act = locked
       ? '<a class="i-view" title="Details" onclick="bankDetails('+r._idx+')">'+SVG_VIEW+'</a>'+
-        '<a class="i-edit i-off">'+SVG_EDIT+'</a><a class="i-del i-off">'+SVG_DEL+'</a>'
+        '<a class="i-edit i-off" title="Locked · লেনদেনে ব্যবহার হয়েছে, Edit করা যাবে না">'+SVG_EDIT+'</a><a class="i-del i-off" title="Locked · লেনদেনে ব্যবহার হয়েছে, Delete করা যাবে না">'+SVG_DEL+'</a>'
       : '<a class="i-view" title="Details" onclick="bankDetails('+r._idx+')">'+SVG_VIEW+'</a>'+
         '<a class="i-edit" title="Edit" onclick="bankEdit('+r._idx+')">'+SVG_EDIT+'</a>'+
         '<a class="i-del" title="Delete" onclick="bankDelete('+r._idx+')">'+SVG_DEL+'</a>';
@@ -1305,9 +1316,10 @@ window.bankEdit=(idx)=>{ if(bankLocked(idx)){ alert('এই account-এর under
 window.cancelBankEdit=()=>{ BANK_EDIT_IDX=null; document.getElementById('reportArea').innerHTML=renderBankAdd(); };
 window.addBankAcc=()=>{ const g=id=>(document.getElementById(id)?document.getElementById(id).value:'');
   const owner=g('ba_owner'),bank=g('ba_bank'),branch=g('ba_branch'),accName=g('ba_accname'),acc=g('ba_acc');
-  if(!bank||!branch||!acc){ alert('Bank Name, Branch ও Account Number দিন।'); return; }
-  if(BANK_EDIT_IDX!=null){ BANK_ACC_ROWS[BANK_EDIT_IDX]={owner,bank,branch,accName,acc}; BANK_EDIT_IDX=null; showBanner('✓ Bank Account updated।','account'); }
-  else { BANK_ACC_ROWS.push({owner,bank,branch,accName,acc}); showBanner('✓ Bank Account saved — "Manage Bank Account"-এ দেখুন; RPA entry-র Bank mode-এও আসবে।'); }
+  if(stErrs(stReq([['ba_bank','Please select Bank Name'],['ba_branch','Please select Branch'],['ba_accname','Please enter Account Name'],['ba_acc','Please enter Account Number']]))) return;
+  // Fix: Update-এ আগের Created By / Date ও txn হারাত (পুরো row নতুন করে বসত) · এখন শুধু বদলানো ঘরগুলো
+  if(BANK_EDIT_IDX!=null){ Object.assign(BANK_ACC_ROWS[BANK_EDIT_IDX],{owner,bank,branch,accName,acc}); BANK_EDIT_IDX=null; showBanner('✓ Bank Account updated।','account'); }
+  else { BANK_ACC_ROWS.push({owner,bank,branch,accName,acc,txn:0,createdBy:'Demo Admin',createdAt:'—',modifiedBy:'',modifiedAt:''}); showBanner('✓ Bank Account saved — "Manage Bank Account"-এ দেখুন; RPA entry-র Bank mode-এও আসবে।'); }
   document.getElementById('reportArea').innerHTML=renderBankAdd();
 };
 
@@ -1564,6 +1576,13 @@ function detailsTableHtml(f, audit){
   return '<div class="dgrid">'+f.concat(audit).map(item).join('')+'</div>'+
     '<div class="back-link"><button class="btn btn-default" onclick="backToManage()">&larr; Back to Manage</button></div>';
 }
+window.cancelManageEdit=()=>{
+  EFORM.editing=false; MR_EDIT_ROW=null;
+  STATE.menu = MSTATE.kind==='fr'?'fr_rpa_manage':'fe_rpa_manage';
+  document.querySelectorAll('.submenu').forEach(x=>x.classList.remove('active'));
+  const el=document.querySelector('.submenu[data-menu="'+STATE.menu+'"]'); if(el) el.classList.add('active');
+  renderReport(); backToManage(); window.scrollTo({top:0,behavior:'smooth'});
+};
 window.backToManage=()=>{
   renderManage(MSTATE.kind);
   renderDetailsTable();
@@ -1573,7 +1592,7 @@ window.backToManage=()=>{
 window.manageEdit=(idx)=>{
   const kind=MSTATE.kind, r=MSTATE.rows[idx]; if(!r) return;
   MR_EDIT_ROW = r;   // V4 · Update-এর পর একই Receipt No.-এ "REVISED" রিসিট
-  EFORM.kind=kind; EFORM.entryType='RPA Entry Form';
+  EFORM.kind=kind; EFORM.entryType='RPA Entry Form'; EFORM.editing=true;   // Edit mode · tab বন্ধ, Cancel বোতাম
   EFORM.particular = r.particular || (kind==='fr'?'Received From Franchisee':'Receive From Other Franchisee');
   EFORM.recFor='Sales & Service';
   EFORM.mode = (r.mode==='Bank'||r.mode==='MFS')?r.mode:'Cash';
@@ -1588,7 +1607,7 @@ window.manageEdit=(idx)=>{
   EFORM.dorBank=r.depositorBank||''; EFORM.dorBranch=r.depositorBranch||''; EFORM.dorAcc=r.depositorAcc||'';
   STATE.menu = kind==='fr'?'fr_rpa':'fe_rpa';
   document.querySelectorAll('.submenu').forEach(x=>x.classList.remove('active'));
-  const el=document.querySelector('.submenu[data-menu="'+STATE.menu+'"]'); if(el) el.classList.add('active');
+  const el=document.querySelector('.submenu[data-menu="'+(kind==='fr'?'fr_rpa_manage':'fe_rpa_manage')+'"]'); if(el) el.classList.add('active');   // Edit খোলা হয় Manage থেকে · menu-তে Manage-ই select থাকে
   const tb=document.getElementById('topBanner'); if(tb) tb.remove();
   renderReport();
   fillEditForm(r);
@@ -1625,7 +1644,8 @@ function fillEditForm(r){
   setv('ef_rop', r.receiverOp || MFS_OPS[0]); setv('ef_racc', r.receiverMfs || '01000000000');
   // Edit mode: only Amount & Remarks editable · lock everything else
   document.querySelectorAll('.eform2 [id]').forEach(el=>{ if(el.id!=='ef_amount' && el.id!=='ef_remarks' && (el.tagName==='SELECT'||el.tagName==='INPUT'||el.tagName==='TEXTAREA')) el.disabled=true; });
-  const btn=document.querySelector('.eform2 .btn-success'); if(btn){ btn.textContent='Update'; btn.setAttribute('onclick',"efDoSubmit('Update')"); }
+  const btn=document.querySelector('.eform2 .btn-success'); if(btn){ btn.textContent='Update'; btn.setAttribute('onclick',"efDoSubmit('Update')");
+    btn.insertAdjacentHTML('afterend',' <button type="button" class="btn" style="background:#8a94a6;border-color:#78849a;color:#fff" onclick="cancelManageEdit()">Cancel</button>'); }   // কিছু না বদলে Manage তালিকায় ফেরা
   document.getElementById('reportName').textContent = 'Edit · '+MENU_META[STATE.menu].title;
 }
 window.manageDelete=(idx)=>{
@@ -2257,6 +2277,7 @@ function renderReport(){
   document.getElementById('reportHead').style.display = ownHeading?'none':'';
 
   if(isSetup){
+    const pt=document.querySelector('#reportHead .panel-tools'); if(pt) pt.style.display='none';   // entry form-এ Export/Print লাগে না
     document.getElementById('repHead').innerHTML='';
     document.getElementById('reportName').textContent = MENU_META[STATE.menu].title;
     document.getElementById('reportArea').innerHTML = SETUP[menu.scope]();
@@ -2440,6 +2461,7 @@ document.querySelectorAll('.submenu[data-menu]').forEach(el=>{
     document.querySelectorAll('.submenu').forEach(x=>x.classList.remove('active'));
     el.classList.add('active');
     STATE.menu = el.getAttribute('data-menu');
+    EFORM.editing=false;   // menu বদলালে Edit mode শেষ
     if(STATE.menu==='bank_add'){ BANK_EDIT_IDX=null; BA_BANK=''; }   // fresh Add (edit নয়)
     if(STATE.menu==='head_add')  HEAD_EDIT_IDX=null;
     if(STATE.menu==='setup_all'){ STAB.tab='bank'; STAB.edit={bank:null,branch:null,account:null}; STAB.baBank=''; }

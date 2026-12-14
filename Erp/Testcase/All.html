@@ -312,6 +312,10 @@ const RAW_ALL=[
 ['FRM','Details','Details-এর Creation Date-Time আর Entry Date একই কিনা।','একই হবে।',B],
 ['FRM','Details','Details-এর নিচে Created By, Creation Date-Time, Modified By ও Modification Date-Time দেখাচ্ছে এবং Created By = Entry By কিনা।','চারটিই দেখাবে; Created By আর Entry By একই user হবে।',F],
 ['FRM','Date Type','পাতা খুললে Date From = চলতি মাসের ১ তারিখ ও Date To = আজকের তারিখ আগে থেকে বসানো আছে কিনা (যেমন 2026-12-13-এ 2026-12-01 to 2026-12-13; মাসের ১ তারিখে 2026-12-01 to 2026-12-01)।','থাকবে; View চাপলে চলতি মাসের entry দেখাবে।',F],
+['FRM','Edit','Manage থেকে Edit খুললে উপরের Receive / Payment / Adjustment tab (এবং Adjustment-এর Add / Less / Program → Program বোতাম) বন্ধ থাকছে এবং ক্লিক করলে Edit form বদলাচ্ছে না কিনা।','বন্ধ (ধূসর) থাকবে; Edit form ও Update বোতাম যেমন ছিল তেমনই থাকবে।',F,'Manage তালিকা থেকে কোনো entry-র Edit আইকনে ক্লিক'],
+['FRM','Edit','Edit form-এ Update-এর পাশে Cancel বোতাম আছে এবং Cancel চাপলে কিছু না বদলে Manage তালিকায় ফিরে যাচ্ছে কিনা।','Cancel থাকবে; তালিকায় ফিরবে, entry অপরিবর্তিত থাকবে।',F,'Manage তালিকা থেকে কোনো entry-র Edit আইকনে ক্লিক'],
+['FRM','Edit','Edit খোলা অবস্থায় বাঁ দিকের Menu-তে “Manage Receipt, Payment & Adjustment” select থাকছে কিনা।','Manage menu select থাকবে।',U,'Manage তালিকা থেকে কোনো entry-র Edit আইকনে ক্লিক'],
+['FRM','Edit','Edit-এ বন্ধ Transaction Date ঘর অন্য বন্ধ ঘরের মতো ধূসর দেখাচ্ছে এবং ক্লিক করলে Date Picker খুলছে না কিনা।','ধূসর থাকবে; Picker খুলবে না।',U,'Manage তালিকা থেকে কোনো entry-র Edit আইকনে ক্লিক'],
 
 // ===== Franchisee manage =====
 ['FEM','ফিল্টার','Course-এর পরে “Other Franchisee” ফিল্টার আছে এবং Receive Branch ও Particulars ফিল্টার নেই কিনা।','Other Franchisee থাকবে; Receive Branch ও Particulars থাকবে না।',F],
@@ -327,6 +331,7 @@ const RAW_ALL=[
 ['FEM','Page/Grand Total','Page Total (এই পাতার) ও Grand Total (সব পাতার) row দেখাচ্ছে এবং যোগফল ঠিক আছে কিনা।','দেখাবে এবং ঠিক থাকবে।',B],
 ['FEM','Details','Details-এ Transaction Date, Entry Date (System) ও Entry By দেখাচ্ছে এবং Cheque Date দেখাচ্ছে না কিনা।','প্রথম তিনটি দেখাবে, Cheque Date দেখাবে না।',F],
 ['FEM','Date Type','পাতা খুললে Date From = চলতি মাসের ১ তারিখ ও Date To = আজকের তারিখ আগে থেকে বসানো আছে কিনা (যেমন 2026-12-13-এ 2026-12-01 to 2026-12-13; মাসের ১ তারিখে 2026-12-01 to 2026-12-01)।','থাকবে; View চাপলে চলতি মাসের entry দেখাবে।',F],
+['FEM','Edit','Edit form-এ Update-এর পাশে Cancel বোতাম আছে এবং Cancel চাপলে কিছু না বদলে Manage তালিকায় ফিরে যাচ্ছে কিনা।','Cancel থাকবে; তালিকায় ফিরবে, entry অপরিবর্তিত থাকবে।',F,'Manage তালিকা থেকে কোনো entry-র Edit আইকনে ক্লিক'],
 
 // ===== Summary =====
 ['SUM','All Program','Program ড্রপডাউনে “-- Select --”-এর পরে “All Program” option আছে কিনা।','থাকবে।',F],

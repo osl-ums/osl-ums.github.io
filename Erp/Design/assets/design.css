@@ -57,6 +57,9 @@
   .datefld::placeholder { color: #8a8a8a; }
   .datebox { position: relative; display: block; }
   .datebox .dbdisp { width: 100%; cursor: pointer; background: #fff; }
+  .eform2 select:disabled, .eform2 input:disabled, .eform2 textarea:disabled, .datebox .dbdisp:disabled { background: #f3f3f3; color: #888; cursor: not-allowed; }   /* Edit-এ বন্ধ ঘর (তারিখসহ) সব একই রকম ধূসর */
+  .datebox .dbpick:disabled { cursor: not-allowed; }
+  .ef-atab:disabled, .ef-stog:disabled { opacity: .5; cursor: not-allowed; }
   .datebox .dbpick { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; padding: 0; border: 0; }
   /* ---- custom range/single date picker ---- */
   .dtfield { cursor: pointer; background: #fff; }
@@ -299,7 +302,7 @@
   .iaction a:hover { opacity: .6; }
   .iaction .i-view { color: #2d3748; }
   /* payment ঢুকে গেলে: একই icon থাকবে, শুধু নিষ্ক্রিয় (ধূসর · ক্লিক হবে না) */
-  .iaction a.i-off { color: #c9ced7 !important; cursor: default; pointer-events: none; }
+  .iaction a.i-off { color: #c9ced7 !important; cursor: not-allowed; }   /* hover-এ কারণ (title) দেখাতে pointer-events চালু */
   .iaction a.i-off:hover { opacity: 1; }
   .txn-badge { display:inline-block; min-width:22px; padding:1px 7px; border-radius:10px; background:#fdf3dd; color:#8a6512; border:1px solid #e8d49a; font-size:12px; font-weight:600; }
   .txn-none { color:#aaa; }
