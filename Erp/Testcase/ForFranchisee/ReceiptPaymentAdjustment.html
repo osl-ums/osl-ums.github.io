@@ -484,6 +484,51 @@ render();
 const fitHead=()=>document.documentElement.style.setProperty('--tbh',document.querySelector('.toolbar').offsetHeight+'px');
 fitHead(); window.addEventListener('resize',fitHead);
 </script>
+<script>
+/* Copy সুবিধা (Design ও Testcase একই) · menu, title, link-এর লেখা mouse দিয়ে টেনে mark করা যায় — mark করলে click ধরা হয় না (পাতা বদলায় না, panel ভাঁজ হয় না)
+   · dropdown / input-এর মান: ঘরে থেকে Ctrl+C, অথবা mouse রাখলে ডানে ⧉ icon-এ click */
+(function(){
+  if(window.__copyHelp) return; window.__copyHelp=true;
+  const st=document.createElement('style');
+  st.textContent='a,button,.pd-head,.mg-head,.panel-heading,.navbar,.sidebar{-webkit-user-select:text;user-select:text;-webkit-user-drag:none}'+
+    '#cpyBtn{position:absolute;z-index:9999;display:none;padding:0 6px;font:13px/20px Arial,sans-serif;background:#fff;border:1px solid #b8c2d0;border-radius:4px;color:#3b4a5e;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}#cpyBtn:hover{background:#eef4ff;color:#1d4ed8}'+
+    '#cpyToast{position:fixed;z-index:10000;bottom:18px;left:50%;transform:translateX(-50%);background:#2d3748;color:#fff;padding:6px 12px;border-radius:6px;font:13px Arial,sans-serif;display:none;max-width:80vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}';
+  document.head.appendChild(st);
+  const nodrag=()=>document.querySelectorAll('a:not([draggable])').forEach(a=>a.setAttribute('draggable','false'));
+  nodrag(); new MutationObserver(nodrag).observe(document.body,{childList:true,subtree:true});
+  // টেনে mark করলে সেটা click নয়
+  let mx=0,my=0;
+  window.addEventListener('mousedown',e=>{mx=e.clientX;my=e.clientY;},true);
+  window.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#cpyBtn')) return;
+    const moved=Math.abs(e.clientX-mx)+Math.abs(e.clientY-my)>6;
+    const onNav=e.target.closest&&e.target.closest('a,.pd-head,.mg-head,.panel-heading');   // link / menu / title-এর উপর টানলে কখনো click নয়
+    if(moved && (onNav || String(getSelection()).trim())){ e.preventDefault(); e.stopPropagation(); } },true);
+  // মান copy
+  const srcOf=el=>{ const db=el.closest&&el.closest('.datebox'); return db&&db.querySelector('.dbdisp')||el; };
+  const valOf=el=>{ el=srcOf(el); return el.tagName==='SELECT' ? [...el.selectedOptions].map(o=>o.text.trim()).join(', ') : String(el.value||'').trim(); };
+  const isField=el=>el&&((el.tagName==='SELECT')||(el.tagName==='TEXTAREA')||(el.tagName==='INPUT'&&!/^(button|submit|reset|checkbox|radio|hidden|file|image|range|color)$/i.test(el.type)));
+  const toast=document.createElement('div'); toast.id='cpyToast'; document.body.appendChild(toast); let tt;
+  const copy=t=>{ const ok=()=>{ toast.textContent='Copied: '+t; toast.style.display='block'; clearTimeout(tt); tt=setTimeout(()=>toast.style.display='none',1400); };
+    const fb=()=>{ const ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='position:fixed;left:-9999px'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(x){} ta.remove(); ok(); };
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,fb); else fb(); };
+  document.addEventListener('keydown',e=>{
+    if(!(e.ctrlKey||e.metaKey) || e.key.toLowerCase()!=='c') return;
+    const el=document.activeElement; if(!isField(el)) return;
+    let part=false; try{ part = el.selectionStart!=null && el.selectionStart!==el.selectionEnd; }catch(x){}
+    if(part) return;                                   // ঘরের ভেতরে কিছু অংশ mark করা থাকলে browser নিজেই copy করবে
+    const t=valOf(el); if(t){ e.preventDefault(); copy(t); }
+  },true);
+  const btn=document.createElement('span'); btn.id='cpyBtn'; btn.textContent='⧉'; btn.title='Copy value'; document.body.appendChild(btn);
+  let cur=null, ht;
+  const show=el=>{ const t=valOf(el); if(!t){ btn.style.display='none'; return; } const r=srcOf(el).getBoundingClientRect(); if(!r.width) return;
+    cur=el; btn.style.display='block'; const right=(el.tagName==='SELECT')?30:6;
+    btn.style.left=(window.scrollX+r.right-right-btn.offsetWidth)+'px'; btn.style.top=(window.scrollY+r.top+(r.height-btn.offsetHeight)/2)+'px'; };
+  document.addEventListener('mouseover',e=>{ const el=e.target; if(el===btn){ clearTimeout(ht); return; } if(isField(el)){ clearTimeout(ht); show(el); } else { clearTimeout(ht); ht=setTimeout(()=>btn.style.display='none',250); } },true);
+  btn.addEventListener('mousedown',e=>e.preventDefault());
+  btn.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); if(cur) copy(valOf(cur)); });
+  window.addEventListener('scroll',()=>btn.style.display='none',true);
+})();
+</script>
 <div class="vc-mask" id="tcVcMask" onclick="tcVcClose()"></div>
 <aside class="vc-drawer" id="tcVcDrawer"><div class="dh"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6 3a3 3 0 0 0-1 5.83V15.2A3 3 0 1 0 9 18a3 3 0 0 0-2-2.82V13a3 3 0 0 1 3-3h4a5 5 0 0 0 5-4.9A3 3 0 1 0 15 5a3 3 0 0 0 .17 1H10a5 5 0 0 0-3 1V8.82A3 3 0 0 0 6 3z"/></svg><div><b>Version</b><div class="s">Design ও Testcase-এর একই version · v1.0.x</div></div><span class="x" onclick="tcVcClose()">×</span></div><div class="vc-body" id="tcVcBody"></div></aside>
 <script>

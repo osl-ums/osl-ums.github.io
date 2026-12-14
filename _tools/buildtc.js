@@ -55,7 +55,7 @@ for(const g in GROUPS) for(const [file,label,codes,design] of GROUPS[g].pages){
   const rel=g+'/'+file+'.html'; MAP[rel]=codes; page(rel,GROUPS[g].label+' › '+label,codes,g+'/'+design+'.html'); }
 page('All.html','All Test Case',null,null);
 { const head=s.slice(0,s.indexOf('<body>')).replace('</style>','</style>\n'+SH.CSS).replace(/<title>[^<]*<\/title>/,'<title>Student Home Page · Erp Testcase</title>');
-  const html=head+'<body class="ums-shell">\n'+SH.open('../','Student','',VER)+'<div class="stu-jumbo"><h1>Student Area</h1></div><div class="stu-foot">&copy; '+new Date().getFullYear()+' - UMS DEV</div>\n'+SH.CLOSE+SH.script(VERSIONS,VER)+'</body>\n</html>\n';
+  const html=head+'<body class="ums-shell">\n'+SH.open('../','Student','',VER)+'<div class="stu-jumbo"><h1>Student Area</h1></div><div class="stu-foot">&copy; '+new Date().getFullYear()+' - UMS DEV</div>\n'+SH.CLOSE+SH.script(VERSIONS,VER)+((s.match(/<script>\s*\/\* Copy সুবিধা[\s\S]*?<\/script>/)||[''])[0])+'</body>\n</html>\n';
   fs.mkdirSync(path.join(OUT,'Student'),{recursive:true}); fs.writeFileSync(path.join(OUT,'Student','index.html'),html); }
 // index: compact · দুই group পাশাপাশি card, সংখ্যা ডানে (user চেয়েছেন)
 let idx='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Erp › Testcase</title>\n<style>'+
