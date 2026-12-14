@@ -1393,7 +1393,7 @@ function mvSeedAllOptions(){
   // ---- For Franchisor ----
   [...ALL,...ALL].forEach((x,i)=>{
     const [org,program,session,course]=x, particular=PART[i%4], isAdj=/^Adjustment/.test(particular);
-    const mode=isAdj?'·':MODES[Math.floor(i/4)%3];
+    const mode=isAdj?'':MODES[Math.floor(i/4)%3];   // Adjustment-এ Mode নেই · ফাঁকা (তালিকায় "-")
     const r={date:day(i),particular,org,program,session,course,branch:FRANCHISEE_BRANCHES[(i+Math.floor(i/4))%4],mode,amount:amt(i),
       ourBranch:OURS(org)[i%5],entryBy:ENTRY_USERS.fr[i%3]};
     r.entryDate = (i%6===2) ? addDays(day(i),2)+' 03:10 PM' : day(i)+' 10:15 AM';   // কয়েকটি পরে এন্ট্রি
@@ -1403,6 +1403,15 @@ function mvSeedAllOptions(){
     if(i%9===4) r.remarks='June settlement';
     MANAGE_ROWS.fr.push(r);
   });
+  // Receive / Payment Type = Others · Program/Session/Course নেই, Head বসে (ums-3-এর "Course / Head" কলামে Head · Program/Session "-")
+  const OHEADS=HEAD_ROWS.filter(h=>h.type==='Others').map(h=>h.name);
+  for(let i=0;i<8;i++){
+    const org=i%2?'UNMESH':'UDVASH', particular=PART[i%4], isAdj=/^Adjustment/.test(particular), mode=isAdj?'':['Cash','MFS'][Math.floor(i/4)%2];
+    const r={date:day(i*3+1),particular,org,program:'',session:'',course:'',recFor:'Others',head:OHEADS[i%OHEADS.length],branch:FRANCHISEE_BRANCHES[(i+1)%4],mode,
+      amount:1500+i*750,ourBranch:OURS(org)[i%5],entryBy:ENTRY_USERS.fr[i%3],entryDate:day(i*3+1)+' 10:15 AM'};
+    if(mode==='MFS') r.mfsAcc='010'+String(30000000+i*4127).slice(-8);   // demo নম্বর
+    MANAGE_ROWS.fr.push(r);
+  }
   // Program → Program Adjustment · দুই Organization-এর তালিকা থেকে
   MANAGE_ROWS.fr.push(
     {date:'2026-06-15',entryType:'Program → Program Adjustment',particular:'Program → Program Adjustment',org:'UDVASH',program:'Class 11 Academic Program → Class 12 Academic Program',session:'2025 → 2025',course:'Class 11 Progressive Service → Class 12 Progressive Batch [Offline]',branch:'Khulna Shantidham',mode:'·',amount:3500,entryBy:ENTRY_USERS.fr[1],entryDate:'2026-06-15 10:15 AM'},
@@ -1430,9 +1439,10 @@ function entryCell(r){
   return '<span style="white-space:nowrap">'+e.slice(0,10)+'</span><br><span style="white-space:nowrap;font-size:12px;color:#666">'+e.slice(11)+'</span>';
 }
 function manageRowHtml(r,i,isFr){
+  const dv=v=>(v==null||v===''||v==='·')?'-':v;   // মান নেই (Adjustment-এর Mode, Others-এর Program/Session) → ums-3-এর মতো "-"
   const cells = isFr
-    ? [[i+1,''],[r.date,''],[r.particular,'txt'],[r.org,''],[r.program,'txt'],[r.session,''],[r.course,'txt'],[r.branch,'txt'],[r.mode,''],[Number(r.amount).toLocaleString(),'amt'],[entryCell(r),''],[userCell(r.entryBy),'txt']]
-    : [[i+1,''],[r.date,''],[r.org,''],[r.program,'txt'],[r.session,''],[r.course,'txt'],[r.branch,'txt'],[r.mode,''],[Number(r.amount).toLocaleString(),'amt'],[entryCell(r),''],[userCell(r.entryBy),'txt']];
+    ? [[i+1,''],[r.date,''],[r.particular,'txt'],[r.org,''],[dv(r.program),'txt'],[dv(r.session),''],[dv(r.head||r.course),'txt'],[r.branch,'txt'],[dv(r.mode),''],[Number(r.amount).toLocaleString(),'amt'],[entryCell(r),''],[userCell(r.entryBy),'txt']]
+    : [[i+1,''],[r.date,''],[r.org,''],[dv(r.program),'txt'],[dv(r.session),''],[dv(r.course),'txt'],[r.branch,'txt'],[dv(r.mode),''],[Number(r.amount).toLocaleString(),'amt'],[entryCell(r),''],[userCell(r.entryBy),'txt']];
   let h='<tr>';
   cells.forEach(([c,cls])=>{ h+='<td'+(cls?' class="'+cls+'"':'')+'>'+c+'</td>'; });
   const viewIcon = '<a class="i-view" title="Details" onclick="manageDetails('+i+')">'+SVG_VIEW+'</a>'+
@@ -1507,7 +1517,7 @@ function renderDetailsTable(){
   if(MSTATE.page>totalPages) MSTATE.page=totalPages;
   const start=(MSTATE.page-1)*pp, pageRows = all.slice(start, start+pp);
   const heads = isFr
-    ? ['SL','Transaction Date','Particulars','Organization','Program','Session','Course','Franchisee','Mode','Amount','Entry Date','Entry By','Action']
+    ? ['SL','Transaction Date','Particulars','Organization','Program','Session','Course / Head','Franchisee','Mode','Amount','Entry Date','Entry By','Action']   // ums-3-এর মতো · Others-এ Course-এর জায়গায় Head
     : ['SL','Transaction Date','Organization','Program','Session','Course','Other Franchisee','Mode','Amount','Entry Date','Entry By','Action'];
   if(!all.length){ document.getElementById('detailsArea').innerHTML='<div class="mprompt">No entries found for the selected filters.</div>'; return; }
   const showing='<div class="mcount">Showing '+(start+1)+'·'+Math.min(start+pp,all.length)+' of '+all.length+' entries</div>';   // তালিকার নিচে, pager-এর বাঁ পাশে
@@ -1540,14 +1550,19 @@ window.manageDetails=(idx)=>{
   f.push(['Entry Date (System)', r.entryDate]);
   f.push(['Entry By', userTxt(r.entryBy)]);
   f.push(['Organization', r.org]);
-  f.push(['Program', r.program]);
-  f.push(['Session', r.session]);
-  f.push(['Course', r.course]);
+  if(r.head){   // Receive / Payment Type = Others · Program/Session/Course-এর বদলে Head
+    if(!isAdj) f.push([/^Payment/.test(r.particular||'')?'Payment Type':'Receive Type', r.recFor||'Others']);
+    f.push(['Head / Particulars', r.head]);
+  } else {
+    f.push(['Program', r.program]);
+    f.push(['Session', r.session]);
+    f.push(['Course', r.course]);
+  }
   f.push([isFr?'Franchisee Branch':'Other Franchisee', r.branch]);
   if(isAdj){
     f.push([/^Program/.test(r.particular||'')?'Amount':'Bill Amount', Number(r.amount).toLocaleString()]);
   } else {
-    f.push(['Receive Mode', r.mode]);
+    f.push([/^Payment/.test(r.particular||'')?'Payment Mode':'Receive Mode', r.mode]);
     if(r.mode==='Bank'){
       f.push(['Deposited Bank', r.depositedBank||'·']);
       f.push(['Deposited Bank Branch', r.depositedBranch||'·']);
@@ -1594,7 +1609,7 @@ window.manageEdit=(idx)=>{
   MR_EDIT_ROW = r;   // V4 · Update-এর পর একই Receipt No.-এ "REVISED" রিসিট
   EFORM.kind=kind; EFORM.entryType='RPA Entry Form'; EFORM.editing=true;   // Edit mode · tab বন্ধ, Cancel বোতাম
   EFORM.particular = r.particular || (kind==='fr'?'Received From Franchisee':'Receive From Other Franchisee');
-  EFORM.recFor='Sales & Service';
+  EFORM.recFor = r.recFor==='Others' ? 'Others' : 'Sales & Service';   // Others হলে form-এ Head ঘর আসে
   EFORM.mode = (r.mode==='Bank'||r.mode==='MFS')?r.mode:'Cash';
   // Fix: Edit খুললে cascade dropdown-গুলো (Program/Session/Course, Bank→Branch→Account) এই entry-র মান দিয়ে তৈরি হবে
   const sp=s=>String(s||'').split(' → ');
@@ -1626,6 +1641,7 @@ function fillEditForm(r){
     const P=sp(r.program), S=sp(r.session), C=sp(r.course);
     setv('ef_afp',P[0]); setv('ef_atp',P[1]); setv('ef_afs',S[0]); setv('ef_ats',S[1]); setv('ef_afc',C[0]); setv('ef_atc',C[1]);
   }
+  setv('ef_head', r.head);
   setv('ef_fb',r.branch); setv('ef_amount',r.amount); setv('ef_date',r.date); setv('ef_date_disp',r.date);
   setv('ef_chqdate', r.chequeDate); setv('ef_chqdate_disp', r.chequeDate);
   setv('ef_tb', r.ourBranch || OUR_BRANCHES[0]);
@@ -1744,7 +1760,7 @@ function mrFromForm(isUpdate){
 function mrFromRow(r,kind,reprint){
   if(!r.receiptNo) r.receiptNo=mrNextNo(kind,r.particular,r.date);
   const p=r.particular||(kind==='fr'?'Received From Franchisee':'Receive From Other Franchisee');
-  const rc={ kind, particular:p, no:r.receiptNo, date:r.date, recFor:kind==='fr'?'Sales & Service':'', org:r.org,
+  const rc={ kind, particular:p, no:r.receiptNo, date:r.date, recFor:kind==='fr'?(r.recFor||'Sales & Service'):'', head:r.head||'', org:r.org,
     program:r.program, session:r.session, course:r.course, branch:r.branch, mode:r.mode, ourBranch:r.ourBranch, amount:r.amount, remarks:r.remarks||'',
     depBank:r.depositedBank, depBranch:r.depositedBranch, depAcc:r.depositedAcc, chq:r.chequeNo, chqDate:r.chequeDate,
     dorBank:r.depositorBank, dorBranch:r.depositorBranch, dorAcc:r.depositorAcc, mfsAcc:r.mfsAcc,
@@ -1864,6 +1880,7 @@ const ORG_MAP={"UDVASH":{"Engineering Admission Program":{"2025":["Engineering F
 })();
 const ORGS=Object.keys(ORG_MAP);
 mvSeedAllOptions();   // V5 · ORG_MAP তৈরি হওয়ার পর সব option-এর নমুনা data
+['fr','fe'].forEach(k=>MANAGE_ROWS[k].forEach(r=>{ if(r.mode==='·') r.mode=''; }));   // Adjustment / Program → Program-এ Mode নেই · অদরকারি "·" বাদ
 (function(){          // Manage-এর নমুনা data চলতি মাসে: পুরনো তারিখের ক্রম ঠিক রেখে চলতি মাসের ১ তারিখ … আজ-এর মধ্যে বসানো
   const t=today(), first=t.slice(0,8)+'01', DAY=864e5;  // (Date From/To-এর default-ও এই সীমা, তাই পাতা খুলে View চাপলেই data আসে)
   const D=x=>Date.UTC(+x.slice(0,4),+x.slice(5,7)-1,+x.slice(8,10)), iso=ms=>new Date(ms).toISOString().slice(0,10);

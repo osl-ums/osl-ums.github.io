@@ -296,7 +296,7 @@ const RAW_ALL=[
 ['FRM','Date Type','যে entry-র Transaction Date ও Entry Date আলাদা দিনে, একই তারিখ-সীমায় Date Type বদলালে ফলাফল বদলাচ্ছে কিনা।','বদলাবে।',B,'Transaction Date ও Entry Date আলাদা এমন entry আছে'],
 ['FRM','Date Type','শুধু Date From দিলে ঐ তারিখ থেকে পরের সব entry, শুধু Date To দিলে ঐ তারিখ পর্যন্ত সব entry দেখাচ্ছে কিনা।','দেখাবে।',F],
 ['FRM','Date Type','Date From, Date To-এর পরের তারিখ হলে “Date From cannot be later than Date To.” বার্তা দেখাচ্ছে কিনা।','বার্তা দেখাবে, ডেটা লোড হবে না।',F],
-['FRM','কলাম','তালিকার কলাম এই ক্রমে আছে কিনা: SL, Transaction Date, Particulars, Organization, Program, Session, Course, Franchisee, Mode, Amount, Entry Date, Entry By, Action।','এই ক্রমে থাকবে।',U],
+['FRM','কলাম','তালিকার কলাম এই ক্রমে আছে কিনা: SL, Transaction Date, Particulars, Organization, Program, Session, Course / Head, Franchisee, Mode, Amount, Entry Date, Entry By, Action।','এই ক্রমে থাকবে।',U],
 ['FRM','কলাম','Entry Date কলামে তারিখ উপরে ও সময় নিচের লাইনে দেখাচ্ছে কিনা।','দেখাবে।',U],
 ['FRM','কলাম','Entry By কলামে এন্ট্রিকারী user-এর Login Email দেখাচ্ছে কিনা।','দেখাবে।',F],
 ['FRM','Page Total','তালিকার নিচে Grand Total-এর ঠিক উপরে “Page Total” row দেখাচ্ছে এবং Amount কলামের নিচে যোগফল বসছে কিনা।','দেখাবে।',U],
@@ -316,6 +316,10 @@ const RAW_ALL=[
 ['FRM','Edit','Edit form-এ Update-এর পাশে Cancel বোতাম আছে এবং Cancel চাপলে কিছু না বদলে Manage তালিকায় ফিরে যাচ্ছে কিনা।','Cancel থাকবে; তালিকায় ফিরবে, entry অপরিবর্তিত থাকবে।',F,'Manage তালিকা থেকে কোনো entry-র Edit আইকনে ক্লিক'],
 ['FRM','Edit','Edit খোলা অবস্থায় বাঁ দিকের Menu-তে “Manage Receipt, Payment & Adjustment” select থাকছে কিনা।','Manage menu select থাকবে।',U,'Manage তালিকা থেকে কোনো entry-র Edit আইকনে ক্লিক'],
 ['FRM','Edit','Edit-এ বন্ধ Transaction Date ঘর অন্য বন্ধ ঘরের মতো ধূসর দেখাচ্ছে এবং ক্লিক করলে Date Picker খুলছে না কিনা।','ধূসর থাকবে; Picker খুলবে না।',U,'Manage তালিকা থেকে কোনো entry-র Edit আইকনে ক্লিক'],
+['FRM','Course / Head','Receive / Payment Type = Others দিয়ে করা entry-তে Program ও Session কলামে “-” এবং Course / Head কলামে Head-এর নাম (যেমন Gift) দেখাচ্ছে কিনা (ums-3-এর মতো)।','Program/Session “-”, Course / Head-এ Head দেখাবে।',F,'Receive / Payment Type = Others দিয়ে করা entry'],
+['FRM','Course / Head','Adjustment Add / Less ও Program → Program Adjustment-এর সারিতে Mode কলামে “-” দেখাচ্ছে এবং তালিকার কোনো ঘরে “·” বা অন্য অদরকারি চিহ্ন নেই কিনা।','Mode “-” দেখাবে; “·” থাকবে না।',U],
+['FRM','Course / Head','Others entry-র Details-এ Program / Session / Course-এর বদলে Receive Type (বা Payment Type) = Others ও Head / Particulars দেখাচ্ছে কিনা; Payment entry-তে Mode-এর নাম “Payment Mode” আসছে কিনা।','Others ও Head দেখাবে; Payment-এ “Payment Mode”।',F,'Receive / Payment Type = Others দিয়ে করা entry'],
+['FRM','Course / Head','Others entry Edit করলে form-এ Receive Type = Others এবং Head / Particulars-এ আগের Head বসানো থাকছে কিনা।','আগের মানসহ ভরা থাকবে।',F,'Receive / Payment Type = Others দিয়ে করা entry'],
 
 // ===== Franchisee manage =====
 ['FEM','ফিল্টার','Course-এর পরে “Other Franchisee” ফিল্টার আছে এবং Receive Branch ও Particulars ফিল্টার নেই কিনা।','Other Franchisee থাকবে; Receive Branch ও Particulars থাকবে না।',F],
