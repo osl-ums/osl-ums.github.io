@@ -193,7 +193,7 @@
       <div><b>Updated</b>2026-12-13</div>
       <div><b>Environment</b>Test Server</div>
     </div>
-    <div class="scope"><b>Scope:</b> Transaction Date · Entry Date · Cheque Date · Entry By · Receive/Payment/Adjustment Branch-এ Unmesh শাখা · Manage-এর নতুন ফিল্টার, কলাম, Page Total ও Grand Total · Summary Report-এর All Program/Session/Course · Report Period-এর নিয়ম · <b>Money Receipt Print</b> (Entry Page #1)।
+    <div class="scope"><b>Scope:</b> Transaction Date · Entry Date · Cheque Date · Entry By · Receive/Payment/Adjustment Branch-এ Unmesh শাখা · Manage-এর নতুন ফিল্টার, কলাম, Page Total ও Grand Total · Summary Report-এর Program/Session/Course multi-select (checkbox) · Report Period-এর নিয়ম · <b>Money Receipt Print</b> (Entry Page #1)।
       <br><b>Out of scope:</b> V3 থেকে অপরিবর্তিত অংশ (Report পেজের design, সাধারণ Save/Validation, Bank Setup ইত্যাদি)।</div>
   </section>
 
@@ -341,17 +341,21 @@ const RAW_ALL=[
 ['FEM','Edit','Edit form-এ Update-এর পাশে Cancel বোতাম আছে এবং Cancel চাপলে কিছু না বদলে Manage তালিকায় ফিরে যাচ্ছে কিনা।','Cancel থাকবে; তালিকায় ফিরবে, entry অপরিবর্তিত থাকবে।',F,'Manage তালিকা থেকে কোনো entry-র Edit আইকনে ক্লিক'],
 
 // ===== Summary =====
-['SUM','All Program','Program ড্রপডাউনে “-- Select --”-এর পরে “All Program” option আছে কিনা।','থাকবে।',F],
-['SUM','All Session','Session ড্রপডাউনে “All Session” option আছে কিনা।','থাকবে।',F],
-['SUM','All Course','Course ড্রপডাউনে “All Course” option আছে কিনা।','থাকবে।',F],
-['SUM','All Session','Program-এ “All Program” দিলে Session-এ সব Program-এর Session (নতুন থেকে পুরনো ক্রমে, পুনরাবৃত্তি ছাড়া) লোড হচ্ছে কিনা।','হবে।',B],
-['SUM','All Course','Session সিলেক্ট না করা পর্যন্ত Course ড্রপডাউন Disable থাকছে কিনা।','থাকবে।',F],
-['SUM','All Course','Course সিলেক্ট না করে View করলে “You need to select one Course.” Error দেখাচ্ছে কিনা।','দেখাবে।',F],
-['SUM','All Program','All Program + All Session + All Course দিয়ে View করলে সব Program/Session/Course-এর ডেটা একত্রে দেখাচ্ছে কিনা।','দেখাবে।',B],
-['SUM','All Session','নির্দিষ্ট Program + All Session দিলে শুধু ঐ Program-এর সব Session-এর ডেটা দেখাচ্ছে কিনা।','দেখাবে।',B],
-['SUM','All Course','Report Header-এ “Course: …” (All Course বা নির্দিষ্ট Course-এর নাম) দেখাচ্ছে কিনা।','দেখাবে।',U],
-['SUM','All Program','Summary থেকে Course Wise / Student Wise Report-এ গেলে “All Program” / “All Session” বাছাই মুছে যাচ্ছে কিনা।','মুছে যাবে (ঐ Report-এ All option নেই)।',B],
-['SUM','All Program','Summary Report (For Franchisor) ও (For Franchisee) — দুই পেজেই All option একইভাবে কাজ করছে কিনা।','করবে।',F],
+['SUM','Multi-select','Program, Session ও Course — তিনটিই checkbox-সহ dropdown কিনা (খুললে Search, “Select all” ও প্রতিটি value-র পাশে checkbox)।','checkbox-সহ dropdown দেখাবে।',U],
+['SUM','Multi-select','Program-এ একাধিক value-তে tick দিলে সবগুলো একসাথে বাছাই হচ্ছে কিনা; ঘরে ১–২টা হলে নাম, বেশি হলে “n selected” দেখাচ্ছে কিনা।','হবে।',F],
+['SUM','Multi-select','“Select all”-এ tick দিলে সব value tick হচ্ছে এবং ঘরে “All selected (n)” দেখাচ্ছে কিনা; আবার tick তুলে দিলে সব খালি হচ্ছে কিনা।','হবে।',F],
+['SUM','Multi-select','বাছাই করা সব Program-এর Session (নতুন থেকে পুরনো ক্রমে, পুনরাবৃত্তি ছাড়া) Session-এ লোড হচ্ছে কিনা; Course-এ বাছাই করা Program ও Session-এর সব Course আসছে কিনা।','হবে।',B],
+['SUM','Multi-select','Organization না দিলে Program, Program না দিলে Session, Session না দিলে Course Disable থাকছে কিনা।','থাকবে।',F],
+['SUM','Multi-select','কিছু tick না করে Calculate করলে “You need to select one Program.” / “…Session.” / “…Course.” Error ও লাল border দেখাচ্ছে কিনা; tick দিলে Error চলে যাচ্ছে কিনা।','দেখাবে; tick দিলে চলে যাবে।',F],
+['SUM','Multi-select','সব Program + সব Session + সব Course দিয়ে Calculate করলে সব Program/Session/Course-এর ডেটা একত্রে দেখাচ্ছে কিনা।','দেখাবে।',B],
+['SUM','Multi-select','কয়েকটা Program / Session / Course বাছাই করলে শুধু সেগুলোর ডেটা দেখাচ্ছে কিনা।','দেখাবে।',B],
+['SUM','Multi-select','Report Header-এ Program / Session / Course: সব বাছলে “All Program / All Session / All Course”, কয়েকটা হলে নামগুলো কমা দিয়ে দেখাচ্ছে কিনা।','দেখাবে।',U],
+['SUM','Multi-select','Summary থেকে Course Wise / Student Wise Report-এ গেলে একাধিক বাছাই মুছে যাচ্ছে কিনা (ঐ Report-এ একটাই Program / Session)।','মুছে যাবে।',B],
+['SUM','Multi-select','Summary Report (For Franchisor) ও (For Franchisee) — দুই পেজেই multi-select একইভাবে কাজ করছে কিনা।','করবে।',F],
+['SUM','Multi-select','dropdown-এর Search ঘরে লিখলে শুধু মিলে যাওয়া value দেখাচ্ছে কিনা।','দেখাবে।',F],
+['SUM','Multi-select','একটা value-তে tick দেওয়ার পরও dropdown খোলা থাকছে কিনা (পরপর কয়েকটা tick দেওয়া যায়); বাইরে click করলে বন্ধ হচ্ছে কিনা।','খোলা থাকবে; বাইরে click করলে বন্ধ।',U],
+['SUM','Multi-select','কোনো Program-এর tick তুলে দিলে সেই Program-এর Session / Course-এর বাছাই বাদ যাচ্ছে কিনা (যেগুলো অন্য বাছাই করা Program-এ আছে সেগুলো থাকবে)।','বাদ যাবে।',B],
+['SUM','Multi-select','Organization বদলালে Program / Session / Course-এর সব বাছাই মুছে যাচ্ছে কিনা; Franchisee Branch বদলালে বাছাই থেকে যাচ্ছে কিনা।','Organization-এ মুছবে; Branch-এ থাকবে।',B],
 
 // ===== Report period =====
 ['RPT','Period = Transaction Date','Report-এর Period / Till Date-এর মধ্যে Transaction Date পড়ে এমন entry Report-এ আসছে কিনা।','আসবে।',B],

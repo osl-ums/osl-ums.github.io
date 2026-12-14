@@ -23,7 +23,8 @@ let STATE = {
   page: 1,
   reportType: 0,
   reportingType: 'All',       // summary: All / Sales & Service / Others
-  salesScope: 'Program wise'  // summary sub
+  salesScope: 'Program wise',  // summary sub
+  sumProgs: [], sumSess: [], sumCourses: []   // V5 · Summary Report-এ checkbox দিয়ে বাছাই করা Program / Session / Course
 };
 
 function tokens(){
@@ -1925,16 +1926,16 @@ function buildFilters(){
   let g='';
   g+=fg('Organization',selc('f_org',ORGS,STATE.org,true),true);
   if(scope==='summary'){
-    // V4 (30-11-26 requirement): Summary Report-এ Program / Session / Course-এ "All" বাছাই করা যায়
-    g+=fgV4('Program',selAll('f_program',programsFor(STATE.org),STATE.program,!!STATE.org,ALL_PROG),true);
-    g+=fgV4('Session',selAll('f_session',sumSessions(),STATE.session,!!STATE.program,ALL_SESS),true);
+    // V5: Summary Report-এ Program / Session / Course checkbox দিয়ে একাধিক বাছাই (Search + Select all)
+    g+=fgV4('Program',sumMsel('prog'),true);
+    g+=fgV4('Session',sumMsel('sess'),true);
   } else {
   g+=fg('Program',selc('f_program',programsFor(STATE.org),STATE.program,!!STATE.org),true);
   g+=fg('Session',selc('f_session',sessionsFor(STATE.org,STATE.program),STATE.session,!!STATE.program),true);
   }
   g+=fg('Franchisee Branch',selc('f_branch',FRANCHISEE_BRANCHES,STATE.branch,true),true);   // always enabled · independent of other filters
   if(scope==='summary'){
-    g+=fgV4('Course',selAll('f_scourse',sumCourses(),STATE.sumCourse,!!STATE.session,ALL_COURSE),true);
+    g+=fgV4('Course',sumMsel('course'),true);
     g+=fg('Reporting Type','<select id="f_rt" onchange="onFilter(\'f_rt\',this.value)">'+['All','Sales & Service','Others'].map(o=>'<option'+(o===STATE.reportingType?' selected':'')+'>'+o+'</option>').join('')+'</select>');
     // Sales Scope (Program wise / Course wise) শুধু "Sales & Service"-এর জন্য — অন্য কিছু বাছলে field-ই দেখাবে না
     if(STATE.reportingType==='Sales & Service')
@@ -1957,20 +1958,62 @@ function buildFilters(){
 }
 function fg(label,ctl,req){ return '<div class="fg"><label>'+label+(req?' <span class="req">*</span>':'')+'</label><div class="ctl">'+ctl+'</div></div>'; }
 function fgV4(label,ctl,req){ return fg(label,ctl,req).replace('<label>','<label class="v4m">'); }
-/* V4 · Summary Report: Program / Session / Course-এ "All" option */
-const ALL_PROG='All Program', ALL_SESS='All Session', ALL_COURSE='All Course';
-function selAll(id,arr,val,enabled,allLbl){
-  const o=(v,t)=>'<option value="'+mselEsc(v)+'"'+(v===val?' selected':'')+'>'+mselEsc(t)+'</option>';
-  return '<select id="'+id+'" onchange="onFilter(\''+id+'\',this.value)"'+(enabled?'':' disabled')+'>'+o('','-- Select --')+
-    (enabled? o(allLbl,allLbl)+arr.map(x=>o(x,x)).join('') : '')+'</select>';
-}
+/* V5 · Summary Report: Program / Session / Course — checkbox দিয়ে একাধিক বাছাই
+   (অন্য Report-এর Course multiselect-এর মতো: Search + Select all + checkbox) · Org > Program > Session > Course
+   · উপরেরটা বদলালে নিচের যেগুলো আর তালিকায় নেই সেগুলো বাদ যায় · সব বাছলে "All selected (n)" */
 const uniq=a=>[...new Set(a)];
-function sumPrograms(){ return STATE.program===ALL_PROG ? programsFor(STATE.org) : (STATE.program?[STATE.program]:[]); }
-function sumSessions(){ return uniq(sumPrograms().flatMap(p=>sessionsFor(STATE.org,p))).sort((a,b)=>b.localeCompare(a)); }
-function sumCourses(){
-  const ss = STATE.session===ALL_SESS ? sumSessions() : (STATE.session?[STATE.session]:[]);
-  return uniq(sumPrograms().flatMap(p=>ss.flatMap(s=>coursesFor(STATE.org,p,s))));
+const SUMMS={prog:{key:'sumProgs',id:'f_program'},sess:{key:'sumSess',id:'f_session'},course:{key:'sumCourses',id:'f_scourse'}};
+function sumOpts(k){ const o=STATE.org;
+  if(k==='prog') return programsFor(o);
+  if(k==='sess') return uniq(STATE.sumProgs.flatMap(p=>sessionsFor(o,p))).sort((x,y)=>y.localeCompare(x));
+  return uniq(STATE.sumProgs.flatMap(p=>STATE.sumSess.flatMap(ss=>coursesFor(o,p,ss))));
 }
+function sumEnabled(k){ return k==='prog' ? !!STATE.org : k==='sess' ? STATE.sumProgs.length>0 : STATE.sumSess.length>0; }
+function sumAllSel(k){ const n=sumOpts(k).length; return n>0 && STATE[SUMMS[k].key].length>=n; }
+function sumBtnText(k){ const sel=STATE[SUMMS[k].key];
+  if(!sel.length) return '-- Select --';
+  if(sumAllSel(k)) return 'All selected ('+sel.length+')';
+  return sel.length<=2 ? sel.join(', ') : sel.length+' selected'; }
+function sumMsel(k){
+  const en=sumEnabled(k), sel=STATE[SUMMS[k].key], opts=en?sumOpts(k):[];
+  const list=opts.map((c,i)=>'<label class="msel-opt" data-n="'+mselEsc(c.toLowerCase())+'"><input type="checkbox" '+(sel.includes(c)?'checked':'')+' onchange="sumOne(\''+k+'\','+i+',this.checked)"><span>'+mselEsc(c)+'</span></label>').join('');
+  return '<div class="msel" id="ms_'+k+'">'+
+    '<button type="button" class="msel-btn" id="'+SUMMS[k].id+'" '+(en?'':'disabled')+' title="'+mselEsc(sel.join(', '))+'" onclick="sumToggle(event,\''+k+'\')">'+
+      '<span class="ms-txt">'+mselEsc(sumBtnText(k))+'</span><b class="caret2"></b></button>'+
+    '<div class="msel-pop">'+
+      '<input type="text" class="msel-search" placeholder="Search" oninput="sumSearch(\''+k+'\',this.value)" onclick="event.stopPropagation()">'+
+      '<label class="msel-opt msel-all"><input type="checkbox" '+(sumAllSel(k)?'checked':'')+' onchange="sumAll(\''+k+'\',this.checked)"><span>Select all</span></label>'+
+      '<div class="msel-list">'+list+'</div>'+
+    '</div></div>';
+}
+// বাছাই থেকে Report header / validation-এর লেখা
+function sumSync(){
+  const lbl=(k,allTxt)=>{ const v=STATE[SUMMS[k].key]; return !v.length?'':(sumAllSel(k)?allTxt:v.join(', ')); };
+  STATE.program=lbl('prog','All Program'); STATE.session=lbl('sess','All Session'); STATE.sumCourse=lbl('course','All Course');
+}
+function sumPrune(){   // উপরের বাছাই বদলালে নিচের অচল বাছাই বাদ
+  STATE.sumProgs=STATE.sumProgs.filter(x=>sumOpts('prog').includes(x));
+  STATE.sumSess=STATE.sumSess.filter(x=>sumOpts('sess').includes(x));
+  STATE.sumCourses=STATE.sumCourses.filter(x=>sumOpts('course').includes(x));
+}
+function sumAfter(k){
+  sumPrune(); sumSync();
+  ['prog','sess','course'].forEach(x=>{ const el=document.getElementById('ms_'+x); if(!el) return;
+    if(x===k){   // যেটা খোলা আছে সেটা খোলাই থাকে · শুধু লেখা আর Select all ঠিক করো
+      const b=el.querySelector('.msel-btn'); b.querySelector('.ms-txt').textContent=sumBtnText(x); b.title=STATE[SUMMS[x].key].join(', '); b.classList.remove('invalid');
+      el.querySelector('.msel-all input').checked=sumAllSel(x);
+      const er=el.closest('.ctl')&&el.closest('.ctl').querySelector('.fg-err'); if(er) er.remove();
+    } else if((x==='sess'&&k==='prog')||(x==='course'&&k!=='course')){ el.outerHTML=sumMsel(x); }
+  });
+  STATE.calculated=false; STATE.page=1;   // বাছাই বদলালে data মুছে যায় · আবার Calculate
+  renderReport();
+}
+window.sumToggle=(ev,k)=>{ ev.stopPropagation(); document.querySelectorAll('.msel-pop.open').forEach(p=>{ if(!p.closest('#ms_'+k)) p.classList.remove('open'); });
+  const p=document.querySelector('#ms_'+k+' .msel-pop'); if(p) p.classList.toggle('open'); };
+window.sumOne=(k,i,ch)=>{ const c=sumOpts(k)[i], key=SUMMS[k].key; const nv=ch ? [...STATE[key],c] : STATE[key].filter(x=>x!==c); STATE[key]=sumOpts(k).filter(x=>nv.includes(x)); sumAfter(k); };   // তালিকার ক্রমেই
+window.sumAll=(k,ch)=>{ STATE[SUMMS[k].key]=ch?sumOpts(k).slice():[]; document.querySelectorAll('#ms_'+k+' .msel-list input').forEach(cb=>{ cb.checked=ch; }); sumAfter(k); };
+window.sumSearch=(k,q)=>{ q=(q||'').toLowerCase().trim(); document.querySelectorAll('#ms_'+k+' .msel-list .msel-opt').forEach(o=>{ o.style.display=o.getAttribute('data-n').indexOf(q)>=0?'':'none'; }); };
+document.addEventListener('click',e=>{ document.querySelectorAll('[id^="ms_"] .msel-pop.open').forEach(p=>{ if(!(e.target.closest&&e.target.closest('#'+p.parentNode.id))) p.classList.remove('open'); }); });
 
 // Date field that ALWAYS displays yyyy-mm-dd: visible text field + invisible native date-picker overlay
 function dateBox(id, val, ph, attrs){ val=val||''; ph=ph||'yyyy-mm-dd'; attrs=attrs||''; return '<span class="datebox"><input type="text" class="dbdisp" id="'+id+'_disp" placeholder="'+ph+'" value="'+val+'" readonly><input type="date" class="dbpick" id="'+id+'" value="'+val+'" '+attrs+' onclick="this.showPicker&&this.showPicker()" onchange="dbChanged(this)"></span>'; }
@@ -2197,7 +2240,7 @@ window.onFilter=(id,val)=>{
   // cascade: changing a parent resets every selection below it
   // dependency: Organization > Program > Session; Course depends on Session. Franchisee Branch is independent.
   if(['org','program','session','branch'].includes(map[id])){
-    if(map[id]==='org'){ STATE.program=''; STATE.session=''; }
+    if(map[id]==='org'){ STATE.program=''; STATE.session=''; STATE.sumProgs=[]; STATE.sumSess=[]; STATE.sumCourses=[]; }
     else if(map[id]==='program'){ STATE.session=''; }
     // Course multiselect depends on Session · reset it when Org/Program/Session changes (not on Branch change)
     if(map[id]!=='branch'){ STATE.course='Select All'; STATE.courses=[]; STATE.drillCourse=''; STATE.sumCourse=''; }
@@ -2490,10 +2533,13 @@ document.querySelectorAll('.submenu[data-menu]').forEach(el=>{
     STATE.calculated=false;   // fresh menu → no data until Calculate
     STATE.showZero=false;
     STATE.courses = []; STATE.drillCourse = '';   // reset course multiselect to default (Select All placeholder)
-    // V4: "All Program/All Session" শুধু Summary-তে আছে · অন্য Report-এ গেলে সেই বাছাই মুছে দাও
-    if(R[STATE.menu] && R[STATE.menu].scope!=='summary'){
-      if(STATE.program===ALL_PROG){ STATE.program=''; STATE.session=''; }
-      if(STATE.session===ALL_SESS) STATE.session='';
+    // V5: Summary-র একাধিক বাছাই অন্য Report-এ চলে না · অন্য Report-এর একটা Program/Session Summary-তে tick হয়ে আসে
+    if(R[STATE.menu] && R[STATE.menu].scope==='summary'){
+      if(!STATE.sumProgs.length && programsFor(STATE.org).includes(STATE.program)){ STATE.sumProgs=[STATE.program]; if(sessionsFor(STATE.org,STATE.program).includes(STATE.session)) STATE.sumSess=[STATE.session]; }
+      sumPrune(); sumSync();
+    } else if(R[STATE.menu]){
+      if(!programsFor(STATE.org).includes(STATE.program)){ STATE.program=''; STATE.session=''; }
+      if(!sessionsFor(STATE.org,STATE.program).includes(STATE.session)) STATE.session='';
     }
     document.getElementById('filterGrid').innerHTML = buildFilters();
     const fb=document.getElementById('filterBody'); if(fb) fb.style.display='';   // expand filter on menu switch
