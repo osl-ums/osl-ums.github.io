@@ -1672,10 +1672,10 @@ function confirmModal(msg,onYes){
 /* ============================================================
    V4 · MONEY RECEIPT (30-11-26 requirement · Entry Page #1 · [Need to Discussion])
    Receipt, Payment & Adjustment এন্ট্রি Save করার পর সরাসরি প্রিন্ট-উপযোগী রিসিট
-   · Receive  → Receipt Voucher    (No: FR-MR-yyyy-#####)
-   · Payment  → Payment Voucher    (No: FR-PV-yyyy-#####)
-   · Adjustment (Add / Less / Program → Program) → Adjustment Voucher (No: FR-AV-yyyy-#####)
-   · For Franchisee-র নম্বর FE- দিয়ে শুরু · নম্বর একবার বসলে আর বদলায় না (Edit-এর পরেও একই)
+   · Receive  → Receipt Voucher · Payment → Payment Voucher · Adjustment (Add / Less / Program → Program) → Adjustment Voucher
+   · নম্বর হুবহু ums-3-এর Money Receipt-এর MRN-এর মতো: শুধু ১০ অঙ্ক, কোনো অক্ষর/সাল/ড্যাশ নেই (যেমন #3220266979)
+   · সব ধরন (Receive/Payment/Adjustment) ও For Franchisor/Franchisee মিলিয়ে একটাই ধারা · কোনো নম্বর দুবার আসে না
+   · নম্বর একবার বসলে আর বদলায় না (Edit-এর পরেও একই)
    · একটি কপি · "দুই কপি" option ও "Office Copy" লেখা বাদ · কপির উচ্চতা তথ্য অনুযায়ী (নিচে বাড়তি ফাঁকা নেই)
    · কোথা থেকে প্রিন্ট: (১) Save/Update-এর সাথে সাথে  (২) Manage তালিকার Action-এ 🖨
    · Manage থেকে আবার প্রিন্ট করলে "REPRINT" লেখা থাকে · Update-এর পর প্রিন্টে "REVISED" জলছাপ
@@ -1690,11 +1690,11 @@ const MR_BRAND={
 };
 function mrAction(p){ return actionOf(p||''); }
 function mrDocName(p){ const a=mrAction(p); return a==='payment'?'Payment Voucher':a==='adjustment'?'Adjustment Voucher':'Receipt Voucher'; }
-function mrNextNo(kind,particular,date){
-  const code={receive:'MR',payment:'PV',adjustment:'AV'}[mrAction(particular)];
-  const yr=String(date||today()).slice(0,4), key=kind+code+yr;
-  MR_SEQ[key]=(MR_SEQ[key]||0)+1;
-  return (kind==='fr'?'FR':'FE')+'-'+code+'-'+yr+'-'+String(MR_SEQ[key]).padStart(5,'0');
+const MR_NO_START=3220150000;   // ums-3-এর MRN-এর মতো ১০ অঙ্ক
+let MR_LASTNO=MR_NO_START;
+function mrNextNo(){   // ums-3-এর মতো · ১০ অঙ্ক · প্রতিবার আগের চেয়ে বড়, তবে পরপর ক্রমিক নয় (ছোট অনিয়মিত ফাঁক)
+  MR_LASTNO += 7 + (MR_LASTNO*7919)%89;
+  return String(MR_LASTNO);
 }
 /* নমুনা entry-গুলোতে পুরনো তারিখ অনুযায়ী ক্রমিক Receipt No. বসানো (নতুন Save এর পরের নম্বর পাবে) */
 (function(){
@@ -1877,7 +1877,7 @@ mvSeedAllOptions();   // V5 · ORG_MAP তৈরি হওয়ার পর �
   });
 })();
 (function(){          // নতুন নমুনাসহ সব entry-র Receipt No. আবার তারিখ অনুযায়ী ক্রমিক
-  Object.keys(MR_SEQ).forEach(k=>delete MR_SEQ[k]);
+  Object.keys(MR_SEQ).forEach(k=>delete MR_SEQ[k]); MR_LASTNO=MR_NO_START;
   ['fr','fe'].forEach(k=>MANAGE_ROWS[k].slice().sort((a,b)=>(a.entryDate||a.date).localeCompare(b.entryDate||b.date))
     .forEach(r=>{ if(!r.particular) r.particular='Receive From Other Franchisee'; r.receiptNo=mrNextNo(k,r.particular,r.date); }));
 })();
