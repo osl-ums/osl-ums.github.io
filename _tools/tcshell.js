@@ -59,15 +59,15 @@ const CSS=`<style id="umsShell">
 const ICON='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6 3a3 3 0 0 0-1 5.83V15.2A3 3 0 1 0 9 18a3 3 0 0 0-2-2.82V13a3 3 0 0 1 3-3h4a5 5 0 0 0 5-4.9A3 3 0 1 0 15 5a3 3 0 0 0 .17 1H10a5 5 0 0 0-3 1V8.82A3 3 0 0 0 6 3z"/></svg>';
 // active = 'ForFranchisor/MoneyReceiptPrint' · 'All' · 'Student' · designHref = এই পাতার Design (আপেক্ষিক) বা ''
 function open(prefix,active,designHref,ver){
-  let side='<aside class="sidebar">\n  <input class="searchbox" placeholder="Search By Menu.." oninput="tcMenuSearch(this.value)">\n  <div class="menu-group"><a class="mg-head" href="'+prefix+'Student/">Student</a></div>\n';
+  let side='<aside class="sidebar">\n  <input class="searchbox" placeholder="Search By Menu.." oninput="tcMenuSearch(this.value)">\n  <div class="menu-group"><a class="mg-head" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="'+prefix+'Student/">Student</a></div>\n';
   for(const [g,label,pages] of SIDEBAR){
     const isOpen=active.startsWith(g+'/');
     side+='  <div class="panel-def">\n    <div class="pd-head" onclick="tcToggle(this)">'+label+' <span>'+(isOpen?'−':'+')+'</span></div>\n    <div class="pd-body"'+(isOpen?'':' style="display:none"')+'>\n';
-    for(const [p,pl] of pages) side+='      <a class="submenu'+(active===g+'/'+p?' active':'')+'" href="'+prefix+g+'/'+p+'.html">'+esc(pl)+'</a>\n';
+    for(const [p,pl] of pages) side+='      <a class="submenu'+(active===g+'/'+p?' active':'')+'" style=\"cursor:pointer\" onclick=\"location.href=this.dataset.href\" data-href="'+prefix+g+'/'+p+'.html">'+esc(pl)+'</a>\n';
     side+='    </div>\n  </div>\n';
   }
-  side+='  <div class="panel-def">\n    <div class="pd-head" onclick="tcToggle(this)">All <span>'+(active==='All'?'−':'+')+'</span></div>\n    <div class="pd-body"'+(active==='All'?'':' style="display:none"')+'>\n      <a class="submenu'+(active==='All'?' active':'')+'" href="'+prefix+'All.html">All Test Case</a>\n    </div>\n  </div>\n</aside>';
-  const nav='<div class="navbar">\n  <span class="brand">UMS DEV</span>\n  <nav class="modnav"><a class="active" href="'+prefix+'Student/">Student</a><a>CRM</a><a>Exam</a><a>Teacher</a><a>Team</a><a>Inventory</a><a>Administration</a></nav>\n'+
+  side+='  <div class="panel-def">\n    <div class="pd-head" onclick="tcToggle(this)">All <span>'+(active==='All'?'−':'+')+'</span></div>\n    <div class="pd-body"'+(active==='All'?'':' style="display:none"')+'>\n      <a class="submenu'+(active==='All'?' active':'')+'" style=\"cursor:pointer\" onclick=\"location.href=this.dataset.href\" data-href="'+prefix+'All.html">All Test Case</a>\n    </div>\n  </div>\n</aside>';
+  const nav='<div class="navbar">\n  <span class="brand">UMS DEV</span>\n  <nav class="modnav"><a class="active" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="'+prefix+'Student/">Student</a><a>CRM</a><a>Exam</a><a>Teacher</a><a>Team</a><a>Inventory</a><a>Administration</a></nav>\n'+
     (designHref?'  <a class="nav-link" href="'+designHref+'" title="এই মেন্যুর Design">🎨 Design</a>\n':'')+
     '  <button class="vc-chip" onclick="tcVc(event)" title="Version (Design ও Testcase একই)">'+ICON+'<span>'+esc(ver)+'</span><span class="cr">▾</span></button>\n  <div class="user">Demo Admin ▾ <span class="pw">⏻</span></div>\n</div>';
   return nav+'\n<div class="wrap">\n'+side+'\n<main class="content">\n';

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Franchisee Summary Report (For Franchisor) · Erp Design</title>
-<link rel="stylesheet" href="../assets/design.css?v=2abab80a">
+<link rel="stylesheet" href="../assets/design.css?v=eb80939b">
 </head>
 <body class="vmoff">
 
@@ -96,7 +96,7 @@
 </div>
 
 <script>window.UMS_PAGE="fr_summary";</script>
-<script src="../assets/design.js?v=2abab80a"></script>
+<script src="../assets/design.js?v=eb80939b"></script>
 <!-- ============ VERSION CONTROL ============ -->
 <style>
   .vc-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:8px;padding:5px 10px;margin-right:12px;cursor:pointer;font:inherit;font-size:12.5px;}
@@ -217,12 +217,11 @@ function vmBtnText(){ const b=document.getElementById('v4Btn'); if(b) b.textCont
 </script>
 <script>
 /* Copy সুবিধা (Design ও Testcase একই) · menu, title, link-এর লেখা mouse দিয়ে টেনে mark করা যায় — mark করলে click ধরা হয় না (পাতা বদলায় না, panel ভাঁজ হয় না)
-   · dropdown / input-এর মান: ঘরে থেকে Ctrl+C, অথবা mouse রাখলে ডানে ⧉ icon-এ click */
+   · dropdown / input-এর মান: ঘরে থেকে Ctrl+C */
 (function(){
   if(window.__copyHelp) return; window.__copyHelp=true;
   const st=document.createElement('style');
   st.textContent='a,button,.pd-head,.mg-head,.panel-heading,.navbar,.sidebar{-webkit-user-select:text;user-select:text;-webkit-user-drag:none}'+
-    '#cpyBtn{position:absolute;z-index:9999;display:none;padding:0 6px;font:13px/20px Arial,sans-serif;background:#fff;border:1px solid #b8c2d0;border-radius:4px;color:#3b4a5e;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}#cpyBtn:hover{background:#eef4ff;color:#1d4ed8}'+
     '#cpyToast{position:fixed;z-index:10000;bottom:18px;left:50%;transform:translateX(-50%);background:#2d3748;color:#fff;padding:6px 12px;border-radius:6px;font:13px Arial,sans-serif;display:none;max-width:80vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}';
   document.head.appendChild(st);
   const nodrag=()=>document.querySelectorAll('a:not([draggable])').forEach(a=>a.setAttribute('draggable','false'));
@@ -230,8 +229,7 @@ function vmBtnText(){ const b=document.getElementById('v4Btn'); if(b) b.textCont
   // টেনে mark করলে সেটা click নয়
   let mx=0,my=0;
   window.addEventListener('mousedown',e=>{mx=e.clientX;my=e.clientY;},true);
-  window.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#cpyBtn')) return;
-    const moved=Math.abs(e.clientX-mx)+Math.abs(e.clientY-my)>6;
+  window.addEventListener('click',e=>{ const moved=Math.abs(e.clientX-mx)+Math.abs(e.clientY-my)>6;
     const onNav=e.target.closest&&e.target.closest('a,.pd-head,.mg-head,.panel-heading');   // link / menu / title-এর উপর টানলে কখনো click নয়
     if(moved && (onNav || String(getSelection()).trim())){ e.preventDefault(); e.stopPropagation(); } },true);
   // মান copy
@@ -249,17 +247,8 @@ function vmBtnText(){ const b=document.getElementById('v4Btn'); if(b) b.textCont
     if(part) return;                                   // ঘরের ভেতরে কিছু অংশ mark করা থাকলে browser নিজেই copy করবে
     const t=valOf(el); if(t){ e.preventDefault(); copy(t); }
   },true);
-  const btn=document.createElement('span'); btn.id='cpyBtn'; btn.textContent='⧉'; btn.title='Copy value'; document.body.appendChild(btn);
-  let cur=null, ht;
-  const show=el=>{ const t=valOf(el); if(!t){ btn.style.display='none'; return; } const r=srcOf(el).getBoundingClientRect(); if(!r.width) return;
-    cur=el; btn.style.display='block'; const right=(el.tagName==='SELECT')?30:6;
-    btn.style.left=(window.scrollX+r.right-right-btn.offsetWidth)+'px'; btn.style.top=(window.scrollY+r.top+(r.height-btn.offsetHeight)/2)+'px'; };
-  document.addEventListener('mouseover',e=>{ const el=e.target; if(el===btn){ clearTimeout(ht); return; } if(isField(el)){ clearTimeout(ht); show(el); } else { clearTimeout(ht); ht=setTimeout(()=>btn.style.display='none',250); } },true);
-  btn.addEventListener('mousedown',e=>e.preventDefault());
-  btn.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); if(cur) copy(valOf(cur)); });
-  window.addEventListener('scroll',()=>btn.style.display='none',true);
 })();
 </script>
-<script src="../assets/nav.js?v=2abab80a"></script>
+<script src="../assets/nav.js?v=eb80939b"></script>
 </body>
 </html>

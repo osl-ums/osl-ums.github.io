@@ -12,7 +12,7 @@ window.UMS_PAGES={"student_home":"Student/index.html","fe_course":"ForFranchisee
   // ১. "Student" (navbar-এর প্রথম মডিউল আর sidebar-এর শিরোনাম) → Student Area
   const stuLinks=[document.querySelector('.modnav a'), document.querySelector('.menu-group > .mg-head')].filter(Boolean);
   stuLinks.forEach(el=>{
-    if(el.tagName==='A') el.setAttribute('href',urlOf('student_home'));
+    if(el.tagName==='A'){ el.removeAttribute('href'); el.dataset.href=urlOf('student_home'); }   // href থাকলে Chrome-এ লেখা mouse দিয়ে mark করা যায় না · click-এই পাতা বদলায়
     el.style.cursor='pointer';
     el.addEventListener('click',e=>{ e.preventDefault(); if(!same(urlOf('student_home'),here)) location.href=urlOf('student_home'); });
   });
@@ -32,8 +32,8 @@ window.UMS_PAGES={"student_home":"Student/index.html","fe_course":"ForFranchisee
     const mine=document.querySelector('.submenu[data-menu="'+ME+'"]');
     if(mine){ const pd=mine.closest('.pd-body'); if(pd) pd.style.display=''; mine.click(); }
   }
-  // ৩. sidebar: href বসাও, অন্য পাতায় click → সেই ফাইলে যাও
-  links.forEach(a=>{ const k=a.getAttribute('data-menu'); if(!P[k]) return; a.setAttribute('href',urlOf(k));
+  // ৩. sidebar: href নয় (তাহলে লেখা mark করা যায় না) · data-href রাখো, click → সেই ফাইলে যাও
+  links.forEach(a=>{ const k=a.getAttribute('data-menu'); if(!P[k]) return; a.removeAttribute('href'); a.dataset.href=urlOf(k);
     a.addEventListener('click',e=>{ if(k===ME && same(urlOf(k),here)) return; e.preventDefault(); e.stopImmediatePropagation(); location.href=urlOf(k); },true); });
   // ৪. পাতার ভেতরে মেন্যু বদলালে (Edit → Add form, Course → Student) address bar-এ ঐ পাতার ফাইল
   let t; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(()=>{
