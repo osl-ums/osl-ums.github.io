@@ -1680,7 +1680,7 @@ function confirmModal(msg,onYes){
    · নম্বর একবার বসলে আর বদলায় না (Edit-এর পরেও একই)
    · একটি কপি · "দুই কপি" option ও "Office Copy" লেখা বাদ · কপির উচ্চতা তথ্য অনুযায়ী (নিচে বাড়তি ফাঁকা নেই)
    · কোথা থেকে প্রিন্ট: (১) Save/Update-এর সাথে সাথে  (২) Manage তালিকার Action-এ 🖨
-   · Manage থেকে আবার প্রিন্ট করলে "REPRINT" লেখা থাকে · Update-এর পর প্রিন্টে "REVISED" জলছাপ
+   · Manage থেকে আবার প্রিন্ট করলে "REPRINT" লেখা থাকে · Update-এর পর প্রিন্টে ছোট "REVISED" চিহ্ন (জলছাপ নেই)
    ============================================================ */
 const SVG_PRINT='<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>';
 let MR_LAST=null, MR_CUR=null, MR_EDIT_ROW=null;
@@ -1799,7 +1799,7 @@ function mrCopyHtml(rc){
     rows+='<tr><td class="k">'+mrEsc(x[0])+'</td><td>'+mrEsc(x[1])+'</td>'+(y?'<td class="k">'+mrEsc(y[0])+'</td><td>'+mrEsc(y[1])+'</td>':'<td class="k"></td><td></td>')+'</tr>'; }
   rows+='<tr><td class="k">Remarks</td><td colspan="3">'+mrEsc(rc.remarks||'—')+'</td></tr>';   // ফাঁকা হলেও সারি থাকে (—)
   const amtLbl = a==='adjustment' ? (/^Program/.test(rc.particular)?'Amount':'Bill Amount') : a==='payment' ? 'Paid Amount' : 'Received Amount';
-  return '<div class="mr-copy">'+(rc.revised?'<div class="mr-wm">REVISED</div>':'')+
+  return '<div class="mr-copy">'+   // REVISED জলছাপ নেই (user) · শুধু ছোট REVISED চিহ্ন
     '<div class="mr-head"><div class="mr-logo">'+(B?'<img src="'+B.logo+'" alt="'+mrEsc(rc.org)+'">':'')+'</div>'+
       '<div class="mr-brand"><div class="l1">'+(B?'<img src="'+B.word+'" alt="'+mrEsc(rc.org)+'"><span>'+mrEsc(B.tag)+'</span>':'<b>'+mrEsc(rc.org||'—')+'</b>')+'</div>'+
       (scope?'<div class="l2">'+mrEsc(scope)+'</div>':'')+
