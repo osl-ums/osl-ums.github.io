@@ -133,7 +133,7 @@
 <body class="ums-shell">
 <div class="navbar">
   <span class="brand">UMS DEV</span>
-  <nav class="modnav"><a class="active" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../Student/">Student</a><a>CRM</a><a>Exam</a><a>Teacher</a><a>Team</a><a>Inventory</a><a>Administration</a></nav>
+  <nav class="modnav"><a class="active" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../Student/">Student</a><a>CRM</a><a>Exam</a><a>Teacher</a><a>Team</a><a>Inventory</a><a>Administration</a></nav>
   <a class="nav-link" href="../../Design/ForFranchisee/SummaryReport.html" title="এই মেন্যুর Design">🎨 Design</a>
   <button class="vc-chip" onclick="tcVc(event)" title="Version (Design ও Testcase একই)"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6 3a3 3 0 0 0-1 5.83V15.2A3 3 0 1 0 9 18a3 3 0 0 0-2-2.82V13a3 3 0 0 1 3-3h4a5 5 0 0 0 5-4.9A3 3 0 1 0 15 5a3 3 0 0 0 .17 1H10a5 5 0 0 0-3 1V8.82A3 3 0 0 0 6 3z"/></svg><span>v1.0.6</span><span class="cr">▾</span></button>
   <div class="user">Demo Admin ▾ <span class="pw">⏻</span></div>
@@ -141,45 +141,45 @@
 <div class="wrap">
 <aside class="sidebar">
   <input class="searchbox" placeholder="Search By Menu.." oninput="tcMenuSearch(this.value)">
-  <div class="menu-group"><a class="mg-head" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../Student/">Student</a></div>
+  <div class="menu-group"><a class="mg-head" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../Student/">Student</a></div>
   <div class="panel-def">
     <div class="pd-head" onclick="tcToggle(this)">For Franchisee <span>−</span></div>
     <div class="pd-body">
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../ForFranchisee/CourseWiseCalculation.html">Course Wise Calculation</a>
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../ForFranchisee/ReceiptPaymentAdjustment.html">Receipt, Payment &amp; Adjustment</a>
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../ForFranchisee/ManageReceiptPaymentAdjustment.html">Manage Receipt, Payment &amp; Adjustment</a>
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../ForFranchisee/MoneyReceiptPrint.html">Money Receipt Print</a>
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../ForFranchisee/StudentWiseCalculation.html">Student Wise Calculation</a>
-      <a class="submenu active" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../ForFranchisee/SummaryReport.html">Summary Report</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../ForFranchisee/CourseWiseCalculation.html">Course Wise Calculation</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../ForFranchisee/ReceiptPaymentAdjustment.html">Receipt, Payment &amp; Adjustment</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../ForFranchisee/ManageReceiptPaymentAdjustment.html">Manage Receipt, Payment &amp; Adjustment</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../ForFranchisee/MoneyReceiptPrint.html">Money Receipt Print</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../ForFranchisee/StudentWiseCalculation.html">Student Wise Calculation</a>
+      <a class="submenu active" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../ForFranchisee/SummaryReport.html">Summary Report</a>
     </div>
   </div>
   <div class="panel-def">
     <div class="pd-head" onclick="tcToggle(this)">For Franchisor <span>+</span></div>
     <div class="pd-body" style="display:none">
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../ForFranchisor/ReceiptPaymentAdjustment.html">Receipt, Payment &amp; Adjustment</a>
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../ForFranchisor/ManageReceiptPaymentAdjustment.html">Manage Receipt, Payment &amp; Adjustment</a>
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../ForFranchisor/MoneyReceiptPrint.html">Money Receipt Print</a>
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../ForFranchisor/SummaryReport.html">Summary Report</a>
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../ForFranchisor/CourseWiseCalculation.html">Course Wise Calculation</a>
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../ForFranchisor/StudentWiseCalculation.html">Student Wise Calculation</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../ForFranchisor/ReceiptPaymentAdjustment.html">Receipt, Payment &amp; Adjustment</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../ForFranchisor/ManageReceiptPaymentAdjustment.html">Manage Receipt, Payment &amp; Adjustment</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../ForFranchisor/MoneyReceiptPrint.html">Money Receipt Print</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../ForFranchisor/SummaryReport.html">Summary Report</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../ForFranchisor/CourseWiseCalculation.html">Course Wise Calculation</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../ForFranchisor/StudentWiseCalculation.html">Student Wise Calculation</a>
     </div>
   </div>
   <div class="panel-def">
     <div class="pd-head" onclick="tcToggle(this)">Setup <span>+</span></div>
     <div class="pd-body" style="display:none">
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../Setup/HeadBankSetup.html">Head ও Bank Account Setup</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../Setup/HeadBankSetup.html">Head ও Bank Account Setup</a>
     </div>
   </div>
   <div class="panel-def">
     <div class="pd-head" onclick="tcToggle(this)">সব পাতা <span>+</span></div>
     <div class="pd-body" style="display:none">
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../Common/MenuCopy.html">Menu ও Copy</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../Common/MenuCopy.html">Menu ও Copy</a>
     </div>
   </div>
   <div class="panel-def">
     <div class="pd-head" onclick="tcToggle(this)">All <span>+</span></div>
     <div class="pd-body" style="display:none">
-      <a class="submenu" style="cursor:pointer" onclick="location.href=this.dataset.href" data-href="../All.html">All Test Case</a>
+      <a class="submenu" style="cursor:pointer" onclick="tcGo(event,this)" onmousedown="tcHref(event,this)" onmouseleave="tcLeave(this)" data-href="../All.html">All Test Case</a>
     </div>
   </div>
 </aside>
@@ -576,6 +576,13 @@ fitHead(); window.addEventListener('resize',fitHead);
 <aside class="vc-drawer" id="tcVcDrawer"><div class="dh"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6 3a3 3 0 0 0-1 5.83V15.2A3 3 0 1 0 9 18a3 3 0 0 0-2-2.82V13a3 3 0 0 1 3-3h4a5 5 0 0 0 5-4.9A3 3 0 1 0 15 5a3 3 0 0 0 .17 1H10a5 5 0 0 0-3 1V8.82A3 3 0 0 0 6 3z"/></svg><div><b>Version</b><div class="s">Design ও Testcase-এর একই version · v1.0.x</div></div><span class="x" onclick="tcVcClose()">×</span></div><div class="vc-body" id="tcVcBody"></div></aside>
 <script>
 /* UMS খোলস: group খোলা/বন্ধ · মেন্যু খোঁজা · version তালিকা */
+/* মেন্যু নতুন tab-এ খোলা (Design-এর মতো): href থাকলে Chrome-এ লেখা mark করা যায় না, তাই
+   সাধারণ বাঁ-click / drag → href নেই (লেখা mark করা যায়, click-এ এই tab-এই পাতা বদলায়)
+   right-click / Ctrl·Shift·⌘-click / middle-click → চাপার মুহূর্তে href বসে → browser-এর নিজের "Open link in new tab" / নতুন tab */
+function tcNewTab(e){ return e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey; }
+function tcHref(e,a){ if(tcNewTab(e)) a.setAttribute('href',a.dataset.href); else a.removeAttribute('href'); }
+function tcLeave(a){ a.removeAttribute('href'); }
+function tcGo(e,a){ if(tcNewTab(e)) return; e.preventDefault(); const sel=window.getSelection(); if(sel&&!sel.isCollapsed&&sel.containsNode(a,true)) return; location.href=a.dataset.href; }
 function tcToggle(h){ const b=h.nextElementSibling, s=h.querySelector('span'); const hide=b.style.display!=='none'; b.style.display=hide?'none':''; s.textContent=hide?'+':'−'; }
 function tcMenuSearch(q){ q=q.trim().toLowerCase(); document.querySelectorAll('.sidebar .panel-def').forEach(p=>{ let any=false;
   p.querySelectorAll('.submenu').forEach(a=>{ const ok=!q||a.textContent.toLowerCase().includes(q); a.style.display=ok?'':'none'; any=any||ok; });
