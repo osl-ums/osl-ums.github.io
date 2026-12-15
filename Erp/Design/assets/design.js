@@ -1403,14 +1403,12 @@ function mvSeedAllOptions(){
   // Program → Program Adjustment · UNMESH (UDVASH-এরটা উপরে)
   MANAGE_ROWS.fr.push(
     {date:'2026-06-12',entryType:'Program → Program Adjustment',particular:'Program → Program Adjustment',org:'UNMESH',program:'Medical Admission Program → 2nd Time Medical Admission Program',session:'2025 → 2025',course:'Medical & Dental Full Course [Offline] → 2nd Time Medical Full Course [Offline]',branch:'Uttara House Building',mode:'·',amount:6000,entryBy:ENTRY_USERS.fr[2],entryDate:'2026-06-13 11:20 AM'});
-  // ---- For Franchisee (Receive From Other Franchisee · Cash / MFS / Bank) · Manage-এর Receive Mode ফিল্টারে Bank আছে, তাই Bank-এরও নমুনা ----
+  // ---- For Franchisee (Receive From Other Franchisee · শুধু Cash / MFS — Entry form-এ Bank নেই, তাই Manage-এও নেই) ----
   [...ALL,...ALL.slice(0,9)].forEach((x,i)=>{
-    const [org,program,session,course]=x, mode=['Cash','MFS','Bank'][i%3];
+    const [org,program,session,course]=x, mode=['Cash','MFS'][i%2];
     const r={date:day(i+3),org,program,session,course,branch:FRANCHISEE_BRANCHES[(i+Math.floor(i/2))%4],mode,amount:2000+((i*1250)%15000),
       entryBy:ENTRY_USERS.fe[i%2], entryDate:addDays(day(i+3), i%5===1?2:0)+' 10:15 AM'};
     if(mode==='MFS') r.mfsAcc='010'+String(20000000+i*6151).slice(-8);   // demo নম্বর
-    if(mode==='Bank'){ const a=BANKS[(i+1)%5], b=BANKS[(i+3)%5];
-      Object.assign(r,{depositedBank:a[0],depositedBranch:a[1],depositedAcc:a[2],depositorBank:b[0],depositorBranch:b[1],depositorAcc:b[2],chequeNo:'CHQ-'+(700100+i*41),chequeDate:addDays(day(i+3),-1)}); }
     MANAGE_ROWS.fe.push(r);
   });
 }
@@ -1429,7 +1427,7 @@ function manageRowHtml(r,i,isFr){
   const dv=v=>(v==null||v===''||v==='·')?'-':v;   // মান নেই (Adjustment-এর Mode, Others-এর Program/Session) → ums-3-এর মতো "-"
   const cells = isFr
     ? [[i+1,''],[r.date,''],[r.particular,'txt'],[r.org,''],[dv(r.program),'txt'],[dv(r.session),''],[dv(r.head||r.course),'txt'],[r.branch,'txt'],[dv(r.mode),''],[dv(r.chequeDate),'nw'],[Number(r.amount).toLocaleString(),'amt'],[entryCell(r),''],[userCell(r.entryBy),'txt']]   // Cheque Date: শুধু Bank-এ, বাকিতে "-"
-    : [[i+1,''],[r.date,''],[r.org,''],[dv(r.program),'txt'],[dv(r.session),''],[dv(r.course),'txt'],[r.branch,'txt'],[dv(r.mode),''],[dv(r.chequeDate),'nw'],[Number(r.amount).toLocaleString(),'amt'],[entryCell(r),''],[userCell(r.entryBy),'txt']];
+    : [[i+1,''],[r.date,''],[r.org,''],[dv(r.program),'txt'],[dv(r.session),''],[dv(r.course),'txt'],[r.branch,'txt'],[dv(r.mode),''],[Number(r.amount).toLocaleString(),'amt'],[entryCell(r),''],[userCell(r.entryBy),'txt']];
   let h='<tr>';
   cells.forEach(([c,cls])=>{ h+='<td'+(cls?' class="'+cls+'"':'')+'>'+c+'</td>'; });
   const viewIcon = '<a class="i-view" title="Details" onclick="manageDetails('+i+')">'+SVG_VIEW+'</a>'+
@@ -1468,7 +1466,7 @@ function renderManage(kind){
     // 30-11-26 requirement (Manage #1): Course-এর পরে Franchisee / Franchisor Branch
     row(kind==='fr'?'Franchisee Branch':'Other Franchisee',sel('mf_fb',FRANCHISEE_BRANCHES,'All Franchisee Branch'))+
     (kind==='fr' ? row('Receive Branch',sel('mf_tb',OUR_BRANCHES,'All Receive Branch')) : '')+
-    row('Receive Mode',sel('mf_mode',['Cash','Bank','MFS'],'All Mode'))+
+    row('Receive Mode',sel('mf_mode',kind==='fr'?['Cash','Bank','MFS']:['Cash','MFS'],'All Mode'))+   // Franchisee: Entry form-এর মতো Bank নেই
     row('Date Type','<select id="mf_dtype"><option>Transaction Date</option><option>Entry Date</option></select>')+
     row('Date From',dateBox('mf_from',today().slice(0,8)+'01'))+   // default: চলতি মাসের ১ তারিখ
     row('Date To',dateBox('mf_to',today()))+   // default: আজ
@@ -1505,15 +1503,15 @@ function renderDetailsTable(){
   const start=(MSTATE.page-1)*pp, pageRows = all.slice(start, start+pp);
   const heads = isFr
     ? ['SL','Transaction Date','Particulars','Organization','Program','Session','Course / Head','Franchisee','Mode','Cheque Date','Amount','Entry Date','Entry By','Action']   // ums-3-এর মতো · Others-এ Course-এর জায়গায় Head
-    : ['SL','Transaction Date','Organization','Program','Session','Course','Other Franchisee','Mode','Cheque Date','Amount','Entry Date','Entry By','Action'];
+    : ['SL','Transaction Date','Organization','Program','Session','Course','Other Franchisee','Mode','Amount','Entry Date','Entry By','Action'];
   if(!all.length){ document.getElementById('detailsArea').innerHTML='<div class="mprompt">No entries found for the selected filters.</div>'; return; }
   const showing='<div class="mcount">Showing '+(start+1)+'·'+Math.min(start+pp,all.length)+' of '+all.length+' entries</div>';   // তালিকার নিচে, pager-এর বাঁ পাশে
   let h='<div class="mtable-wrap"><table class="mtable"><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
      pageRows.map((r,i)=>manageRowHtml(r,start+i,isFr)).join('')+'</tbody>'+
      // V4 · Grand Total — ফিল্টার করা সব entry-র (সব পাতার) Amount যোগফল
      // V4 · Page Total — শুধু এই পাতার entry-গুলোর Amount যোগফল (Grand Total-এর উপরে)
-     '<tfoot><tr class="mptotal"><td colspan="'+(isFr?10:9)+'" class="v4m" style="text-align:right">Page Total</td><td class="amt">'+pageRows.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr>'+
-     '<tr class="mgrand"><td colspan="'+(isFr?10:9)+'" class="v4m" style="text-align:right">Grand Total</td><td class="amt">'+all.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr></tfoot></table></div>';
+     '<tfoot><tr class="mptotal"><td colspan="'+(isFr?10:8)+'" class="v4m" style="text-align:right">Page Total</td><td class="amt">'+pageRows.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr>'+
+     '<tr class="mgrand"><td colspan="'+(isFr?10:8)+'" class="v4m" style="text-align:right">Grand Total</td><td class="amt">'+all.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr></tfoot></table></div>';
   h+='<div class="mfoot">'+showing+buildManagePager(totalPages)+'</div>';
   document.getElementById('detailsArea').innerHTML=h;
 }

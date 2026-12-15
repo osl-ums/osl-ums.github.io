@@ -336,26 +336,25 @@ const RAW_ALL=[
 ['FRM','Course / Head','Others entry Edit করলে form-এ Receive Type = Others এবং Head / Particulars-এ আগের Head বসানো থাকছে কিনা।','আগের মানসহ ভরা থাকবে।',F,'Receive / Payment Type = Others দিয়ে করা entry'],
 ['FRM','Course / Head','কোনো filter ছাড়া View চাপলে তালিকা Transaction Date অনুযায়ী নতুন থেকে পুরনো সাজানো থাকছে কিনা, আর Others/Head entry নিজের তারিখের জায়গায় (প্রথম page-এও) Course / Head কলামে Head-সহ দেখাচ্ছে কিনা।','নতুন তারিখ আগে; Head entry শেষে আলাদা করে জমে থাকবে না।',F,'Others দিয়ে করা entry আছে'],
 ['FRM','Details','Details-এ মান নেই এমন ঘরে (যেমন Remarks ফাঁকা) “—” দেখাচ্ছে কিনা; কোথাও “·” চিহ্ন নেই কিনা (Money Receipt-এর মতো)।','“—” দেখাবে; “·” থাকবে না।',U,'Remarks ছাড়া Save করা একটি entry'],
-['FRM','কলাম','Cheque Date কলামে Bank mode-এর entry-তে চেকের তারিখ এবং Cash / MFS / Adjustment-এর entry-তে “-” দেখাচ্ছে কিনা।','Bank-এ Cheque Date, বাকিগুলোতে “-” দেখাবে।',F]
+['FRM','কলাম','Cheque Date কলামে Bank mode-এর entry-তে চেকের তারিখ এবং Cash / MFS / Adjustment-এর entry-তে “-” দেখাচ্ছে কিনা।','Bank-এ Cheque Date, বাকিগুলোতে “-” দেখাবে।',F],
 
 // ===== Franchisee manage =====
 ['FEM','ফিল্টার','Course-এর পরে “Other Franchisee” ফিল্টার আছে এবং Receive Branch ও Particulars ফিল্টার নেই কিনা।','Other Franchisee থাকবে; Receive Branch ও Particulars থাকবে না।',F],
-['FEM','Receive Mode (Bank)','Receive Mode ফিল্টারে All Mode, Cash, Bank ও MFS — চারটি option আছে এবং By Default “All Mode” সিলেক্টেড কিনা।','থাকবে; Default “All Mode”।',F],
-['FEM','Receive Mode (Bank)','Receive Mode-এ Bank সিলেক্ট করলে Receive Type ফিল্ড দেখাচ্ছে কিনা।','দেখাবে।',B,'','FRS (37 · Manage Receive) অনুযায়ী · V4 design-এ এই ফিল্ড এখনো যোগ হয়নি'],
-['FEM','Receive Mode (Bank)','Receive Mode “All Mode” থাকলেও Receive Type ফিল্ড দেখাচ্ছে কিনা।','দেখাবে।',B,'','FRS (37 · Manage Receive) অনুযায়ী'],
-['FEM','Receive Mode (Bank)','Receive Mode-এ Cash বা MFS সিলেক্ট করলে Receive Type ফিল্ড লুকিয়ে যাচ্ছে কিনা।','দেখাবে না।',B],
-['FEM','Receive Mode (Bank)','Receive Type ফিল্ড Single Select Dropdown হিসেবে আসছে এবং By Default “All” সিলেক্টেড থাকছে কিনা।','আসবে; Default “All”।',F],
-['FEM','Receive Mode (Bank)','Bank থেকে Cash/MFS-এ বদলে আবার Bank দিলে Receive Type আবার “All”-এ ফিরে আসছে কিনা।','“All”-এ ফিরে আসবে।',F,'','নিশ্চিত করতে হবে — আগের বাছাই রাখবে নাকি reset হবে, FRS-এ লেখা নেই'],
-['FEM','Receive Mode (Bank)','Receive Mode = Bank দিয়ে View করলে শুধু Bank mode-এর entry দেখাচ্ছে কিনা।','শুধু Bank entry দেখাবে।',B],
+['FEM','Receive Mode','Receive Mode ফিল্টারে All Mode, Cash ও MFS — তিনটি option আছে, Bank নেই এবং By Default “All Mode” সিলেক্টেড কিনা।','তিনটি থাকবে, Bank থাকবে না; Default “All Mode”।',F,'','Entry form-এ Bank mode নেই, তাই Manage-এও নেই'],
+['FEM','Receive Mode','Receive Mode-এ যেকোনো option দিলে Receive Type বা ব্যাংক-সংক্রান্ত কোনো ফিল্ড দেখাচ্ছে কিনা।','দেখাবে না।',F],
+['FEM','Receive Mode','Receive Mode = Cash দিয়ে View করলে শুধু Cash mode-এর entry দেখাচ্ছে কিনা।','শুধু Cash entry দেখাবে।',B],
+['FEM','Receive Mode','Receive Mode = MFS দিয়ে View করলে শুধু MFS mode-এর entry দেখাচ্ছে কিনা।','শুধু MFS entry দেখাবে।',B],
+['FEM','Receive Mode','Receive Mode = All Mode দিয়ে View করলে Cash ও MFS — দুই mode-এর entry-ই দেখাচ্ছে কিনা।','দুটোই দেখাবে।',B],
+['FEM','Receive Mode','তালিকার Mode কলামে শুধু Cash বা MFS আসছে, কোথাও Bank আসছে না কিনা।','শুধু Cash / MFS; Bank আসবে না।',U],
+['FEM','Receive Mode','Details ও Money Receipt-এ Deposited/Depositor Bank, Cheque No. বা Cheque Date-এর মতো কোনো ব্যাংক-তথ্য দেখাচ্ছে কিনা।','দেখাবে না (Cash-এ শুধু Mode, MFS-এ MFS Account No.)।',F],
 ['FEM','Date Type','Date Type (Transaction Date / Entry Date) অনুযায়ী Date From/To ফিল্টার ঠিকভাবে কাজ করছে কিনা।','করবে।',B],
-['FEM','কলাম','তালিকার কলাম এই ক্রমে আছে কিনা: SL, Transaction Date, Organization, Program, Session, Course, Other Franchisee, Mode, Cheque Date, Amount, Entry Date, Entry By, Action।','এই ক্রমে থাকবে।',U],
+['FEM','কলাম','তালিকার কলাম এই ক্রমে আছে কিনা: SL, Transaction Date, Organization, Program, Session, Course, Other Franchisee, Mode, Amount, Entry Date, Entry By, Action।','এই ক্রমে থাকবে।',U],
 ['FEM','Page/Grand Total','Page Total (এই পাতার) ও Grand Total (সব পাতার) row দেখাচ্ছে এবং যোগফল ঠিক আছে কিনা।','দেখাবে এবং ঠিক থাকবে।',B],
-['FEM','Details','Details-এ Transaction Date, Entry Date (System) ও Entry By দেখাচ্ছে এবং Bank mode-এর entry হলে Cheque Date-ও দেখাচ্ছে কিনা (Cash / MFS-এ Cheque Date নেই)।','তিনটিই দেখাবে; Bank হলে Cheque Date-ও দেখাবে, Cash / MFS-এ দেখাবে না।',F],
+['FEM','Details','Details-এ Transaction Date, Entry Date (System) ও Entry By দেখাচ্ছে এবং Cheque Date দেখাচ্ছে না কিনা।','প্রথম তিনটি দেখাবে, Cheque Date দেখাবে না।',F],
 ['FEM','Date Type','পাতা খুললে Date From = চলতি মাসের ১ তারিখ ও Date To = আজকের তারিখ আগে থেকে বসানো আছে কিনা (যেমন 2026-12-13-এ 2026-12-01 to 2026-12-13; মাসের ১ তারিখে 2026-12-01 to 2026-12-01)।','থাকবে; View চাপলে চলতি মাসের entry দেখাবে।',F],
 ['FEM','Edit','Edit form-এ Update-এর পাশে Cancel বোতাম আছে এবং Cancel চাপলে কিছু না বদলে Manage তালিকায় ফিরে যাচ্ছে কিনা।','Cancel থাকবে; তালিকায় ফিরবে, entry অপরিবর্তিত থাকবে।',F,'Manage তালিকা থেকে কোনো entry-র Edit আইকনে ক্লিক'],
 ['FEM','ফিল্টার','এমন ফিল্টার দিয়ে View করলে যাতে কোনো entry মেলে না (যেমন Date From/To-তে এমন দিন যেদিন কোনো entry নেই), “No entries found for the selected filters.” বার্তা দেখাচ্ছে কিনা।','বার্তা দেখাবে; তালিকা দেখাবে না।',F],
 ['FEM','Details','Details-এ মান নেই এমন ঘরে (যেমন Remarks ফাঁকা) “—” দেখাচ্ছে কিনা; কোথাও “·” চিহ্ন নেই কিনা।','“—” দেখাবে; “·” থাকবে না।',U,'Remarks ছাড়া Save করা একটি entry'],
-['FEM','কলাম','Cheque Date কলামে Bank mode-এর entry-তে চেকের তারিখ এবং Cash / MFS-এর entry-তে “-” দেখাচ্ছে কিনা।','Bank-এ Cheque Date, বাকিগুলোতে “-” দেখাবে।',F]
 
 // ===== Summary =====
 ['SUM','Multi-select','Program, Session ও Course — তিনটিই checkbox-সহ dropdown কিনা (খুললে Search, “Select all” ও প্রতিটি value-র পাশে checkbox)।','checkbox-সহ dropdown দেখাবে।',U],
@@ -374,7 +373,7 @@ const RAW_ALL=[
 ['SUM','Multi-select','কোনো Program-এর tick তুলে দিলে সেই Program-এর Session / Course-এর বাছাই বাদ যাচ্ছে কিনা (যেগুলো অন্য বাছাই করা Program-এ আছে সেগুলো থাকবে)।','বাদ যাবে।',B],
 ['SUM','Multi-select','Organization বদলালে Program / Session / Course-এর সব বাছাই মুছে যাচ্ছে কিনা; Franchisee Branch বদলালে বাছাই থেকে যাচ্ছে কিনা।','Organization-এ মুছবে; Branch-এ থাকবে।',B],
 ['SUM','ফিল্টার','ফিল্টারগুলো এই ক্রমে আছে কিনা: Organization, Program, Session, Course, Franchisee Branch, Reporting Type, (Sales Scope), (For Franchisee-তে Transfer Type), Period, Display Per Page — Course ঠিক Session-এর পরে।','এই ক্রমে থাকবে।',U],
-['SUM','কলামের নাম','For Franchisor-এ Franchisee Branch = Uttara House Building, Organization = UNMESH দিয়ে Generate করলে G কলামের নাম “Uttara House Building Collected From Franchisor's Students” এবং H কলামের নাম “Franchisor Collected From Uttara House Building Unmesh Branch's Students (Cash)” দেখাচ্ছে কিনা।','এই নামেই দেখাবে; শাখার ছোট নাম (Uttara) দেখাবে না।',U]
+['SUM','কলামের নাম','For Franchisor-এ Franchisee Branch = Uttara House Building, Organization = UNMESH দিয়ে Generate করলে G কলামের নাম “Uttara House Building Collected From Franchisor\'s Students” এবং H কলামের নাম “Franchisor Collected From Uttara House Building Unmesh Branch\'s Students (Cash)” দেখাচ্ছে কিনা।','এই নামেই দেখাবে; শাখার ছোট নাম (Uttara) দেখাবে না।',U],
 
 // ===== Report period =====
 ['RPT','Period = Transaction Date','Report-এর Period / Till Date-এর মধ্যে Transaction Date পড়ে এমন entry Report-এ আসছে কিনা।','আসবে।',B],
