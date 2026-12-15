@@ -431,7 +431,6 @@
   .mr-sign .sg { flex: 0 0 34%; text-align: center; }
   .mr-sign .sg-user { font-size: 12px; font-weight: 600; color: #1d2330; padding-bottom: 3px; word-break: break-all; }
   .mr-sign .sg-lbl { border-top: 1px solid #1d2330; padding-top: 3px; font-size: 11.5px; font-weight: 600; }
-  .mr-tag { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 3px; background: #fdecec; color: #a12a2a; border: 1px solid #f2c3c3; vertical-align: middle; }
   @media print {
     @page { size: A4 portrait; margin: 0; }
     body.mr-printing > *:not(#mrOv) { display: none !important; }

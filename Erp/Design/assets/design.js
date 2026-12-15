@@ -1429,7 +1429,7 @@ function manageRowHtml(r,i,isFr){
   const dv=v=>(v==null||v===''||v==='·')?'-':v;   // মান নেই (Adjustment-এর Mode, Others-এর Program/Session) → ums-3-এর মতো "-"
   const cells = isFr
     ? [[i+1,''],[r.date,''],[r.particular,'txt'],[r.org,''],[dv(r.program),'txt'],[dv(r.session),''],[dv(r.head||r.course),'txt'],[r.branch,'txt'],[dv(r.mode),''],[dv(r.chequeDate),'nw'],[Number(r.amount).toLocaleString(),'amt'],[entryCell(r),''],[userCell(r.entryBy),'txt']]   // Cheque Date: শুধু Bank-এ, বাকিতে "-"
-    : [[i+1,''],[r.date,''],[r.org,''],[dv(r.program),'txt'],[dv(r.session),''],[dv(r.course),'txt'],[r.branch,'txt'],[dv(r.mode),''],[Number(r.amount).toLocaleString(),'amt'],[entryCell(r),''],[userCell(r.entryBy),'txt']];
+    : [[i+1,''],[r.date,''],[r.org,''],[dv(r.program),'txt'],[dv(r.session),''],[dv(r.course),'txt'],[r.branch,'txt'],[dv(r.mode),''],[dv(r.chequeDate),'nw'],[Number(r.amount).toLocaleString(),'amt'],[entryCell(r),''],[userCell(r.entryBy),'txt']];
   let h='<tr>';
   cells.forEach(([c,cls])=>{ h+='<td'+(cls?' class="'+cls+'"':'')+'>'+c+'</td>'; });
   const viewIcon = '<a class="i-view" title="Details" onclick="manageDetails('+i+')">'+SVG_VIEW+'</a>'+
@@ -1505,15 +1505,15 @@ function renderDetailsTable(){
   const start=(MSTATE.page-1)*pp, pageRows = all.slice(start, start+pp);
   const heads = isFr
     ? ['SL','Transaction Date','Particulars','Organization','Program','Session','Course / Head','Franchisee','Mode','Cheque Date','Amount','Entry Date','Entry By','Action']   // ums-3-এর মতো · Others-এ Course-এর জায়গায় Head
-    : ['SL','Transaction Date','Organization','Program','Session','Course','Other Franchisee','Mode','Amount','Entry Date','Entry By','Action'];
+    : ['SL','Transaction Date','Organization','Program','Session','Course','Other Franchisee','Mode','Cheque Date','Amount','Entry Date','Entry By','Action'];
   if(!all.length){ document.getElementById('detailsArea').innerHTML='<div class="mprompt">No entries found for the selected filters.</div>'; return; }
   const showing='<div class="mcount">Showing '+(start+1)+'·'+Math.min(start+pp,all.length)+' of '+all.length+' entries</div>';   // তালিকার নিচে, pager-এর বাঁ পাশে
   let h='<div class="mtable-wrap"><table class="mtable"><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
      pageRows.map((r,i)=>manageRowHtml(r,start+i,isFr)).join('')+'</tbody>'+
      // V4 · Grand Total — ফিল্টার করা সব entry-র (সব পাতার) Amount যোগফল
      // V4 · Page Total — শুধু এই পাতার entry-গুলোর Amount যোগফল (Grand Total-এর উপরে)
-     '<tfoot><tr class="mptotal"><td colspan="'+(isFr?10:8)+'" class="v4m" style="text-align:right">Page Total</td><td class="amt">'+pageRows.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr>'+
-     '<tr class="mgrand"><td colspan="'+(isFr?10:8)+'" class="v4m" style="text-align:right">Grand Total</td><td class="amt">'+all.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr></tfoot></table></div>';
+     '<tfoot><tr class="mptotal"><td colspan="'+(isFr?10:9)+'" class="v4m" style="text-align:right">Page Total</td><td class="amt">'+pageRows.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr>'+
+     '<tr class="mgrand"><td colspan="'+(isFr?10:9)+'" class="v4m" style="text-align:right">Grand Total</td><td class="amt">'+all.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr></tfoot></table></div>';
   h+='<div class="mfoot">'+showing+buildManagePager(totalPages)+'</div>';
   document.getElementById('detailsArea').innerHTML=h;
 }
@@ -1681,7 +1681,7 @@ function confirmModal(msg,onYes){
    · নম্বর একবার বসলে আর বদলায় না (Edit-এর পরেও একই)
    · একটি কপি · "দুই কপি" option ও "Office Copy" লেখা বাদ · কপির উচ্চতা তথ্য অনুযায়ী (নিচে বাড়তি ফাঁকা নেই)
    · কোথা থেকে প্রিন্ট: (১) Save/Update-এর সাথে সাথে  (২) Manage তালিকার Action-এ 🖨
-   · Manage থেকে আবার প্রিন্ট করলে "REPRINT" লেখা থাকে · Update-এর পর প্রিন্টে ছোট "REVISED" চিহ্ন (জলছাপ নেই)
+   · Manage থেকে খোলা রিসিটে (আবার প্রিন্ট বা Update-এর পর) "REPRINT", "REVISED" ও "Entry Date" লাইন নেই
    ============================================================ */
 const SVG_PRINT='<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>';
 let MR_LAST=null, MR_CUR=null, MR_EDIT_ROW=null;
@@ -1800,13 +1800,14 @@ function mrCopyHtml(rc){
     rows+='<tr><td class="k">'+mrEsc(x[0])+'</td><td>'+mrEsc(x[1])+'</td>'+(y?'<td class="k">'+mrEsc(y[0])+'</td><td>'+mrEsc(y[1])+'</td>':'<td class="k"></td><td></td>')+'</tr>'; }
   rows+='<tr><td class="k">Remarks</td><td colspan="3">'+mrEsc(rc.remarks||'—')+'</td></tr>';   // ফাঁকা হলেও সারি থাকে (—)
   const amtLbl = a==='adjustment' ? (/^Program/.test(rc.particular)?'Amount':'Bill Amount') : a==='payment' ? 'Paid Amount' : 'Received Amount';
-  return '<div class="mr-copy">'+   // REVISED জলছাপ নেই (user) · শুধু ছোট REVISED চিহ্ন
+  return '<div class="mr-copy">'+   // REVISED জলছাপ বা চিহ্ন নেই (user)
     '<div class="mr-head"><div class="mr-logo">'+(B?'<img src="'+B.logo+'" alt="'+mrEsc(rc.org)+'">':'')+'</div>'+
       '<div class="mr-brand"><div class="l1">'+(B?'<img src="'+B.word+'" alt="'+mrEsc(rc.org)+'"><span>'+mrEsc(B.tag)+'</span>':'<b>'+mrEsc(rc.org||'—')+'</b>')+'</div>'+
       (scope?'<div class="l2">'+mrEsc(scope)+'</div>':'')+
       '<div class="l3 '+a+'">'+mrDocName(rc.particular)+' #'+mrEsc(rc.no)+'</div></div>'+
       '<div></div></div>'+   // ডান পাশ খালি (লোগো-নাম মাঝে রাখতে) · "Office Copy" বাদ
-    '<div class="mr-meta"><div>'+(rc.reprint?'<span class="mr-tag" style="margin-left:0">REPRINT</span>':'')+(rc.revised?'<span class="mr-tag">REVISED</span>':'')+'</div><div>Entry Date: <b>'+mrEsc(rc.entryDate||'')+'</b></div></div>'+
+    // Manage থেকে খোলা রিসিটে (আবার প্রিন্ট / Update-এর পর) REPRINT, REVISED ও Entry Date নেই · শুধু Save-এর সাথে সাথে খোলা রিসিটে Entry Date
+    ((rc.reprint||rc.revised)?'':'<div class="mr-meta"><div></div><div>Entry Date: <b>'+mrEsc(rc.entryDate||'')+'</b></div></div>')+
     '<table class="mr-tbl"><colgroup><col class="k"><col class="v"><col class="k"><col class="v"></colgroup>'+rows+'</table>'+
     '<div class="mr-amt"><div class="wrd"><i>'+amtLbl+' (in words):</i><b>'+mrWords(rc.amount)+'</b></div><div class="fig">'+mrTk(rc.amount)+'</div></div>'+   // কথায় বাঁয়ে · অঙ্ক ডানে (চেক/রসিদের প্রচলিত নিয়ম)
     '<div class="mr-sign"><div class="sg"><div class="sg-user">'+mrEsc(rc.entryBy||'')+'</div><div class="sg-lbl">Entry By</div></div></div>'+
