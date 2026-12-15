@@ -8,12 +8,22 @@
   const urlOf=k=>k==='student_home'? new URL('Student/', root).href : new URL(P[k], root).href;
   const same=(a,b)=>a.replace(/index\.html$/,'')===b.replace(/index\.html$/,'');
   const links=document.querySelectorAll('.submenu[data-menu]');
+  // মেন্যু লিংক নতুন tab-এ খোলা: href থাকলে Chrome-এ লেখা mouse দিয়ে mark করা যায় না, তাই
+  //   সাধারণ বাঁ-click / drag → href নেই (লেখা mark করা যায়, click-এ এই tab-এই পাতা বদলায়)
+  //   right-click / Ctrl·Shift·⌘-click / middle-click → চাপার মুহূর্তে href বসে → browser-এর নিজের "Open link in new tab" / নতুন tab
+  const newTabClick=e=>e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey;
+  const marking=el=>{ const sel=window.getSelection(); return sel && !sel.isCollapsed && sel.containsNode(el,true); };   // লেখা mark করার পর click → পাতা বদলাবে না
+  const asLink=(a,url)=>{ a.removeAttribute('href'); a.dataset.href=url;
+    a.addEventListener('mousedown',e=>{ if(newTabClick(e)) a.setAttribute('href',url); else a.removeAttribute('href'); },true);
+    a.addEventListener('mouseleave',()=>a.removeAttribute('href'));
+    a.addEventListener('keydown',e=>{ if(e.key==='Enter') location.href=url; }); };
   // ১. "Student" (navbar-এর প্রথম মডিউল আর sidebar-এর শিরোনাম) → Student Area
   const stuLinks=[document.querySelector('.modnav a'), document.querySelector('.menu-group > .mg-head')].filter(Boolean);
   stuLinks.forEach(el=>{
-    if(el.tagName==='A'){ el.removeAttribute('href'); el.dataset.href=urlOf('student_home'); }   // href থাকলে Chrome-এ লেখা mouse দিয়ে mark করা যায় না · click-এই পাতা বদলায়
+    if(el.tagName==='A') asLink(el,urlOf('student_home'));
     el.style.cursor='pointer';
-    el.addEventListener('click',e=>{ e.preventDefault(); if(!same(urlOf('student_home'),here)) location.href=urlOf('student_home'); });
+    el.addEventListener('click',e=>{ if(el.tagName==='A' && newTabClick(e)) return; e.preventDefault(); if(marking(el)) return; if(!same(urlOf('student_home'),here)) location.href=urlOf('student_home'); });
+    if(el.tagName!=='A') el.addEventListener('auxclick',e=>{ if(e.button===1){ e.preventDefault(); window.open(urlOf('student_home'),'_blank'); } });
   });
   if(stuLinks[0] && stuLinks[0].tagName==='A') stuLinks[0].classList.add('active');   // সব পাতাই Student module-এর
   if(ME==='student_home'){
@@ -31,9 +41,15 @@
     const mine=document.querySelector('.submenu[data-menu="'+ME+'"]');
     if(mine){ const pd=mine.closest('.pd-body'); if(pd) pd.style.display=''; mine.click(); }
   }
-  // ৩. sidebar: href নয় (তাহলে লেখা mark করা যায় না) · data-href রাখো, click → সেই ফাইলে যাও
-  links.forEach(a=>{ const k=a.getAttribute('data-menu'); if(!P[k]) return; a.removeAttribute('href'); a.dataset.href=urlOf(k);
-    a.addEventListener('click',e=>{ if(k===ME && same(urlOf(k),here)) return; e.preventDefault(); e.stopImmediatePropagation(); location.href=urlOf(k); },true); });
+  // ৩. sidebar: আসল href (নতুন tab-এ খোলা যায়) · সাধারণ click → এই tab-এই সেই ফাইলে যাও
+  links.forEach(a=>{ const k=a.getAttribute('data-menu'); if(!P[k]) return; asLink(a,urlOf(k));
+    a.addEventListener('click',e=>{
+      if(newTabClick(e)){ e.stopImmediatePropagation(); return; }                    // Ctrl/Shift/middle-click → নতুন tab (এই পাতা যেমন আছে তেমন)
+      e.preventDefault();
+      if(marking(a)){ e.stopImmediatePropagation(); return; }
+      if(k===ME && same(urlOf(k),here)) return;                                      // নিজের মেন্যু → design-এর নিজস্ব handler
+      e.stopImmediatePropagation(); location.href=urlOf(k); },true);
+    a.addEventListener('auxclick',e=>e.stopImmediatePropagation(),true); });
   // ৪. পাতার ভেতরে মেন্যু বদলালে (Edit → Add form, Course → Student) address bar-এ ঐ পাতার ফাইল
   let t; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(()=>{
     const a=document.querySelector('.submenu.active[data-menu]'); if(!a) return; const k=a.getAttribute('data-menu');
