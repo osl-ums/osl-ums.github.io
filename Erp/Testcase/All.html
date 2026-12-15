@@ -350,7 +350,7 @@ const RAW_ALL=[
 ['FEM','Date Type','Date Type (Transaction Date / Entry Date) অনুযায়ী Date From/To ফিল্টার ঠিকভাবে কাজ করছে কিনা।','করবে।',B],
 ['FEM','কলাম','তালিকার কলাম এই ক্রমে আছে কিনা: SL, Transaction Date, Organization, Program, Session, Course, Other Franchisee, Mode, Cheque Date, Amount, Entry Date, Entry By, Action।','এই ক্রমে থাকবে।',U],
 ['FEM','Page/Grand Total','Page Total (এই পাতার) ও Grand Total (সব পাতার) row দেখাচ্ছে এবং যোগফল ঠিক আছে কিনা।','দেখাবে এবং ঠিক থাকবে।',B],
-['FEM','Details','Details-এ Transaction Date, Entry Date (System) ও Entry By দেখাচ্ছে এবং Cheque Date দেখাচ্ছে না কিনা।','প্রথম তিনটি দেখাবে, Cheque Date দেখাবে না।',F],
+['FEM','Details','Details-এ Transaction Date, Entry Date (System) ও Entry By দেখাচ্ছে এবং Bank mode-এর entry হলে Cheque Date-ও দেখাচ্ছে কিনা (Cash / MFS-এ Cheque Date নেই)।','তিনটিই দেখাবে; Bank হলে Cheque Date-ও দেখাবে, Cash / MFS-এ দেখাবে না।',F],
 ['FEM','Date Type','পাতা খুললে Date From = চলতি মাসের ১ তারিখ ও Date To = আজকের তারিখ আগে থেকে বসানো আছে কিনা (যেমন 2026-12-13-এ 2026-12-01 to 2026-12-13; মাসের ১ তারিখে 2026-12-01 to 2026-12-01)।','থাকবে; View চাপলে চলতি মাসের entry দেখাবে।',F],
 ['FEM','Edit','Edit form-এ Update-এর পাশে Cancel বোতাম আছে এবং Cancel চাপলে কিছু না বদলে Manage তালিকায় ফিরে যাচ্ছে কিনা।','Cancel থাকবে; তালিকায় ফিরবে, entry অপরিবর্তিত থাকবে।',F,'Manage তালিকা থেকে কোনো entry-র Edit আইকনে ক্লিক'],
 ['FEM','ফিল্টার','এমন ফিল্টার দিয়ে View করলে যাতে কোনো entry মেলে না (যেমন Date From/To-তে এমন দিন যেদিন কোনো entry নেই), “No entries found for the selected filters.” বার্তা দেখাচ্ছে কিনা।','বার্তা দেখাবে; তালিকা দেখাবে না।',F],
