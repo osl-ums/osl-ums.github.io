@@ -310,7 +310,7 @@ const RAW_ALL=[
 ['FRM','Date Type','যে entry-র Transaction Date ও Entry Date আলাদা দিনে, একই তারিখ-সীমায় Date Type বদলালে ফলাফল বদলাচ্ছে কিনা।','বদলাবে।',B,'Transaction Date ও Entry Date আলাদা এমন entry আছে'],
 ['FRM','Date Type','শুধু Date From দিলে ঐ তারিখ থেকে পরের সব entry, শুধু Date To দিলে ঐ তারিখ পর্যন্ত সব entry দেখাচ্ছে কিনা।','দেখাবে।',F],
 ['FRM','Date Type','Date From, Date To-এর পরের তারিখ হলে “Date From cannot be later than Date To.” বার্তা দেখাচ্ছে কিনা।','বার্তা দেখাবে, ডেটা লোড হবে না।',F],
-['FRM','কলাম','তালিকার কলাম এই ক্রমে আছে কিনা: SL, Transaction Date, Particulars, Organization, Program, Session, Course / Head, Franchisee, Mode, Amount, Entry Date, Entry By, Action।','এই ক্রমে থাকবে।',U],
+['FRM','কলাম','তালিকার কলাম এই ক্রমে আছে কিনা: SL, Transaction Date, Particulars, Organization, Program, Session, Course / Head, Franchisee, Mode, Cheque Date, Amount, Entry Date, Entry By, Action।','এই ক্রমে থাকবে।',U],
 ['FRM','কলাম','Entry Date কলামে তারিখ উপরে ও সময় নিচের লাইনে দেখাচ্ছে কিনা।','দেখাবে।',U],
 ['FRM','কলাম','Entry By কলামে এন্ট্রিকারী user-এর Login Email দেখাচ্ছে কিনা।','দেখাবে।',F],
 ['FRM','Page Total','তালিকার নিচে Grand Total-এর ঠিক উপরে “Page Total” row দেখাচ্ছে এবং Amount কলামের নিচে যোগফল বসছে কিনা।','দেখাবে।',U],
@@ -336,6 +336,7 @@ const RAW_ALL=[
 ['FRM','Course / Head','Others entry Edit করলে form-এ Receive Type = Others এবং Head / Particulars-এ আগের Head বসানো থাকছে কিনা।','আগের মানসহ ভরা থাকবে।',F,'Receive / Payment Type = Others দিয়ে করা entry'],
 ['FRM','Course / Head','কোনো filter ছাড়া View চাপলে তালিকা Transaction Date অনুযায়ী নতুন থেকে পুরনো সাজানো থাকছে কিনা, আর Others/Head entry নিজের তারিখের জায়গায় (প্রথম page-এও) Course / Head কলামে Head-সহ দেখাচ্ছে কিনা।','নতুন তারিখ আগে; Head entry শেষে আলাদা করে জমে থাকবে না।',F,'Others দিয়ে করা entry আছে'],
 ['FRM','Details','Details-এ মান নেই এমন ঘরে (যেমন Remarks ফাঁকা) “—” দেখাচ্ছে কিনা; কোথাও “·” চিহ্ন নেই কিনা (Money Receipt-এর মতো)।','“—” দেখাবে; “·” থাকবে না।',U,'Remarks ছাড়া Save করা একটি entry'],
+['FRM','কলাম','Cheque Date কলামে Bank mode-এর entry-তে চেকের তারিখ এবং Cash / MFS / Adjustment-এর entry-তে “-” দেখাচ্ছে কিনা।','Bank-এ Cheque Date, বাকিগুলোতে “-” দেখাবে।',F]
 
 // ===== Franchisee manage =====
 ['FEM','ফিল্টার','Course-এর পরে “Other Franchisee” ফিল্টার আছে এবং Receive Branch ও Particulars ফিল্টার নেই কিনা।','Other Franchisee থাকবে; Receive Branch ও Particulars থাকবে না।',F],
@@ -372,6 +373,7 @@ const RAW_ALL=[
 ['SUM','Multi-select','কোনো Program-এর tick তুলে দিলে সেই Program-এর Session / Course-এর বাছাই বাদ যাচ্ছে কিনা (যেগুলো অন্য বাছাই করা Program-এ আছে সেগুলো থাকবে)।','বাদ যাবে।',B],
 ['SUM','Multi-select','Organization বদলালে Program / Session / Course-এর সব বাছাই মুছে যাচ্ছে কিনা; Franchisee Branch বদলালে বাছাই থেকে যাচ্ছে কিনা।','Organization-এ মুছবে; Branch-এ থাকবে।',B],
 ['SUM','ফিল্টার','ফিল্টারগুলো এই ক্রমে আছে কিনা: Organization, Program, Session, Course, Franchisee Branch, Reporting Type, (Sales Scope), (For Franchisee-তে Transfer Type), Period, Display Per Page — Course ঠিক Session-এর পরে।','এই ক্রমে থাকবে।',U],
+['SUM','কলামের নাম','For Franchisor-এ Franchisee Branch = Uttara House Building, Organization = UNMESH দিয়ে Generate করলে G কলামের নাম “Uttara House Building Collected From Franchisor's Students” এবং H কলামের নাম “Franchisor Collected From Uttara House Building Unmesh Branch's Students (Cash)” দেখাচ্ছে কিনা।','এই নামেই দেখাবে; শাখার ছোট নাম (Uttara) দেখাবে না।',U]
 
 // ===== Report period =====
 ['RPT','Period = Transaction Date','Report-এর Period / Till Date-এর মধ্যে Transaction Date পড়ে এমন entry Report-এ আসছে কিনা।','আসবে।',B],

@@ -296,6 +296,7 @@
   .mtable thead th { background: #f5f5f5; color: #333; font-weight: 700; }
   .mtable td.txt { text-align: left; }
   .mtable td.amt { text-align: right; font-weight: 600; }
+  .mtable td.nw { white-space: nowrap; }   /* Manage-এর Cheque Date এক লাইনে */
   .mtable tbody tr:hover { background: #f7fafd; }
   .iaction { display: inline-flex; gap: 15px; justify-content: center; align-items: center; }
   .iaction a { cursor: pointer; display: inline-flex; }

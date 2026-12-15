@@ -458,8 +458,9 @@ function hdrSummary(forWhom){
   const rcvLbl = forWhom==='franchisor'? 'Received':'Paid';
   let r1='<tr>'+th('Particulars',0,2,null,'নির্বাচিত সময়ে যে যে খাতে (Program/অন্যান্য) দেনা-পাওনা থাকবে।')+th(netLbl,0,2,null,'Course Wise Calculation থেকে (Franchisee→Franchisor T + Franchisor→Franchisee T + Non-Transfer E)।')+th(rcvLbl,4,0,null,'নির্বাচিত শাখা হতে Mode অনুযায়ী Net '+(forWhom==='franchisor'?'Received':'Paid')+' (Received − Payment)।')+th('Adjustment',5,0,null,'Collection ও Adjustment সমন্বয়।')+th(totLbl,0,2,null,'= (Net '+netLbl+' − Total '+rcvLbl+' + Adjustment Total)। শূন্য হলে Final Settled।')+th('Remarks',0,2)+'</tr>';
   let r2='<tr>'+th('Cash',0,0,'sub','Cash Mode-এ Net '+(forWhom==='franchisor'?'Received':'Paid')+'।')+th('Bank',0,0,'sub','Bank Mode-এ Net '+(forWhom==='franchisor'?'Received':'Paid')+'।')+th('MFS',0,0,'sub','MFS Mode-এ Net '+(forWhom==='franchisor'?'Received':'Paid')+'।')+th('Total',0,0,'sub','= (Cash + Bank + MFS)।')+
-    th("§SEL Collected From<br>Franchisor's Students",0,0,'sub','Franchisor শাখার ছাত্রদের যত টাকা নির্বাচিত শাখা Collect করেছে।')+
-    th("Franchisor Collected From<br>§SEL Branch's Students (Cash)",0,0,'sub','নির্বাচিত শাখার ছাত্রদের যত টাকা Franchisor শাখা Cash-এ Collect করেছে।')+
+    // For Franchisor: শাখার পুরো নাম (Uttara House Building) · H-এ শাখা + Organization (Uttara House Building Unmesh) · For Franchisee আগের মতো
+    th((forWhom==='franchisor'? tokens().SELF : '§SEL')+" Collected From<br>Franchisor's Students",0,0,'sub','Franchisor শাখার ছাত্রদের যত টাকা নির্বাচিত শাখা Collect করেছে।')+
+    th("Franchisor Collected From<br>"+(forWhom==='franchisor'? tokens().SELF+(STATE.org?' '+STATE.org.charAt(0)+STATE.org.slice(1).toLowerCase():'') : '§SEL')+" Branch's Students (Cash)",0,0,'sub','নির্বাচিত শাখার ছাত্রদের যত টাকা Franchisor শাখা Cash-এ Collect করেছে।')+
     th((forWhom==='franchisor'?'Franchise student payment via<br>Merchant/SSL Commerz':'Merchant/SSL Commerz'),0,0,'sub','নির্বাচিত শাখার ছাত্রদের যত টাকা Franchisor শাখা MFS/Merchant-এ Collect করেছে।')+th('Other',0,0,'sub','Adjustment মেনুতে এক Program-এর টাকা অন্য Program-এ সমন্বয়।')+th('Total',0,0,'sub','= (G − H − I − J)।')+'</tr>';
   let f='<tr class="formula">'+['A','B','C','D','E','F=(C+D+E)','G','H','I','J','K=(G−H−I−J)','L=(B−F+K)','M'].map(x=>'<th>'+x+'</th>').join('')+'</tr>';
   return r1+r2+f;
@@ -1427,7 +1428,7 @@ function entryCell(r){
 function manageRowHtml(r,i,isFr){
   const dv=v=>(v==null||v===''||v==='·')?'-':v;   // মান নেই (Adjustment-এর Mode, Others-এর Program/Session) → ums-3-এর মতো "-"
   const cells = isFr
-    ? [[i+1,''],[r.date,''],[r.particular,'txt'],[r.org,''],[dv(r.program),'txt'],[dv(r.session),''],[dv(r.head||r.course),'txt'],[r.branch,'txt'],[dv(r.mode),''],[Number(r.amount).toLocaleString(),'amt'],[entryCell(r),''],[userCell(r.entryBy),'txt']]
+    ? [[i+1,''],[r.date,''],[r.particular,'txt'],[r.org,''],[dv(r.program),'txt'],[dv(r.session),''],[dv(r.head||r.course),'txt'],[r.branch,'txt'],[dv(r.mode),''],[dv(r.chequeDate),'nw'],[Number(r.amount).toLocaleString(),'amt'],[entryCell(r),''],[userCell(r.entryBy),'txt']]   // Cheque Date: শুধু Bank-এ, বাকিতে "-"
     : [[i+1,''],[r.date,''],[r.org,''],[dv(r.program),'txt'],[dv(r.session),''],[dv(r.course),'txt'],[r.branch,'txt'],[dv(r.mode),''],[Number(r.amount).toLocaleString(),'amt'],[entryCell(r),''],[userCell(r.entryBy),'txt']];
   let h='<tr>';
   cells.forEach(([c,cls])=>{ h+='<td'+(cls?' class="'+cls+'"':'')+'>'+c+'</td>'; });
@@ -1503,7 +1504,7 @@ function renderDetailsTable(){
   if(MSTATE.page>totalPages) MSTATE.page=totalPages;
   const start=(MSTATE.page-1)*pp, pageRows = all.slice(start, start+pp);
   const heads = isFr
-    ? ['SL','Transaction Date','Particulars','Organization','Program','Session','Course / Head','Franchisee','Mode','Amount','Entry Date','Entry By','Action']   // ums-3-এর মতো · Others-এ Course-এর জায়গায় Head
+    ? ['SL','Transaction Date','Particulars','Organization','Program','Session','Course / Head','Franchisee','Mode','Cheque Date','Amount','Entry Date','Entry By','Action']   // ums-3-এর মতো · Others-এ Course-এর জায়গায় Head
     : ['SL','Transaction Date','Organization','Program','Session','Course','Other Franchisee','Mode','Amount','Entry Date','Entry By','Action'];
   if(!all.length){ document.getElementById('detailsArea').innerHTML='<div class="mprompt">No entries found for the selected filters.</div>'; return; }
   const showing='<div class="mcount">Showing '+(start+1)+'·'+Math.min(start+pp,all.length)+' of '+all.length+' entries</div>';   // তালিকার নিচে, pager-এর বাঁ পাশে
@@ -1511,8 +1512,8 @@ function renderDetailsTable(){
      pageRows.map((r,i)=>manageRowHtml(r,start+i,isFr)).join('')+'</tbody>'+
      // V4 · Grand Total — ফিল্টার করা সব entry-র (সব পাতার) Amount যোগফল
      // V4 · Page Total — শুধু এই পাতার entry-গুলোর Amount যোগফল (Grand Total-এর উপরে)
-     '<tfoot><tr class="mptotal"><td colspan="'+(isFr?9:8)+'" class="v4m" style="text-align:right">Page Total</td><td class="amt">'+pageRows.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr>'+
-     '<tr class="mgrand"><td colspan="'+(isFr?9:8)+'" class="v4m" style="text-align:right">Grand Total</td><td class="amt">'+all.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr></tfoot></table></div>';
+     '<tfoot><tr class="mptotal"><td colspan="'+(isFr?10:8)+'" class="v4m" style="text-align:right">Page Total</td><td class="amt">'+pageRows.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr>'+
+     '<tr class="mgrand"><td colspan="'+(isFr?10:8)+'" class="v4m" style="text-align:right">Grand Total</td><td class="amt">'+all.reduce((a,r)=>a+(Number(r.amount)||0),0).toLocaleString()+'</td><td colspan="3"></td></tr></tfoot></table></div>';
   h+='<div class="mfoot">'+showing+buildManagePager(totalPages)+'</div>';
   document.getElementById('detailsArea').innerHTML=h;
 }
