@@ -202,7 +202,7 @@
       <div><b>Requirement</b>Receipt_Payment_Adjustment (30-11-26)</div>
       <div><b>Source</b><a href="https://osl-ums.github.io/Erp/Design/" target="_blank">osl-ums.github.io/Erp/Design</a></div>
       <div><b>Prepared</b>2026-12-08</div>
-      <div><b>Updated</b>2026-12-14</div>
+      <div><b>Updated</b>2026-12-22</div>
       <div><b>Environment</b>Test Server</div>
     </div>
     <div class="scope"><b>Scope:</b> Transaction Date · Entry Date · Cheque Date · Entry By · Receive/Payment/Adjustment Branch-এ Unmesh শাখা · Manage-এর নতুন ফিল্টার, কলাম, Page Total ও Grand Total · Summary Report-এর Program/Session/Course multi-select (checkbox) · Report Period-এর নিয়ম · <b>Money Receipt Print</b> (Entry Page #1)।
@@ -340,6 +340,14 @@ const RAW_ALL=[
 ['FRM','Details','Details-এ মান নেই এমন ঘরে (যেমন Remarks ফাঁকা) “—” দেখাচ্ছে কিনা; কোথাও “·” চিহ্ন নেই কিনা (Money Receipt-এর মতো)।','“—” দেখাবে; “·” থাকবে না।',U,'Remarks ছাড়া Save করা একটি entry'],
 ['FRM','কলাম','Cheque Date কলামে Bank mode-এর entry-তে চেকের তারিখ এবং Cash / MFS / Adjustment-এর entry-তে “-” দেখাচ্ছে কিনা।','Bank-এ Cheque Date, বাকিগুলোতে “-” দেখাবে।',F],
 
+['FRM','Delete নিষ্ক্রিয়','Action কলামে চারটি আইকন এই ক্রমে আছে কিনা — 👁 Details, 🖨 Print, ✎ Edit, 🗑 Delete।','চারটি আইকনই এই ক্রমে থাকবে।',U],
+['FRM','Delete নিষ্ক্রিয়','তালিকার প্রতিটি entry-তে 🗑 Delete আইকন দেখা যাচ্ছে কিন্তু সবসময় নিষ্ক্রিয় (Disabled) অবস্থায় আছে কিনা — ধূসর রং, mouse রাখলে নিষেধ চিহ্ন (not-allowed) দেখায়।','আইকন দেখাবে, কিন্তু ধূসর ও নিষ্ক্রিয় থাকবে।',U],
+['FRM','Delete নিষ্ক্রিয়','Delete আইকনে ক্লিক করলে কিছু হচ্ছে কিনা — কোনো Confirm popup, কোনো বার্তা বা entry তালিকা থেকে সরে যাওয়া।','কিছুই হবে না; entry তালিকায় থাকবে।',F],
+['FRM','Delete নিষ্ক্রিয়','Delete আইকনে mouse রাখলে tooltip-এ শুধু “Delete” লেখা আসছে কিনা (“Locked · cannot delete” বা অন্য কোনো লেখা নয়)।','শুধু “Delete” দেখাবে।',U],
+['FRM','Delete নিষ্ক্রিয়','Delete নিষ্ক্রিয় থাকলেও পাশের Details, Print ও Edit আইকন পুরোদমে চালু আছে কিনা।','তিনটিই চালু থাকবে।',F],
+['FRM','Delete নিষ্ক্রিয়','Receive, Payment ও Adjustment — তিন ধরনের entry-তেই Delete একইভাবে নিষ্ক্রিয় কিনা।','তিন ধরনেই নিষ্ক্রিয় থাকবে।',B],
+['FRM','Delete নিষ্ক্রিয়','তালিকায় একাধিক পাতা থাকলে পরের পাতায় গিয়েও সব সারির Delete নিষ্ক্রিয় থাকছে কিনা।','সব পাতায় নিষ্ক্রিয় থাকবে।',U],
+
 // ===== Franchisee manage =====
 ['FEM','ফিল্টার','Course-এর পরে “Other Franchisee” ফিল্টার আছে এবং Receive Branch ও Particulars ফিল্টার নেই কিনা।','Other Franchisee থাকবে; Receive Branch ও Particulars থাকবে না।',F],
 ['FEM','Receive Mode','Receive Mode ফিল্টারে All Mode, Cash ও MFS — তিনটি option আছে, Bank নেই এবং By Default “All Mode” সিলেক্টেড কিনা।','তিনটি থাকবে, Bank থাকবে না; Default “All Mode”।',F,'','Entry form-এ Bank mode নেই, তাই Manage-এও নেই'],
@@ -357,6 +365,10 @@ const RAW_ALL=[
 ['FEM','Edit','Edit form-এ Update-এর পাশে Cancel বোতাম আছে এবং Cancel চাপলে কিছু না বদলে Manage তালিকায় ফিরে যাচ্ছে কিনা।','Cancel থাকবে; তালিকায় ফিরবে, entry অপরিবর্তিত থাকবে।',F,'Manage তালিকা থেকে কোনো entry-র Edit আইকনে ক্লিক'],
 ['FEM','ফিল্টার','এমন ফিল্টার দিয়ে View করলে যাতে কোনো entry মেলে না (যেমন Date From/To-তে এমন দিন যেদিন কোনো entry নেই), “No entries found for the selected filters.” বার্তা দেখাচ্ছে কিনা।','বার্তা দেখাবে; তালিকা দেখাবে না।',F],
 ['FEM','Details','Details-এ মান নেই এমন ঘরে (যেমন Remarks ফাঁকা) “—” দেখাচ্ছে কিনা; কোথাও “·” চিহ্ন নেই কিনা।','“—” দেখাবে; “·” থাকবে না।',U,'Remarks ছাড়া Save করা একটি entry'],
+
+['FEM','Delete নিষ্ক্রিয়','Action কলামে 🗑 Delete আইকন দেখা যাচ্ছে কিন্তু সবসময় নিষ্ক্রিয় (Disabled) অবস্থায় আছে কিনা — ধূসর রং, mouse রাখলে নিষেধ চিহ্ন (not-allowed), ক্লিক করলে কিছু হয় না।','আইকন দেখাবে; ধূসর ও নিষ্ক্রিয় থাকবে।',U],
+['FEM','Delete নিষ্ক্রিয়','For Franchisor-এর Manage পেজের মতো এখানেও Delete একইরকম নিষ্ক্রিয় এবং tooltip-এ শুধু “Delete” দেখাচ্ছে কিনা।','দুই পেজেই একইরকম থাকবে।',U],
+['FEM','Delete নিষ্ক্রিয়','Delete নিষ্ক্রিয় থাকলেও Details, Print ও Edit আইকন চালু আছে কিনা।','তিনটিই চালু থাকবে।',F],
 
 // ===== Summary =====
 ['SUM','Multi-select','Program, Session ও Course — তিনটিই checkbox-সহ dropdown কিনা (খুললে Search, “Select all” ও প্রতিটি value-র পাশে checkbox)।','checkbox-সহ dropdown দেখাবে।',U],
@@ -424,7 +436,8 @@ const RAW_ALL=[
 ['MRP','Print','Print dialog Cancel করার পর মূল পেজ (Menu, Form) আবার স্বাভাবিকভাবে দেখাচ্ছে কিনা।','স্বাভাবিক দেখাবে।',F],
 ['MRP','Manage থেকে Print','Manage তালিকার Action কলামে Details-এর পরে 🖨 Print আইকন আছে এবং hover করলে “Print Receipt Voucher / Payment Voucher / Adjustment Voucher” দেখাচ্ছে কিনা।','থাকবে; ধরন অনুযায়ী title দেখাবে।',U],
 ['MRP','Manage থেকে Print','Print আইকনে ক্লিক করলে ঐ entry-র রিসিট খুলছে এবং তথ্য Manage তালিকার সারির সাথে মিলছে কিনা।','খুলবে এবং মিলবে।',B],
-['MRP','Manage থেকে Print','Manage তালিকার প্রতিটি entry-তে Details, Print, Edit ও Delete — চারটি আইকনই চালু আছে কিনা (কোনো entry locked নয়)।','চালু থাকবে।',B],
+['MRP','Manage থেকে Print','Manage তালিকার Action কলামে চারটি আইকন এই ক্রমে আছে কিনা — 👁 Details, 🖨 Print, ✎ Edit, 🗑 Delete।','চারটি আইকনই এই ক্রমে থাকবে।',U],
+['MRP','Manage থেকে Print','Manage তালিকার প্রতিটি entry-তে Details, Print ও Edit — এই তিনটি আইকন চালু আছে কিনা।','তিনটিই চালু থাকবে।',B],
 ['MRP','Manage থেকে Print','একই entry দুবার Print করলে Receipt No. একই থাকছে কিনা।','একই থাকবে; নতুন নম্বর তৈরি হবে না।',B],
 ['MRP','Manage থেকে Print','Manage থেকে Bank mode-এর entry Print করলে রিসিটে Cheque / Instrument No. দেখাচ্ছে এবং তা Details ও Edit form-এর নম্বরের সাথে মিলছে কিনা।','দেখাবে; তিন জায়গায় একই নম্বর।',F,'Bank mode-এর একটি entry আছে'],
 ['MRP','REPRINT','Manage থেকে Print করলে রিসিটে “REPRINT” চিহ্ন ও “Entry Date” লাইন আসছে না কিনা।','কোনোটাই আসবে না।',B],
@@ -438,7 +451,7 @@ const RAW_ALL=[
 ['MRP','For Franchisee','For Franchisee মেন্যুতে Receive Save করলে Receipt Voucher খুলছে এবং “Received From (Other Franchisee)” দেখাচ্ছে; Receive Branch ও Particulars দেখাচ্ছে না কিনা।','খুলবে; Receive Branch ও Particulars থাকবে না।',F],
 ['MRP','For Franchisee','Manage (For Franchisee) তালিকাতেও Print আইকন আছে এবং কাজ করছে কিনা।','থাকবে এবং কাজ করবে।',F],
 ['MRP','নিশ্চিত করতে হবে','রিসিটে প্রতিষ্ঠানের ঠিকানা দেখাচ্ছে কিনা।','দেখাবে।',U,'','নিশ্চিত করতে হবে — Design-এ লোগো ও প্রতিষ্ঠানের নাম আছে, ঠিকানা নেই'],
-['MRP','নিশ্চিত করতে হবে','Delete করা entry-র রিসিট আর Print করা যাচ্ছে কিনা।','যাবে না।',B,'','নিশ্চিত করতে হবে — Design-এ Delete-এর পর entry তালিকা থেকে সরে যায়; Server-এ Print URL সরাসরি খুললে কী হবে, তা ঠিক করতে হবে'],
+['MRP','নিশ্চিত করতে হবে','Delete আইকন নিষ্ক্রিয় রাখার পরও Server-এ Delete-এর কোনো পথ খোলা আছে কিনা (যেমন Delete URL সরাসরি খোলা)।','থাকবে না; entry মুছবে না।',B,'','নিশ্চিত করতে হবে — Design-এ Delete সবসময় নিষ্ক্রিয়; Server-এ Delete Action একেবারে বন্ধ থাকবে নাকি শুধু আইকন লুকানো থাকবে, তা ঠিক করতে হবে'],
 ['MRP','নিশ্চিত করতে হবে','অন্য Branch-এর বা Print permission নেই এমন user রিসিট Print করতে পারছে কিনা।','পারবে না।',B,'','নিশ্চিত করতে হবে — permission-এর নিয়ম FRS-এ লেখা নেই'],
 ['MRP','টাকা','রিসিটের টাকার সারিতে বাঁয়ে “Received/Paid Amount (in words): …” এবং ডানে বক্সে “Tk. …” (অঙ্ক) দেখাচ্ছে কিনা।','কথায় বাঁয়ে, অঙ্ক ডানে দেখাবে।',U],
 
