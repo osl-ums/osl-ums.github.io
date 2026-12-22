@@ -1434,7 +1434,7 @@ function manageRowHtml(r,i,isFr){
     // V4 · Money Receipt আবার প্রিন্ট (locked entry-তেও চালু · প্রিন্টে কিছু বদলায় না)
     '<a class="i-print" title="Print '+mrDocName(r.particular)+'" onclick="mrOpen(mrFromRow(MSTATE.rows['+i+'],MSTATE.kind,true))">'+SVG_PRINT+'</a>';
   const editIcon = r.locked ? '<a class="i-edit i-off" title="Locked · cannot edit">'+SVG_EDIT+'</a>' : '<a class="i-edit" title="Edit" onclick="manageEdit('+i+')">'+SVG_EDIT+'</a>';
-  const delIcon  = r.locked ? '<a class="i-del i-off" title="Locked · cannot delete">'+SVG_DEL+'</a>' : '<a class="i-del" title="Delete" onclick="manageDelete('+i+')">'+SVG_DEL+'</a>';
+  const delIcon  = '<a class="i-del i-off" title="Delete">'+SVG_DEL+'</a>';
   h+='<td><span class="iaction">'+viewIcon+editIcon+delIcon+'</span></td></tr>';
   return h;
 }
