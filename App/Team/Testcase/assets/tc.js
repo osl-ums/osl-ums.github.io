@@ -6,7 +6,7 @@ const stOf=id=>(S[id]&&S[id].st)||'Pending',rmOf=id=>(S[id]&&S[id].rm)||'',save=
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),$=id=>document.getElementById(id),uniq=a=>[...new Set(a)];
 const fill=(id,a)=>a.forEach(v=>{const o=document.createElement('option');o.textContent=v;$(id).appendChild(o)});
 fill('fMenu',codes.map(c=>MN[c]));fill('fFeat',uniq(TC.map(t=>t.feat)));fill('fType',uniq(TC.map(t=>t.type)));fill('fPri',['High','Medium','Low']);
-['fMenu','fFeat','fType','fPri','fSt'].forEach(id=>$(id).onchange=render);$('fq').oninput=render;
+['fMenu','fFeat','fType','fPri','fSt'].forEach(id=>$(id).onchange=render);$('fq').oninput=render;const Q0=new URLSearchParams(location.search).get('q');if(Q0)$('fq').value=Q0;
 function filtered(){const m=$('fMenu').value,f=$('fFeat').value,t=$('fType').value,p=$('fPri').value,s=$('fSt').value,q=$('fq').value.trim().toLowerCase();
  return TC.filter(x=>(!m||x.menu===m)&&(!f||x.feat===f)&&(!t||x.type===t)&&(!p||x.pri===p)&&(!s||stOf(x.id)===s)&&(!q||(x.id+' '+x.feat+' '+x.tc+' '+x.exp+' '+x.pre).toLowerCase().includes(q)))}
 function summary(){const c=s=>TC.filter(x=>stOf(x.id)===s).length,done=TC.length-c('Pending');
