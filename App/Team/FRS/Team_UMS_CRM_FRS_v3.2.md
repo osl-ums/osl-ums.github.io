@@ -17,7 +17,7 @@ Path: CRM › Dashboard
 | 3 | Conversation Type | Conversation গুলো Conversation Type অনুযায়ী Group হবে (ছবি 1.2)। |
 | 4 | Tracking ID (Search) | শুধু সংখ্যা নেয়, সর্বোচ্চ 6 digit। পুরো 6 digit লিখলে সেই Tracking ID-র Conversation দেখাবে এবং তার Group খুলে যাবে। কম লিখে 1 সেকেন্ড থামলে লাল "Type the full 6 digit Tracking ID." দেখাবে, তালিকা Filter হবে না (ছবি 1.4)। পুরো নম্বর মিলে কিছু না পেলে "No conversation found. Check the Tracking ID." দেখাবে। |
 | 5 | Program Group | Program-এর নাম, তার নিচে Organization · Session (যেমন UDVASH · 2026)। চাপলে Group খুলবে/বন্ধ হবে; শুরুতে সব Group বন্ধ। |
-| 6 | Count Badge | লাল = Expired Conversation সংখ্যা, নীল = Entry দেওয়া যায় এমন (চালু) Conversation সংখ্যা। কোনোটা 0 হলে সেটা দেখাবে না। ক্রম: আগে লাল, পরে নীল। |
+| 6 | Count Badge | লাল = Expired Conversation সংখ্যা, বেগুনি = Entry দেওয়া যায় এমন (চালু) Conversation সংখ্যা। কোনোটা 0 হলে সেটা দেখাবে না। ক্রম: আগে লাল, পরে বেগুনি। |
 | 7 | Conversation Title | Conversation-এর Title। |
 | 8 | Tracking ID \| Conversation Type | Tracking ID এবং Conversation Type। |
 | 9 | INITIATED BY | [PIN] Name — যিনি Conversation তৈরি করেছেন। |
@@ -41,7 +41,7 @@ Path: CRM › Dashboard
 | 1 | Conversation Type | নির্বাচিত View। এই View-তে Type অনুযায়ী আলাদা Filter Chip (All, New Admission…) থাকবে না; সব Type Group একসাথে দেখাবে। |
 | 2 | Type Group | Conversation Type-এর নাম। ক্রম: New Admission, Due Collection, Student Data Update, Absent Call, Relation Call, Materials, Service Feedback, Information Collect, Information Share, Branch Mentoring। যে Type-এ Conversation নেই সেটা দেখাবে না। |
 | 3 | Program সংখ্যা | এই Type-এর Conversation কয়টি Program-এ আছে ("1 program" / "2 programs")। |
-| 4 | Count Badge | Program Wise-এর মতোই লাল (Expired) ও নীল (চালু)। |
+| 4 | Count Badge | Program Wise-এর মতোই লাল (Expired) ও বেগুনি (চালু)। |
 | 5 | Program · Session | Type View-তে প্রতিটি কার্ডে Program-এর নাম ও Session দেখাবে। |
 | 6 | Expired | Group-এর ভেতরে চালু Conversation আগে, Expired পরে। |
 
