@@ -20,6 +20,9 @@ function render(){const R=filtered();let h='',last='';
  $('tb').innerHTML=h||'<tr><td colspan="8" class="empty">এই ফিল্টারে কোনো Test Case নেই।</td></tr>';
  document.querySelectorAll('select.st').forEach(e=>e.onchange=()=>{(S[e.dataset.id]=S[e.dataset.id]||{}).st=e.value;save();render()});
  document.querySelectorAll('input.rm').forEach(e=>e.onchange=()=>{(S[e.dataset.id]=S[e.dataset.id]||{}).rm=e.value;save()});summary()}
+$('md').onclick=()=>{const c=s=>String(s==null?'':s).replace(/\|/g,'\\|').replace(/\n/g,' ');const R=filtered();let m='# Team UMS CRM — Test Cases'+(document.querySelector('.gh-t')?' — '+document.querySelector('.gh-t').textContent:'')+'\n\nVersion v3.2 · '+R.length+' TC\n';let last='';
+ R.forEach(x=>{if(x.menu!==last){last=x.menu;m+='\n## '+x.menu+'\n\n| TC ID | Feature | Test Case | Precondition | Expected Result | Test Type | Priority | Status | Remarks |\n|---|---|---|---|---|---|---|---|---|\n'}m+='| '+[x.id,x.feat,x.tc,x.pre,x.exp,x.type,x.pri,stOf(x.id),rmOf(x.id)].map(c).join(' | ')+' |\n'});
+ const b=new Blob([m],{type:'text/markdown'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(P.file||'Team_CRM_v3_TestCases')+'.md';a.click()};
 $('csv').onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const rows=[['TC ID','Menu','Feature','Test Case','Precondition','Expected Result','Test Type','Priority','Status','Remarks']].concat(filtered().map(x=>[x.id,x.menu,x.feat,x.tc,x.pre,x.exp,x.type,x.pri,stOf(x.id),rmOf(x.id)]));
  const b=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(P.file||'Team_CRM_v3_TestCases')+'.csv';a.click()};
 render()})();
