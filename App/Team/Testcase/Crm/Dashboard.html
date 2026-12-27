@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Testcase › Dashboard — Team UMS CRM</title><link rel="stylesheet" href="../assets/tc.css"></head>
-<body><header><h1>Team UMS CRM › Testcase › Dashboard</h1><div class="meta">Version v3.2 · <a href=".././">Testcase Index</a> · <a href="../../FRS/">FRS</a> · <a href="../../Design/Crm/Dashboard.html">Design</a> · Status ও Remarks এই ব্রাউজারে (localStorage) TC ID ধরে সংরক্ষিত থাকে।</div></header>
+<body><!--gnav--><style>
+#gnav{font:14px "Segoe UI","Hind Siliguri",Arial,sans-serif;position:sticky;top:0;z-index:99;box-shadow:0 2px 8px rgba(0,0,0,.12);text-align:left;line-height:1.3}
+#gnav a{text-decoration:none}
+#gnav .gn-1{background:#2c3e50;color:#fff;display:flex;align-items:center;gap:6px;padding:8px 16px;flex-wrap:wrap}
+#gnav .gn-b{color:#fff;font-weight:700;margin-right:14px}#gnav .gn-b span{opacity:.6;font-weight:400}
+#gnav .gn-t{padding:7px 14px;border-radius:8px;font-weight:600;color:#dbe4ee}#gnav .gn-t:hover{background:rgba(255,255,255,.12)}#gnav .gn-t.on{background:#fff;color:#2c3e50}
+#gnav .gn-p{margin-left:auto;opacity:.7;font-size:12px}
+#gnav .gn-2{background:#fff;display:flex;align-items:center;gap:6px;padding:8px 16px;border-bottom:1px solid #e3e8ef;flex-wrap:wrap}
+#gnav .gn-c{padding:5px 12px;border-radius:999px;font-size:13px;white-space:nowrap;background:#eef2ff;color:#3730a3}#gnav .gn-c:hover{background:#e0e7ff}#gnav .gn-c.on{background:#7C56E1;color:#fff}
+#gnav .gn-r{margin-left:auto;font-size:13px;color:#374151}#gnav .gn-r a{color:#1d4ed8}#gnav .gn-r a:hover{text-decoration:underline}
+nav.toc{top:calc(var(--gnavh,0px) + 12px)!important}section[id]{scroll-margin-top:calc(var(--gnavh,0px) + 10px)}table th{top:var(--gnavh,0px)}
+@media(max-width:700px){#gnav .gn-p,#gnav .gn-r{display:none}#gnav .gn-2{flex-wrap:nowrap;overflow-x:auto}}
+</style><div id="gnav"><div class="gn-1"><a class="gn-b" href="../../">Team UMS CRM <span>v3.2</span></a><a class="gn-t" href="../../Design/">Design</a><a class="gn-t" href="../../FRS/">FRS</a><a class="gn-t on" href="../../Testcase/">Testcase</a><span class="gn-p">App › Team</span></div>
+<div class="gn-2"><a class="gn-c" href="../../Testcase/All.html">All <b>152</b></a><a class="gn-c on" href="../../Testcase/Crm/Dashboard.html">Dashboard <b>41</b></a><a class="gn-c" href="../../Testcase/Crm/WhoToCall.html">Who To Call <b>8</b></a><a class="gn-c" href="../../Testcase/Crm/DetailsReport.html">Details Report <b>26</b></a><a class="gn-c" href="../../Testcase/Crm/ConversationEntry.html">Conversation Entry <b>47</b></a><a class="gn-c" href="../../Testcase/Crm/CallReceived.html">Call Received <b>21</b></a><a class="gn-c" href="../../Testcase/Crm/CallNotReceived.html">Call Not Received <b>9</b></a><span class="gn-r">এই screen-এর: <a href="../../Design/Crm/Dashboard.html">Design →</a> · <a href="../../FRS/#dashboard">FRS অংশ →</a></span></div></div>
+<script>(function(){var g=document.getElementById('gnav');function f(){document.documentElement.style.setProperty('--gnavh',g.offsetHeight+'px')}f();addEventListener('resize',f)})();</script><!--/gnav--><header><h1>Team UMS CRM › Testcase › Dashboard</h1><div class="meta">Version v3.2 · Status ও Remarks এই ব্রাউজারে (localStorage) TC ID ধরে সংরক্ষিত থাকে।</div></header>
 <div class="box"><div class="cards" id="cards"></div><div class="ms" id="modsum"></div>
 <div class="fl"><select id="fMenu"><option value="">সব Menu</option></select><select id="fFeat"><option value="">সব Feature</option></select><select id="fType"><option value="">সব Type</option></select><select id="fPri"><option value="">সব Priority</option></select><select id="fSt"><option value="">সব Status</option><option>Pending</option><option>Pass</option><option>Fail</option><option>Blocked</option></select><input id="fq" placeholder="খুঁজুন (TC ID, লেখা)"><button id="csv">CSV</button></div>
 <table><thead><tr><th>TC ID</th><th>Feature</th><th>Test Case (পূর্বশর্তসহ)</th><th>Expected Result</th><th>Test Type</th><th>Priority</th><th>Status</th><th>Remarks</th></tr></thead><tbody id="tb"></tbody></table></div>
