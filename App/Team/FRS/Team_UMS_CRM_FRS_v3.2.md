@@ -166,7 +166,7 @@ Path: CRM › Dashboard › STUDENTS / PENDING / CALLS (CR)
 ### Business Rules
 
 - Tab বদলালে Search মুছে যাবে এবং তালিকা উপরে চলে যাবে।
-- ALL Tab-এ প্রতিটি Section-এ প্রথমে 5 জন দেখাবে; অন্য Tab-এ প্রথমে 10 জন। "Show more" চাপলে আরও 10 জন করে। নিচে "Showing X of Y …" দেখাবে।
+- ALL Tab-এ প্রতিটি Section-এ প্রথমে 5 জন দেখাবে; অন্য Tab-এ প্রথমে 10 জন। "Show more" চাপলে আরও 10 জন করে; শুধু ALL Tab-এর Called Section-এ প্রথমবার চাপলে 10 জন হবে (5 থেকে 10), তারপর আরও 10 জন করে। নিচে "Showing X of Y …" দেখাবে।
 - Search-এ মিল না পেলে "No student matches. Check the Reg. or mobile no."; তালিকা খালি হলে "No student in this list."
 - Entry থেকে ফিরে এলে শেষ খোলা Student হাইলাইট থাকবে এবং দেখা যায় এমনভাবে Scroll হবে।
 - Expired Conversation-এ Entry (›) দেখাবে না।
