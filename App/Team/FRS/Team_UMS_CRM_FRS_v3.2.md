@@ -406,6 +406,7 @@ Path: CRM › Dashboard › Entry › Who To Call
 - একজন Student একসাথে শুধু একজন ইউজারের কাছে খোলা থাকবে।
 - Timer: প্রতিটি Student-এর জন্য 10 মিনিট 54 সেকেন্ড। শেষ 1 মিনিটে Timer লাল; সময় শেষ হলে Exit-এর মতো বের হবে এবং Student অন্য ইউজারের জন্য খোলা হবে। Exit চাপলে যা হয় 00:00-এও তাই হবে; আলাদা কোনো "সময় শেষ" বার্তা দেখাবে না (সিদ্ধান্ত)।
 - Submit & Next: Save করে পরের Student; শেষ Student-এর পর "তালিকায় আর কোনো student নেই"।
+- Entry খোলা অবস্থায় Deadline পার হলে: এই Student-এর Submit & Next Save হবে (Entry Deadline-এর আগে খোলা হয়েছিল)। Save-এর পর পরের Student খুলবে না; Dashboard-এ ফিরবে, কার্ডটি তখন Expired, এবং বার্তা দেখাবে "Entry Save হয়েছে। Deadline শেষ, আর Entry দেওয়া যাবে না।" (সিদ্ধান্ত)
 - Call Received হলে Submit-এর শর্ত: নম্বর + মাধ্যম + অন্তত একটি Feedback + Duration (MM:SS, 00:00 নয়)।
 - Call Not Received হলে Submit-এর শর্ত: অন্তত একটি নম্বর + অন্তত একটি Feedback।
 - Call Received ↔ Call Not Received বদলালে Error মুছে যাবে।
