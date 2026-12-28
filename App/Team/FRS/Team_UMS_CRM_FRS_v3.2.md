@@ -29,7 +29,7 @@ Path: CRM › Dashboard
 | 15 | Deadline | "DD Mon YYYY · hh:mm AM/PM" ফরম্যাটে; Deadline না থাকলে "No deadline"। |
 | 16 | Entry | Deadline পার হয়নি: Entry বোতাম। চাপলে "কাদেরকে কল করতে চান?" খুলবে (অংশ 2)। |
 | 17 | Deadline (চালু) | Deadline এখনো পার হয়নি। |
-| 18 | Expired | Deadline পার হয়ে গেলে লাল Expired; চাপলে কিছু হবে না, Entry দেওয়া যাবে না। |
+| 18 | Expired | Deadline পার হয়ে গেলে লাল Expired; Entry দেওয়া যাবে না। Expired চাপলে কার্ডটি Dashboard থেকে সরে যাবে এবং Group-এর লাল (Expired) Badge 1 কমবে। |
 | 19 | Deadline (পার হয়েছে) | Expired Conversation-এর Deadline। |
 
 ### ছবি 1.2 — Dashboard — Conversation Type View (Absent Call খোলা)
@@ -73,6 +73,7 @@ Path: CRM › Dashboard
 - কার্ডের PENDING = STUDENTS − CALLS (CR)। Call Not Received Student-রাও Pending ধরা হবে।
 - Summary-র তিনটা সংখ্যাতেই (TOTAL STUDENTS, EFFECTIVE CALLS, PENDING) Expired Conversation বাদ যাবে, কারণ Expired Conversation থেকে আর কল করা যায় না। নমুনা ডেটায় 741 / 276 / 465।
 - যে Conversation-এর সব Student-এর Call Received হয়েছে (CALLS (CR) = STUDENTS), সেটা Dashboard থেকে সরে যাবে; তাই Dashboard-এ Done বা PENDING = 0 অবস্থা আসে না। STUDENTS = 0 হলে কার্ড থাকবে ("No student")। নমুনায় 232408 (142 / 142) এভাবে সরে গেছে। সরে যাওয়া Conversation-এর Student ও Call Summary-র কোনো সংখ্যায় ধরা হবে না (সিদ্ধান্ত)।
+- Expired চাপলে কার্ডটি এই User-এর Dashboard থেকে সরে যাবে, কোনো নিশ্চিতকরণ চাওয়া হবে না; Refresh বা আবার Login করলেও ফিরবে না। Program Wise ও Conversation Type দুই View-তেই। লাল Badge 1 কমবে, 0 হলে লুকাবে; Group-এ আর কোনো কার্ড না থাকলে Group-ও থাকবে না। Summary বদলাবে না (Expired আগে থেকেই Summary-তে ধরা হয় না)। সরানো কার্ডের Tracking ID Search করলে "No conversation found. Check the Tracking ID."
 - Tracking ID Search শুধু পুরো 6 digit মিলিয়ে খুঁজবে; আংশিক নম্বরে খুঁজবে না (সিদ্ধান্ত)।
 - Report থেকে Back করে Dashboard-এ ফিরলে আগের View ও খোলা Group একই থাকবে।
 - Student নেই (STUDENTS = 0) হলে "No student" অবস্থা দেখাবে; চাপলে "এখনো কোনো student নেই"।
